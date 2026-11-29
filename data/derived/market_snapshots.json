@@ -161,6 +161,14 @@
     "sessions": 68,
     "source": "Yahoo Finance"
   },
+  "001430": {
+    "as_of": "2026-11-27",
+    "price": 36100.0,
+    "return_20d": 0.271127,
+    "volume_ratio_20d": 1.905,
+    "sessions": 68,
+    "source": "Yahoo Finance"
+  },
   "001440": {
     "as_of": "2026-11-27",
     "price": 17810.0,
@@ -3079,7 +3087,7 @@
     "price": 158.5,
     "return_20d": 0.0045,
     "volume_ratio_20d": 0.622,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "^GSPC": {
@@ -3087,7 +3095,7 @@
     "price": 7297.4902,
     "return_20d": -0.054777,
     "volume_ratio_20d": 0.662,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   }
 }
