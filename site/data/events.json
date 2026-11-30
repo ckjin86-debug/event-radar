@@ -33,19 +33,6 @@
         "relation_known_date": "",
         "ingest_mode": "AUTO",
         "from_entity": ""
-      },
-      {
-        "ticker": "112240",
-        "company_name": "에스에프씨",
-        "relation_grade": "B",
-        "relation_score": 76,
-        "relation_type": "IPO_INVESTOR",
-        "evidence_text": "에스에프씨: 일반투자자 대상 공모주 청약에는 에스에프씨와 유캐스트 가 나설 예정이다 | https://dealsite.co.kr/articles/172929",
-        "evidence_source": "",
-        "source_url": "",
-        "relation_known_date": "",
-        "ingest_mode": "AUTO",
-        "from_entity": ""
       }
     ],
     "company": "유캐스트",
@@ -93,7 +80,7 @@
       },
       "reasons": [
         "공식 일정 · 날짜 확정",
-        "직접 1개 · 경제관계 2개",
+        "직접 1개 · 경제관계 1개",
         "D+5 완료 사건 11건"
       ],
       "missing": [],
@@ -120,6 +107,202 @@
     "status": "CONFIRMED",
     "source_name": "KIND_IPO",
     "source_url": "https://kind.krx.co.kr/listinvstg/pubofrprogcom.do?method=searchPubofrProgComMain"
+  },
+  {
+    "event_id": "KR_DART_20261130000621",
+    "d_day": 0,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "192440",
+    "primary_ticker": "192440",
+    "anchor_status": "primary",
+    "related_securities": [
+      {
+        "ticker": "192440",
+        "company_name": "슈피겐코리아",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000621",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "슈피겐코리아"
+      }
+    ],
+    "company": "슈피겐코리아",
+    "event_type": "BONUS_ISSUE",
+    "event_name": "슈피겐코리아 주요사항보고서(무상증자결정)",
+    "event_date": "2026-11-30",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-11-30",
+    "window_end": "2026-11-30",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 79,
+    "insight": {
+      "score": 79,
+      "tier": "WATCH",
+      "label": "일정 관찰",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 30,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 25,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 4,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 10,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "공식 일정 · 날짜 확정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 2건 · 소표본"
+      ],
+      "missing": [
+        "충분한 과거 사건 표본"
+      ],
+      "history_confidence": "LIMITED",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 31650.0,
+        "return_20d": 0.150909,
+        "volume_ratio_20d": 1.734,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "192440"
+      },
+      "coverage": {
+        "eligible_events": 3,
+        "priced_events": 3,
+        "complete_events": 2,
+        "security_samples": 2,
+        "not_calculated_events": 0,
+        "completion_percent": 67
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000621"
+  },
+  {
+    "event_id": "KR_DART_20261127002040",
+    "d_day": 0,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "033790",
+    "primary_ticker": "033790",
+    "anchor_status": "primary",
+    "related_securities": [
+      {
+        "ticker": "033790",
+        "company_name": "피노",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127002040",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "피노"
+      }
+    ],
+    "company": "피노",
+    "event_type": "CAPEX_FINANCING",
+    "event_name": "피노 시설자금 조달 유상증자",
+    "event_date": "2026-11-30",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-11-30",
+    "window_end": "2026-11-30",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 79,
+    "insight": {
+      "score": 79,
+      "tier": "WATCH",
+      "label": "일정 관찰",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 30,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 25,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 4,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 10,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "공식 일정 · 날짜 확정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 2건 · 소표본"
+      ],
+      "missing": [
+        "충분한 과거 사건 표본"
+      ],
+      "history_confidence": "LIMITED",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 6780.0,
+        "return_20d": -0.093583,
+        "volume_ratio_20d": 1.087,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "033790"
+      },
+      "coverage": {
+        "eligible_events": 3,
+        "priced_events": 3,
+        "complete_events": 2,
+        "security_samples": 2,
+        "not_calculated_events": 0,
+        "completion_percent": 67
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127002040"
   },
   {
     "event_id": "KR_NEWS_FUTURE_b6ae21e37d835ba2f0bb5d05b5e275f1f271f0dc",
@@ -782,12 +965,12 @@
       "history_confidence": "DEVELOPING",
       "market": {
         "as_of": "2026-11-27",
-        "price": 9450.0,
-        "return_20d": 0.123662,
-        "volume_ratio_20d": 0.468,
+        "price": 6140.0,
+        "return_20d": -0.071104,
+        "volume_ratio_20d": 0.536,
         "sessions": 67,
         "source": "Yahoo Finance",
-        "ticker": "002990"
+        "ticker": "317400"
       },
       "coverage": {
         "eligible_events": 15,
@@ -9942,7 +10125,7 @@
     "source_url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611250853478550478"
   },
   {
-    "event_id": "KR_NEWS_FUTURE_a9b43ec4355e4406f5f7afa9ae10f585082b5a85",
+    "event_id": "KR_NEWS_FUTURE_1409301c16fdd836becddcc3c175667f690ddc1f",
     "d_day": 1,
     "d_day_far_future": false,
     "country": "KR",
@@ -9958,15 +10141,15 @@
         "relation_type": "DIRECT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: 롯데웰푸드",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://www.cnbizm.com/news/articleView.html?idxno=322608",
-        "relation_known_date": "2026-11-25",
+        "source_url": "http://www.bokuennews.com/news/article.html?no=287943",
+        "relation_known_date": "2026-11-30",
         "ingest_mode": "AUTO",
         "from_entity": "롯데웰푸드"
       }
     ],
     "company": "롯데웰푸드",
     "event_type": "PRODUCT_LAUNCH",
-    "event_name": "롯데웰푸드, 이번엔 '칸쵸 호빵'서 이름 찾는다",
+    "event_name": "롯데웰푸드 '내 이름을 찾아라' 이벤트",
     "event_date": "2026-12-01",
     "date_precision": "EXACT_DATE",
     "window_start": "2026-12-01",
@@ -10035,7 +10218,7 @@
     },
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
-    "source_url": "https://www.cnbizm.com/news/articleView.html?idxno=322608"
+    "source_url": "http://www.bokuennews.com/news/article.html?no=287943"
   },
   {
     "event_id": "KR_NEWS_FUTURE_2126335734aedc1ef37dbca7c75cab75c744df73",
@@ -11625,6 +11808,307 @@
     "source_url": "http://www.knpnews.com/news/articleView.html?idxno=34933"
   },
   {
+    "event_id": "KR_NEWS_FUTURE_a76ba574156d7b06a03186195da86436349a1ac2",
+    "d_day": 1,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "051900",
+    "primary_ticker": "051900",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "051900",
+        "company_name": "LG생활건강",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: LG생활건강",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "http://www.iminju.net/news/articleView.html?idxno=173304",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "LG생활건강"
+      },
+      {
+        "ticker": "278470",
+        "company_name": "에이피알",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 에이피알",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "http://www.iminju.net/news/articleView.html?idxno=173304",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "에이피알"
+      }
+    ],
+    "company": "LG생활건강",
+    "event_type": "PRODUCT_LAUNCH",
+    "event_name": "[민주 유통가] LG생활건강·에이피알·쿠팡 R.LUX",
+    "event_date": "2026-12-01",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-01",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 78,
+    "insight": {
+      "score": 78,
+      "tier": "FOCUS",
+      "label": "근거 충실",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 19,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 18,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 10,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 날짜 확정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 6건"
+      ],
+      "missing": [],
+      "history_confidence": "DEVELOPING",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 252500.0,
+        "return_20d": -0.026975,
+        "volume_ratio_20d": 1.168,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "051900"
+      },
+      "coverage": {
+        "eligible_events": 19,
+        "priced_events": 19,
+        "complete_events": 6,
+        "security_samples": 6,
+        "not_calculated_events": 0,
+        "completion_percent": 32
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "http://www.iminju.net/news/articleView.html?idxno=173304"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_1b28ecd2c2230847ce60297917d1941240fe16e3",
+    "d_day": 1,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "278470",
+    "primary_ticker": "278470",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "278470",
+        "company_name": "에이피알",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 에이피알",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.s-journal.co.kr/news/articleView.html?idxno=45728",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "에이피알"
+      }
+    ],
+    "company": "에이피알",
+    "event_type": "M_AND_A",
+    "event_name": "[김병훈의 성공 설계도 ②] 매출은 싸게, 이익은 비싸게… 에이피알 수...",
+    "event_date": "2026-12-01",
+    "date_precision": "MONTH",
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-31",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 76,
+    "insight": {
+      "score": 76,
+      "tier": "FOCUS",
+      "label": "근거 충실",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 15,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 20,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 10,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 12건"
+      ],
+      "missing": [],
+      "history_confidence": "SUPPORTED",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 295000.0,
+        "return_20d": 0.130268,
+        "volume_ratio_20d": 1.261,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "278470"
+      },
+      "coverage": {
+        "eligible_events": 19,
+        "priced_events": 18,
+        "complete_events": 12,
+        "security_samples": 12,
+        "not_calculated_events": 1,
+        "completion_percent": 63
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.s-journal.co.kr/news/articleView.html?idxno=45728"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_095be3dc0d33d733b1910c6003c22c13f39304a2",
+    "d_day": 1,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "278470",
+    "primary_ticker": "278470",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "278470",
+        "company_name": "에이피알",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 에이피알",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.etnews.com/20261130000203",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "에이피알"
+      }
+    ],
+    "company": "에이피알",
+    "event_type": "PRODUCT_LAUNCH",
+    "event_name": "에이피알, 미용 의료기기 첫 제품 '메디큐브 맥스트리' 출시",
+    "event_date": "2026-12-01",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-01",
+    "window_end": "2026-12-01",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 78,
+    "insight": {
+      "score": 78,
+      "tier": "FOCUS",
+      "label": "근거 충실",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 19,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 18,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 10,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 날짜 확정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 6건"
+      ],
+      "missing": [],
+      "history_confidence": "DEVELOPING",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 295000.0,
+        "return_20d": 0.130268,
+        "volume_ratio_20d": 1.261,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "278470"
+      },
+      "coverage": {
+        "eligible_events": 19,
+        "priced_events": 19,
+        "complete_events": 6,
+        "security_samples": 6,
+        "not_calculated_events": 0,
+        "completion_percent": 32
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.etnews.com/20261130000203"
+  },
+  {
     "event_id": "KR_NEWS_FUTURE_8c402c069d2a1c84e5dfa6f886c09757fd157d11",
     "d_day": 2,
     "d_day_far_future": false,
@@ -11736,14 +12220,126 @@
     "source_url": "https://www.startuptoday.co.kr/news/articleView.html?idxno=819855"
   },
   {
+    "event_id": "KR_NEWS_FUTURE_570c6aed49064e8fb7cfa2de93f02a39b1377ca8",
+    "d_day": 2,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "005930",
+    "primary_ticker": "",
+    "anchor_status": "theme_proxy_only",
+    "related_securities": [
+      {
+        "ticker": "005930",
+        "company_name": "삼성전자",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 삼성전자",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.newspim.com/news/view/20261130000601",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "삼성전자"
+      }
+    ],
+    "company": "삼성",
+    "event_type": "APPROVAL",
+    "event_name": "삼성, 美 테일러 2공장 양산 4년 앞당긴다…AI 반도체 수주에 증설 속도",
+    "event_date": "2026-12-02",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-02",
+    "window_end": "2026-12-02",
+    "relation_grade": "THEME",
+    "relation_score": 35,
+    "relation_type": "CONTEXT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 45,
+    "insight": {
+      "score": 45,
+      "tier": "CHECK",
+      "label": "추가 확인",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 19,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 6,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 0,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 10,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 날짜 확정",
+        "검증된 개별 관련주 부족",
+        "D+5 완료 사건 0건"
+      ],
+      "missing": [
+        "검증된 개별 관련주",
+        "충분한 과거 사건 표본"
+      ],
+      "history_confidence": "NONE",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 177900.0,
+        "return_20d": -0.209333,
+        "volume_ratio_20d": 0.564,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "005930"
+      },
+      "coverage": {
+        "eligible_events": 0,
+        "priced_events": 0,
+        "complete_events": 0,
+        "security_samples": 0,
+        "not_calculated_events": 0,
+        "completion_percent": null
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.newspim.com/news/view/20261130000601"
+  },
+  {
     "event_id": "KR_KIND_IPO_579399b1279d4608504332a0b8ecedbf733f8573",
     "d_day": 3,
     "d_day_far_future": false,
     "country": "KR",
-    "ticker": "0162D0",
+    "ticker": "0175C0",
     "primary_ticker": "",
     "anchor_status": "b_only",
     "related_securities": [
+      {
+        "ticker": "0175C0",
+        "company_name": "유캐스트",
+        "relation_grade": "B",
+        "relation_score": 76,
+        "relation_type": "IPO_INVESTOR",
+        "evidence_text": "유캐스트: 엔키화이트햇 12월1~2일·우리투자스팩1호 12월2~3일 개인 대상 일반청약 진행 12월 첫째 주(11월30일~12월4일) 기업공개(IPO) 시장에서는 유캐스트와 신영스팩12호 가 상장한다 | https://dealsite.co.kr/articles/173640",
+        "evidence_source": "",
+        "source_url": "",
+        "relation_known_date": "",
+        "ingest_mode": "AUTO",
+        "from_entity": ""
+      },
       {
         "ticker": "0162D0",
         "company_name": "동원파츠",
@@ -11829,7 +12425,7 @@
       },
       "reasons": [
         "공식 일정 · 날짜 확정",
-        "직접 0개 · 경제관계 3개",
+        "직접 0개 · 경제관계 4개",
         "D+5 완료 사건 15건"
       ],
       "missing": [],
@@ -12630,7 +13226,7 @@
     "source_url": "https://biz.newdaily.co.kr/site/data/html/2026/11/26/2026112650175.html"
   },
   {
-    "event_id": "KR_NEWS_FUTURE_bfe74adbec517305a2a6f3d609bedc63021dbcab",
+    "event_id": "KR_NEWS_FUTURE_11e8c6f263204537d57baeb86531b3738b39beb3",
     "d_day": 4,
     "d_day_far_future": false,
     "country": "KR",
@@ -12646,15 +13242,15 @@
         "relation_type": "DIRECT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: 삼성SDI",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://www.ebn.co.kr/news/articleView.html?idxno=1733290",
-        "relation_known_date": "2026-11-27",
+        "source_url": "https://www.autodaily.co.kr/news/articleView.html?idxno=602549",
+        "relation_known_date": "2026-11-30",
         "ingest_mode": "AUTO",
         "from_entity": "삼성SDI"
       }
     ],
     "company": "삼성SDI",
     "event_type": "TENDER",
-    "event_name": "삼성SDI, 3차 ESS 입찰 선두…SK온 37% 확보",
+    "event_name": "2조원대 ESS 수주 전, 삼성SDI가 63% 확보⋯'3차 입찰' 4일 최종 결정",
     "event_date": "2026-12-04",
     "date_precision": "EXACT_DATE",
     "window_start": "2026-12-04",
@@ -12723,7 +13319,7 @@
     },
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
-    "source_url": "https://www.ebn.co.kr/news/articleView.html?idxno=1733290"
+    "source_url": "https://www.autodaily.co.kr/news/articleView.html?idxno=602549"
   },
   {
     "event_id": "KR_NEWS_FUTURE_e91e354933391c7ce1432301527c42534bcb6c83",
@@ -12912,6 +13508,203 @@
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
     "source_url": "https://www.joongangenews.com/news/articleView.html?idxno=567138"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_4c0fdba3827ddd73d9ba1b3bc34994a1d80f446d",
+    "d_day": 4,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "005930",
+    "primary_ticker": "",
+    "anchor_status": "theme_proxy_only",
+    "related_securities": [
+      {
+        "ticker": "005930",
+        "company_name": "삼성전자",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 삼성전자",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.newspim.com/news/view/20261130000601",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "삼성전자"
+      }
+    ],
+    "company": "삼성",
+    "event_type": "CAPEX",
+    "event_name": "삼성, 美 테일러 2공장 양산 4년 앞당긴다…AI 반도체 수주에 증설 속도",
+    "event_date": "2026-12-04",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-04",
+    "window_end": "2026-12-04",
+    "relation_grade": "THEME",
+    "relation_score": 35,
+    "relation_type": "CONTEXT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 45,
+    "insight": {
+      "score": 45,
+      "tier": "CHECK",
+      "label": "추가 확인",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 19,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 6,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 0,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 10,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 날짜 확정",
+        "검증된 개별 관련주 부족",
+        "D+5 완료 사건 0건"
+      ],
+      "missing": [
+        "검증된 개별 관련주",
+        "충분한 과거 사건 표본"
+      ],
+      "history_confidence": "NONE",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 177900.0,
+        "return_20d": -0.209333,
+        "volume_ratio_20d": 0.564,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "005930"
+      },
+      "coverage": {
+        "eligible_events": 0,
+        "priced_events": 0,
+        "complete_events": 0,
+        "security_samples": 0,
+        "not_calculated_events": 0,
+        "completion_percent": null
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.newspim.com/news/view/20261130000601"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_b4963754e0a9b27f85cb9a4b847e1b83273df190",
+    "d_day": 4,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "006360",
+    "primary_ticker": "",
+    "anchor_status": "theme_proxy_only",
+    "related_securities": [
+      {
+        "ticker": "006360",
+        "company_name": "GS건설",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: GS건설",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611291158479240077",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "GS건설"
+      }
+    ],
+    "company": "현대 ‘15조’ 눈앞",
+    "event_type": "TENDER",
+    "event_name": "[이번주 재개발ㆍ재건축] 현대 ‘15조’ 눈앞…GS ‘10조 클럽’ 초읽기",
+    "event_date": "2026-12-04",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-04",
+    "window_end": "2026-12-04",
+    "relation_grade": "THEME",
+    "relation_score": 35,
+    "relation_type": "CONTEXT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 63,
+    "insight": {
+      "score": 63,
+      "tier": "CHECK",
+      "label": "추가 확인",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 19,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 6,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 18,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 10,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 날짜 확정",
+        "검증된 개별 관련주 부족",
+        "D+5 완료 사건 7건"
+      ],
+      "missing": [
+        "검증된 개별 관련주"
+      ],
+      "history_confidence": "DEVELOPING",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 26800.0,
+        "return_20d": 0.030769,
+        "volume_ratio_20d": 0.439,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "006360"
+      },
+      "coverage": {
+        "eligible_events": 15,
+        "priced_events": 13,
+        "complete_events": 7,
+        "security_samples": 10,
+        "not_calculated_events": 2,
+        "completion_percent": 47
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611291158479240077"
   },
   {
     "event_id": "KR_NEWS_FUTURE_6197fca1df09d79803562d0d6d581a79f5977762",
@@ -13108,7 +13901,7 @@
     "source_url": "https://www.ajunews.com/view/20261126154417885"
   },
   {
-    "event_id": "KR_NEWS_FUTURE_1f3108214ec4cbd8a3cd5c78a37f7a41e152c6a1",
+    "event_id": "KR_NEWS_FUTURE_23ea1d04cceca3788761e96134a006494f785584",
     "d_day": 7,
     "d_day_far_future": false,
     "country": "KR",
@@ -13124,8 +13917,8 @@
         "relation_type": "DIRECT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: 진에어",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://www.sisajournal-e.com/news/articleView.html?idxno=425188",
-        "relation_known_date": "2026-11-20",
+        "source_url": "https://dealsite.co.kr/articles/173413",
+        "relation_known_date": "2026-11-30",
         "ingest_mode": "AUTO",
         "from_entity": "진에어"
       },
@@ -13137,15 +13930,15 @@
         "relation_type": "CONTEXT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: 에어부산",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://www.sisajournal-e.com/news/articleView.html?idxno=425188",
-        "relation_known_date": "2026-11-20",
+        "source_url": "https://dealsite.co.kr/articles/173413",
+        "relation_known_date": "2026-11-30",
         "ingest_mode": "AUTO",
         "from_entity": "에어부산"
       }
     ],
     "company": "진에어",
     "event_type": "M_AND_A",
-    "event_name": "진에어·에어부산 합병 주총 두 달 연기···바빠진 통합 LCC 출범 여정",
+    "event_name": "이진호 진에어 부사장, '통합 LCC 첫 수장' 예약",
     "event_date": "2026-12-07",
     "date_precision": "EXACT_DATE",
     "window_start": "2026-12-07",
@@ -13154,9 +13947,9 @@
     "relation_score": 100,
     "relation_type": "DIRECT_MENTION",
     "relation_ingest_mode": "AUTO",
-    "event_score": 74,
+    "event_score": 75,
     "insight": {
-      "score": 74,
+      "score": 75,
       "tier": "FOCUS",
       "label": "근거 충실",
       "components": {
@@ -13182,7 +13975,7 @@
         },
         "timing": {
           "label": "일정 접근·신선도",
-          "points": 9,
+          "points": 10,
           "max": 10
         }
       },
@@ -13215,7 +14008,7 @@
     },
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
-    "source_url": "https://www.sisajournal-e.com/news/articleView.html?idxno=425188"
+    "source_url": "https://dealsite.co.kr/articles/173413"
   },
   {
     "event_id": "KR_NEWS_FUTURE_c923b50e9e1f7a441292bf2a6761532a4acade8f",
@@ -14245,7 +15038,7 @@
         "price": 7297.4902,
         "return_20d": -0.054777,
         "volume_ratio_20d": 0.662,
-        "sessions": 70,
+        "sessions": 69,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -16975,6 +17768,117 @@
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
     "source_url": "https://sateconomy.co.kr/news/view/1065598861895194"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_0621298bdb6ea18bc4529524f011564685809036",
+    "d_day": 12,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "047040",
+    "primary_ticker": "",
+    "anchor_status": "theme_proxy_only",
+    "related_securities": [
+      {
+        "ticker": "047040",
+        "company_name": "대우건설",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 대우건설",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611290940268620062",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "대우건설"
+      },
+      {
+        "ticker": "000720",
+        "company_name": "현대건설",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 현대건설",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611290940268620062",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "현대건설"
+      }
+    ],
+    "company": "목동 14개 단지 중 6곳 시공사 윤곽",
+    "event_type": "TENDER",
+    "event_name": "목동 14개 단지 중 6곳 시공사 윤곽…눈치게임서 조건 싸움으로",
+    "event_date": "2026-12-12",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-12",
+    "window_end": "2026-12-12",
+    "relation_grade": "THEME",
+    "relation_score": 35,
+    "relation_type": "CONTEXT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 61,
+    "insight": {
+      "score": 61,
+      "tier": "CHECK",
+      "label": "추가 확인",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 19,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 6,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 18,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 8,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 날짜 확정",
+        "검증된 개별 관련주 부족",
+        "D+5 완료 사건 7건"
+      ],
+      "missing": [
+        "검증된 개별 관련주"
+      ],
+      "history_confidence": "DEVELOPING",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 10290.0,
+        "return_20d": -0.057692,
+        "volume_ratio_20d": 0.612,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "047040"
+      },
+      "coverage": {
+        "eligible_events": 15,
+        "priced_events": 13,
+        "complete_events": 7,
+        "security_samples": 10,
+        "not_calculated_events": 2,
+        "completion_percent": 47
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202611290940268620062"
   },
   {
     "event_id": "KR_NEWS_FUTURE_b2f3dadbc62ab2ffd6f3bbe80433202dbc448cad",
@@ -20845,128 +21749,6 @@
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
     "source_url": "https://www.vegannews.co.kr/news/article.html?no=410857"
-  },
-  {
-    "event_id": "KR_KIND_IPO_053ff0fde7b70d248fe0b2d388e8e37366b64306",
-    "d_day": 22,
-    "d_day_far_future": false,
-    "country": "KR",
-    "ticker": "066970",
-    "primary_ticker": "",
-    "anchor_status": "b_only",
-    "related_securities": [
-      {
-        "ticker": "066970",
-        "company_name": "엘앤에프",
-        "relation_grade": "B",
-        "relation_score": 90,
-        "relation_type": "IPO_PARENT",
-        "evidence_text": "엘앤에프: 엘앤에프는 자회사 제이에이치화학공업(JHC)과 씨아이에스케미칼 을 중심으로 NCM과 LFP 배터리 리사이클링 체계를 구축하고 있으며, 폐배터리 전처리부터 후처리까지 이어지는 밸류체인 완성에 나서고 있다 | https://www.todayenergy.kr/news/articleView.html?idxno=301049",
-        "evidence_source": "",
-        "source_url": "",
-        "relation_known_date": "",
-        "ingest_mode": "AUTO",
-        "from_entity": ""
-      },
-      {
-        "ticker": "439270",
-        "company_name": "크리에이츠",
-        "relation_grade": "B",
-        "relation_score": 76,
-        "relation_type": "IPO_INVESTOR",
-        "evidence_text": "크리에이츠: 28일 금융투자업계에 따르면 크리에이츠, 영광와이케이엠씨, 씨엔티테크, 싸이몬, 씨아이에스케미칼 , 엠아이티, 에이스엔지니어링 등이 기업공개(IPO) 재도전에 나섰다 | https://www.hankyung.com/article/2026092800901",
-        "evidence_source": "",
-        "source_url": "",
-        "relation_known_date": "",
-        "ingest_mode": "AUTO",
-        "from_entity": ""
-      },
-      {
-        "ticker": "345290",
-        "company_name": "영광와이케이엠씨",
-        "relation_grade": "B",
-        "relation_score": 76,
-        "relation_type": "IPO_INVESTOR",
-        "evidence_text": "영광와이케이엠씨: 28일 금융투자업계에 따르면 크리에이츠, 영광와이케이엠씨, 씨엔티테크, 싸이몬, 씨아이에스케미칼 , 엠아이티, 에이스엔지니어링 등이 기업공개(IPO) 재도전에 나섰다 | https://www.hankyung.com/article/2026092800901",
-        "evidence_source": "",
-        "source_url": "",
-        "relation_known_date": "",
-        "ingest_mode": "AUTO",
-        "from_entity": ""
-      }
-    ],
-    "company": "씨아이에스케미칼",
-    "event_type": "IPO_LISTING",
-    "event_name": "씨아이에스케미칼 상장예정일",
-    "event_date": "2026-12-22",
-    "date_precision": "EXACT_DATE",
-    "window_start": "2026-12-22",
-    "window_end": "2026-12-22",
-    "relation_grade": "B",
-    "relation_score": 90,
-    "relation_type": "IPO_PARENT",
-    "relation_ingest_mode": "AUTO",
-    "event_score": 88,
-    "insight": {
-      "score": 88,
-      "tier": "FOCUS",
-      "label": "근거 충실",
-      "components": {
-        "schedule": {
-          "label": "일정 신뢰도",
-          "points": 30,
-          "max": 30
-        },
-        "relation": {
-          "label": "관련주 근거",
-          "points": 20,
-          "max": 25
-        },
-        "history": {
-          "label": "과거 비교 근거",
-          "points": 20,
-          "max": 25
-        },
-        "market": {
-          "label": "현재 가격 관측",
-          "points": 10,
-          "max": 10
-        },
-        "timing": {
-          "label": "일정 접근·신선도",
-          "points": 8,
-          "max": 10
-        }
-      },
-      "reasons": [
-        "공식 일정 · 날짜 확정",
-        "직접 0개 · 경제관계 3개",
-        "D+5 완료 사건 15건"
-      ],
-      "missing": [],
-      "history_confidence": "SUPPORTED",
-      "market": {
-        "as_of": "2026-11-27",
-        "price": 72400.0,
-        "return_20d": -0.117073,
-        "volume_ratio_20d": 0.833,
-        "sessions": 67,
-        "source": "Yahoo Finance",
-        "ticker": "066970"
-      },
-      "coverage": {
-        "eligible_events": 17,
-        "priced_events": 16,
-        "complete_events": 15,
-        "security_samples": 71,
-        "not_calculated_events": 1,
-        "completion_percent": 88
-      },
-      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
-    },
-    "status": "CONFIRMED",
-    "source_name": "KIND_IPO",
-    "source_url": "https://kind.krx.co.kr/listinvstg/pubofrprogcom.do?method=searchPubofrProgComMain"
   },
   {
     "event_id": "KR_NEWS_FUTURE_8556d940f8782431cafb48e06eeddd18e6d7b2f8",
@@ -28655,15 +29437,15 @@
         "relation_type": "DIRECT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: 셀트리온",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://www.lawissue.co.kr/view.php?ud=202611271900051251f4ab64559d_12",
-        "relation_known_date": "2026-11-27",
+        "source_url": "https://www.pointe.co.kr/news/articleView.html?idxno=88613",
+        "relation_known_date": "2026-11-30",
         "ingest_mode": "AUTO",
         "from_entity": "셀트리온"
       }
     ],
     "company": "셀트리온",
     "event_type": "CLINICAL_RESULT",
-    "event_name": "셀트리온, ‘JSIBD 2026’서 램시마SC 日 임상 3상 결과 발표",
+    "event_name": "셀트리온, 중국 쑤저우에 '오픈이노베이션센터' 개소…한·중·일 바이오...",
     "event_date": "2027-01-01",
     "date_precision": "YEAR",
     "window_start": "2027-01-01",
@@ -28732,7 +29514,7 @@
     },
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
-    "source_url": "https://www.lawissue.co.kr/view.php?ud=202611271900051251f4ab64559d_12"
+    "source_url": "https://www.pointe.co.kr/news/articleView.html?idxno=88613"
   },
   {
     "event_id": "KR_NEWS_FUTURE_68461e432e46354d66b0f7471649210f94dea2a5",
@@ -40922,7 +41704,7 @@
     "source_url": "https://www.mk.co.kr/article/12212597"
   },
   {
-    "event_id": "KR_NEWS_FUTURE_47e4b8352f23a1a422e1b7d2f57bbeaafec99739",
+    "event_id": "KR_NEWS_FUTURE_123af2fb64cf777772d8e9c403b9dbe8afd2550e",
     "d_day": 32,
     "d_day_far_future": false,
     "country": "KR",
@@ -40938,15 +41720,15 @@
         "relation_type": "DIRECT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: 삼성SDI",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "http://www.issuenbiz.com/news/articleView.html?idxno=81439",
-        "relation_known_date": "2026-11-11",
+        "source_url": "https://www.theguru.co.kr/news/article.html?no=110358",
+        "relation_known_date": "2026-11-30",
         "ingest_mode": "AUTO",
         "from_entity": "삼성SDI"
       }
     ],
     "company": "삼성SDI",
     "event_type": "PLANT_OPERATION",
-    "event_name": "[뉴스이슈&비즈] 삼성SDI·LG엔솔, BMW 젠6 배터리 셀 공급…유럽·미국...",
+    "event_name": "'ESS 본격 생산' 삼성SDI·스텔란티스 북미 합작사, HR역량 강화…최고인...",
     "event_date": "2027-01-01",
     "date_precision": "YEAR",
     "window_start": "2027-01-01",
@@ -40955,9 +41737,9 @@
     "relation_score": 100,
     "relation_type": "DIRECT_MENTION",
     "relation_ingest_mode": "AUTO",
-    "event_score": 46,
+    "event_score": 49,
     "insight": {
-      "score": 46,
+      "score": 49,
       "tier": "WATCH",
       "label": "일정 관찰",
       "components": {
@@ -40973,7 +41755,7 @@
         },
         "history": {
           "label": "과거 비교 근거",
-          "points": 0,
+          "points": 2,
           "max": 25
         },
         "market": {
@@ -40983,19 +41765,19 @@
         },
         "timing": {
           "label": "일정 접근·신선도",
-          "points": 4,
+          "points": 5,
           "max": 10
         }
       },
       "reasons": [
         "기사 기반 일정 · 기간형 일정",
         "직접 1개 · 경제관계 0개",
-        "D+5 완료 사건 0건"
+        "D+5 완료 사건 1건 · 소표본"
       ],
       "missing": [
         "충분한 과거 사건 표본"
       ],
-      "history_confidence": "NONE",
+      "history_confidence": "LIMITED",
       "market": {
         "as_of": "2026-11-27",
         "price": 449000.0,
@@ -41006,18 +41788,18 @@
         "ticker": "006400"
       },
       "coverage": {
-        "eligible_events": 0,
-        "priced_events": 0,
-        "complete_events": 0,
-        "security_samples": 0,
+        "eligible_events": 1,
+        "priced_events": 1,
+        "complete_events": 1,
+        "security_samples": 1,
         "not_calculated_events": 0,
-        "completion_percent": null
+        "completion_percent": 100
       },
       "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
     },
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
-    "source_url": "http://www.issuenbiz.com/news/articleView.html?idxno=81439"
+    "source_url": "https://www.theguru.co.kr/news/article.html?no=110358"
   },
   {
     "event_id": "KR_NEWS_FUTURE_de2602819e0960b09eb6f391b154d401affb7a13",
@@ -44042,7 +44824,7 @@
     "source_url": "https://www.newspim.com/news/view/20261111001522"
   },
   {
-    "event_id": "KR_NEWS_FUTURE_44920ded422672c6b45be9d20ae7fca94e4057e0",
+    "event_id": "KR_NEWS_FUTURE_2cbe37f27ea8c40f00d47da8103481a2c2281d9e",
     "d_day": 32,
     "d_day_far_future": false,
     "country": "KR",
@@ -44058,15 +44840,15 @@
         "relation_type": "DIRECT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: 고려아연",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://www.asiatoday.co.kr/kn/view.php?key=20261127010010870",
-        "relation_known_date": "2026-11-27",
+        "source_url": "https://www.bloter.net/news/articleView.html?idxno=679971",
+        "relation_known_date": "2026-11-30",
         "ingest_mode": "AUTO",
         "from_entity": "고려아연"
       }
     ],
     "company": "고려아연",
     "event_type": "CAPEX",
-    "event_name": "미·중 광물 패권 경쟁에 몸값 높아진 고려아연…최윤범의 '10조 승부수...",
+    "event_name": "'최윤범의 승부수'…고려아연, 핵심광물로 도약",
     "event_date": "2027-01-01",
     "date_precision": "YEAR",
     "window_start": "2027-01-01",
@@ -44137,7 +44919,7 @@
     },
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
-    "source_url": "https://www.asiatoday.co.kr/kn/view.php?key=20261127010010870"
+    "source_url": "https://www.bloter.net/news/articleView.html?idxno=679971"
   },
   {
     "event_id": "KR_NEWS_FUTURE_4b8de65706d24839a9b989be762b1bdd4fa3ff34",
@@ -49927,7 +50709,7 @@
     "source_url": "https://view.asiae.co.kr/article/2026111314391974839"
   },
   {
-    "event_id": "KR_NEWS_FUTURE_0cdddcc2d3149d6e73673c8a6d61ff84d0e6f462",
+    "event_id": "KR_NEWS_FUTURE_a361fa4350f171a012401573a3a6636eb45e5488",
     "d_day": 32,
     "d_day_far_future": false,
     "country": "KR",
@@ -49943,8 +50725,8 @@
         "relation_type": "DIRECT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: 고려아연",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "http://www.inews24.com/view/2031347",
-        "relation_known_date": "2026-11-27",
+        "source_url": "https://it.chosun.com/news/articleView.html?idxno=3000000002116",
+        "relation_known_date": "2026-11-30",
         "ingest_mode": "AUTO",
         "from_entity": "고려아연"
       },
@@ -49956,15 +50738,15 @@
         "relation_type": "CONTEXT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: 신한투자증권",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "http://www.inews24.com/view/2031347",
-        "relation_known_date": "2026-11-27",
+        "source_url": "https://it.chosun.com/news/articleView.html?idxno=3000000002116",
+        "relation_known_date": "2026-11-30",
         "ingest_mode": "AUTO",
         "from_entity": "신한투자증권"
       }
     ],
     "company": "고려아연",
     "event_type": "CAPEX",
-    "event_name": "증권가, 최윤범 주도 고려아연 중장기 성장 기대⋯미·중 패권경제에 핵...",
+    "event_name": "\"4분기가 바닥, 10조 美 제련소 순항\"…고려아연, 탈중국·핵심광물 업고...",
     "event_date": "2027-01-01",
     "date_precision": "YEAR",
     "window_start": "2027-01-01",
@@ -50035,7 +50817,7 @@
     },
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
-    "source_url": "http://www.inews24.com/view/2031347"
+    "source_url": "https://it.chosun.com/news/articleView.html?idxno=3000000002116"
   },
   {
     "event_id": "KR_NEWS_FUTURE_151cab82ea0c48854394dd66ad58bb4ed8eeb0a8",
@@ -52616,7 +53398,7 @@
     "source_url": "https://www.fntimes.com/html/view.php?ud=202611161446305136fa6b69a559_18"
   },
   {
-    "event_id": "KR_NEWS_FUTURE_2757f99fff8b15db9e267f61a43338b2357ab807",
+    "event_id": "KR_NEWS_FUTURE_56804165d7a3a2cf5a3e6055d1423cc97d1dccce",
     "d_day": 32,
     "d_day_far_future": false,
     "country": "KR",
@@ -52632,15 +53414,15 @@
         "relation_type": "DIRECT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: 삼성중공업",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "http://www.4th.kr/news/articleView.html?idxno=2121997",
-        "relation_known_date": "2026-11-16",
+        "source_url": "https://www.youthdaily.co.kr/news/article.html?no=230442",
+        "relation_known_date": "2026-11-30",
         "ingest_mode": "AUTO",
         "from_entity": "삼성중공업"
       }
     ],
     "company": "삼성중공업",
     "event_type": "CAPEX",
-    "event_name": "최성안 삼성중공업 '근시안 경영'…R&D 투자 조선 3사 꼴찌",
+    "event_name": "삼성중공업, 올해 시설투자 29.4% 감액…내년엔 4천900억",
     "event_date": "2027-01-01",
     "date_precision": "YEAR",
     "window_start": "2027-01-01",
@@ -52649,9 +53431,9 @@
     "relation_score": 100,
     "relation_type": "DIRECT_MENTION",
     "relation_ingest_mode": "AUTO",
-    "event_score": 48,
+    "event_score": 49,
     "insight": {
-      "score": 48,
+      "score": 49,
       "tier": "WATCH",
       "label": "일정 관찰",
       "components": {
@@ -52677,7 +53459,7 @@
         },
         "timing": {
           "label": "일정 접근·신선도",
-          "points": 4,
+          "points": 5,
           "max": 10
         }
       },
@@ -52711,7 +53493,7 @@
     },
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
-    "source_url": "http://www.4th.kr/news/articleView.html?idxno=2121997"
+    "source_url": "https://www.youthdaily.co.kr/news/article.html?no=230442"
   },
   {
     "event_id": "KR_NEWS_FUTURE_8338b151db1c6e228a0af0b4eeab95a0edadc4b5",
@@ -53835,7 +54617,7 @@
     "source_url": "https://www.theguru.co.kr/news/article.html?no=109815"
   },
   {
-    "event_id": "KR_NEWS_FUTURE_3aac9d51969268fc263267d615269de7e30f7a77",
+    "event_id": "KR_NEWS_FUTURE_fdc34d5f96420cc5b65bc4c5f8839a41d88709cb",
     "d_day": 32,
     "d_day_far_future": false,
     "country": "KR",
@@ -53851,15 +54633,15 @@
         "relation_type": "CONTEXT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: 삼성전자",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://www.ebn.co.kr/news/articleView.html?idxno=1733327",
-        "relation_known_date": "2026-11-29",
+        "source_url": "http://www.joseilbo.com/news/news_read.php?uid=580384&class=17&grp=",
+        "relation_known_date": "2026-11-25",
         "ingest_mode": "AUTO",
         "from_entity": "삼성전자"
       }
     ],
-    "company": "美 증설 압박에 메모리 고점론까지",
+    "company": "삼전하닉 8% 급락",
     "event_type": "CAPEX",
-    "event_name": "美 증설 압박에 메모리 고점론까지…삼성·SK, 내년 투자 '고차방정식'",
+    "event_name": "삼전하닉 8% 급락…젠슨 황 복귀 효과 하루 만에 사라졌다 [칩칩폭폭]",
     "event_date": "2027-01-01",
     "date_precision": "YEAR",
     "window_start": "2027-01-01",
@@ -53931,7 +54713,7 @@
     },
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
-    "source_url": "https://www.ebn.co.kr/news/articleView.html?idxno=1733327"
+    "source_url": "http://www.joseilbo.com/news/news_read.php?uid=580384&class=17&grp="
   },
   {
     "event_id": "KR_NEWS_FUTURE_45080c9cef9edab32100c312417eb4e817330333",
@@ -64421,15 +65203,15 @@
         "relation_type": "DIRECT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: 누보",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://www.mt.co.kr/stock/2026/11/24/2026112408122432430",
-        "relation_known_date": "2026-11-24",
+        "source_url": "https://www.edaily.co.kr/News/Read?newsId=02115606645650968&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+        "relation_known_date": "2026-11-30",
         "ingest_mode": "AUTO",
         "from_entity": "누보"
       }
     ],
     "company": "누보",
     "event_type": "CAPEX",
-    "event_name": "누보, 3분기 만에 작년 실적 넘었다…코팅비료 증설 로 내년 '퀀텀점프'...",
+    "event_name": "누보, 비료에 말차까지 수출 확대… 내년 영업익 88% 증가 전망-IR협의회",
     "event_date": "2027-01-01",
     "date_precision": "YEAR",
     "window_start": "2027-01-01",
@@ -64500,7 +65282,7 @@
     },
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
-    "source_url": "https://www.mt.co.kr/stock/2026/11/24/2026112408122432430"
+    "source_url": "https://www.edaily.co.kr/News/Read?newsId=02115606645650968&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article"
   },
   {
     "event_id": "KR_NEWS_FUTURE_1c1376b520b119a2df2bb8b0a1615a2b850ee4eb",
@@ -73034,6 +73816,689 @@
     "source_url": "http://sateconomy.co.kr/news/view/1065605196750499"
   },
   {
+    "event_id": "KR_NEWS_FUTURE_47ad03b953b22c52474f8b41f70a645ab525f352",
+    "d_day": 32,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "011330",
+    "primary_ticker": "011330",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "011330",
+        "company_name": "유니켐",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 유니켐",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202611300850198520105361",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "유니켐"
+      }
+    ],
+    "company": "유니켐",
+    "event_type": "M_AND_A",
+    "event_name": "[더벨][Company Watch] 휴머노이드 '손 기술' 경쟁, 유니켐 전자피부 재조...",
+    "event_date": "2027-01-01",
+    "date_precision": "MONTH",
+    "window_start": "2027-01-01",
+    "window_end": "2027-01-31",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 71,
+    "insight": {
+      "score": 71,
+      "tier": "FOCUS",
+      "label": "근거 충실",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 15,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 20,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 5,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 12건"
+      ],
+      "missing": [],
+      "history_confidence": "SUPPORTED",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 5590.0,
+        "return_20d": 0.085437,
+        "volume_ratio_20d": 0.874,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "011330"
+      },
+      "coverage": {
+        "eligible_events": 19,
+        "priced_events": 18,
+        "complete_events": 12,
+        "security_samples": 12,
+        "not_calculated_events": 1,
+        "completion_percent": 63
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202611300850198520105361"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_04ca5e1d22325e4d5c2f9bddf279be5ac913c797",
+    "d_day": 32,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "",
+    "primary_ticker": "",
+    "anchor_status": "unmapped_only",
+    "related_securities": [
+      {
+        "ticker": "",
+        "company_name": "",
+        "relation_grade": "UNMAPPED",
+        "relation_score": 0,
+        "relation_type": "UNMAPPED",
+        "evidence_text": "직접 또는 검증된 관련 종목 미매핑",
+        "evidence_source": "",
+        "source_url": "",
+        "relation_known_date": "",
+        "ingest_mode": "AUTO",
+        "from_entity": ""
+      }
+    ],
+    "company": "경영권 매각설에 뛴 다올증권...M&A 기대 그 이상",
+    "event_type": "COURT_RULING",
+    "event_name": "경영권 매각설에 뛴 다올증권...M&A 기대 그 이상",
+    "event_date": "2027-01-01",
+    "date_precision": "MONTH",
+    "window_start": "2027-01-01",
+    "window_end": "2027-01-31",
+    "relation_grade": "UNMAPPED",
+    "relation_score": 0,
+    "relation_type": "UNMAPPED",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 20,
+    "insight": {
+      "score": 20,
+      "tier": "CHECK",
+      "label": "추가 확인",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 15,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 0,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 0,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 0,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 5,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "검증된 개별 관련주 부족",
+        "D+5 완료 사건 0건"
+      ],
+      "missing": [
+        "검증된 개별 관련주",
+        "충분한 과거 사건 표본",
+        "최근 가격·거래량"
+      ],
+      "history_confidence": "NONE",
+      "market": null,
+      "coverage": {
+        "eligible_events": 0,
+        "priced_events": 0,
+        "complete_events": 0,
+        "security_samples": 0,
+        "not_calculated_events": 0,
+        "completion_percent": null
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://theviewers.co.kr/View.aspx?No=4332161"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_29449645b8b5c6c3a7451afe819f7761f67f8b7f",
+    "d_day": 32,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "003850",
+    "primary_ticker": "003850",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "003850",
+        "company_name": "보령",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 보령",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.pharmnews.com/news/articleView.html?idxno=308429",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "보령"
+      }
+    ],
+    "company": "보령",
+    "event_type": "CLINICAL_RESULT",
+    "event_name": "보령, 당뇨병 복합제 '트루버디' 발매 3주년 심포지엄 개최",
+    "event_date": "2027-01-01",
+    "date_precision": "YEAR",
+    "window_start": "2027-01-01",
+    "window_end": "2027-12-31",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 69,
+    "insight": {
+      "score": 69,
+      "tier": "FOCUS",
+      "label": "근거 충실",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 11,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 22,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 5,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 9건"
+      ],
+      "missing": [],
+      "history_confidence": "SUPPORTED",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 8430.0,
+        "return_20d": 0.01444,
+        "volume_ratio_20d": 1.03,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "003850"
+      },
+      "coverage": {
+        "eligible_events": 9,
+        "priced_events": 9,
+        "complete_events": 9,
+        "security_samples": 9,
+        "not_calculated_events": 0,
+        "completion_percent": 100
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.pharmnews.com/news/articleView.html?idxno=308429"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_ab2770ece5dfd0c87dfe5bb1a09d408b0952a5c9",
+    "d_day": 32,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "493280",
+    "primary_ticker": "493280",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "493280",
+        "company_name": "아이엠바이오로직스",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 아이엠바이오로직스",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.newspim.com/news/view/20261130000081",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "아이엠바이오로직스"
+      },
+      {
+        "ticker": "008670",
+        "company_name": "신한투자증권",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 신한투자증권",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.newspim.com/news/view/20261130000081",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "신한투자증권"
+      }
+    ],
+    "company": "아이엠바이오로직스",
+    "event_type": "CLINICAL_RESULT",
+    "event_name": "[모닝 리포트] \"아이엠바이오로직스, 자가면역질환 이중항체 경쟁력에 ...",
+    "event_date": "2027-01-01",
+    "date_precision": "HALF_YEAR",
+    "window_start": "2027-01-01",
+    "window_end": "2027-06-30",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 65,
+    "insight": {
+      "score": 65,
+      "tier": "FOCUS",
+      "label": "근거 충실",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 12,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 22,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 5,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 5,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 9건",
+        "최근 20거래일 20% 이상 상승 · 급등 부담"
+      ],
+      "missing": [],
+      "history_confidence": "SUPPORTED",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 16100.0,
+        "return_20d": 0.223404,
+        "volume_ratio_20d": 3.681,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "493280"
+      },
+      "coverage": {
+        "eligible_events": 9,
+        "priced_events": 9,
+        "complete_events": 9,
+        "security_samples": 9,
+        "not_calculated_events": 0,
+        "completion_percent": 100
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.newspim.com/news/view/20261130000081"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_12d0b80765f5269c05ce9ae9b8c42d8d4ec1e5a2",
+    "d_day": 32,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "476830",
+    "primary_ticker": "476830",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "476830",
+        "company_name": "알지노믹스",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 알지노믹스",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.sedaily.com/article/20120371?ref=naver",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "알지노믹스"
+      }
+    ],
+    "company": "알지노믹스",
+    "event_type": "CLINICAL_RESULT",
+    "event_name": "알지노믹스 “ 임상 서 RNA 기술력 검증…비만·암백신도 적용 가능”",
+    "event_date": "2027-01-01",
+    "date_precision": "YEAR",
+    "window_start": "2027-01-01",
+    "window_end": "2027-12-31",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 64,
+    "insight": {
+      "score": 64,
+      "tier": "WATCH",
+      "label": "일정 관찰",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 11,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 22,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 5,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 5,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 9건",
+        "최근 20거래일 20% 이상 상승 · 급등 부담"
+      ],
+      "missing": [],
+      "history_confidence": "SUPPORTED",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 26550.0,
+        "return_20d": 0.246479,
+        "volume_ratio_20d": 2.73,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "476830"
+      },
+      "coverage": {
+        "eligible_events": 9,
+        "priced_events": 9,
+        "complete_events": 9,
+        "security_samples": 9,
+        "not_calculated_events": 0,
+        "completion_percent": 100
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.sedaily.com/article/20120371?ref=naver"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_459c474b70e8b86ddbb548358995e6e336d63a11",
+    "d_day": 32,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "007570",
+    "primary_ticker": "007570",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "007570",
+        "company_name": "일양약품",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 일양약품",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.pharmnews.com/news/articleView.html?idxno=308422",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "일양약품"
+      }
+    ],
+    "company": "일양약품",
+    "event_type": "COURT_RULING",
+    "event_name": "일양약품 놀텍 특허 뚫은 염변경…'4개월 반쪽 독점' 우판권의 명암",
+    "event_date": "2027-01-01",
+    "date_precision": "YEAR",
+    "window_start": "2027-01-01",
+    "window_end": "2027-12-31",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 62,
+    "insight": {
+      "score": 62,
+      "tier": "WATCH",
+      "label": "일정 관찰",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 11,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 15,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 5,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 5건"
+      ],
+      "missing": [],
+      "history_confidence": "DEVELOPING",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 6180.0,
+        "return_20d": -0.112069,
+        "volume_ratio_20d": 1.54,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "007570"
+      },
+      "coverage": {
+        "eligible_events": 6,
+        "priced_events": 6,
+        "complete_events": 5,
+        "security_samples": 5,
+        "not_calculated_events": 0,
+        "completion_percent": 83
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.pharmnews.com/news/articleView.html?idxno=308422"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_76980e146ac74adb6dea06083222eb7762f3bcb9",
+    "d_day": 32,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "185750",
+    "primary_ticker": "185750",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "185750",
+        "company_name": "종근당",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 종근당",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.medicopharma.co.kr/news/articleView.html?idxno=70706",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "종근당"
+      }
+    ],
+    "company": "종근당",
+    "event_type": "CLINICAL_RESULT",
+    "event_name": "종근당, 美 망막신약 도입에 안전장치…성과연동 투자·임의해지권 확보",
+    "event_date": "2027-01-01",
+    "date_precision": "YEAR",
+    "window_start": "2027-01-01",
+    "window_end": "2027-12-31",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 69,
+    "insight": {
+      "score": 69,
+      "tier": "FOCUS",
+      "label": "근거 충실",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 11,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 22,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 5,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 9건"
+      ],
+      "missing": [],
+      "history_confidence": "SUPPORTED",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 58600.0,
+        "return_20d": -0.071315,
+        "volume_ratio_20d": 1.934,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "185750"
+      },
+      "coverage": {
+        "eligible_events": 9,
+        "priced_events": 9,
+        "complete_events": 9,
+        "security_samples": 9,
+        "not_calculated_events": 0,
+        "completion_percent": 100
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.medicopharma.co.kr/news/articleView.html?idxno=70706"
+  },
+  {
     "event_id": "KR_NEWS_FUTURE_909dc2f3a07a8b6180262b1e0330f8f20fb172fa",
     "d_day": 37,
     "d_day_far_future": false,
@@ -74466,7 +75931,7 @@
         "price": 158.5,
         "return_20d": 0.0045,
         "volume_ratio_20d": 0.622,
-        "sessions": 70,
+        "sessions": 69,
         "source": "Yahoo Finance",
         "ticker": "XBI"
       },
@@ -74871,7 +76336,7 @@
         "price": 7297.4902,
         "return_20d": -0.054777,
         "volume_ratio_20d": 0.662,
-        "sessions": 70,
+        "sessions": 69,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -77905,141 +79370,6 @@
     "source_url": "https://www.sedaily.com/article/20118080?ref=naver"
   },
   {
-    "event_id": "KR_NEWS_FUTURE_581f8620b1628801c2ea7cce020eb931a0175847",
-    "d_day": 63,
-    "d_day_far_future": false,
-    "country": "KR",
-    "ticker": "003490",
-    "primary_ticker": "003490",
-    "anchor_status": "anchored_from_relation",
-    "related_securities": [
-      {
-        "ticker": "003490",
-        "company_name": "대한항공",
-        "relation_grade": "A",
-        "relation_score": 100,
-        "relation_type": "DIRECT_MENTION",
-        "evidence_text": "이벤트 원문에 상장사명 명시: 대한항공",
-        "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://biz.newdaily.co.kr/site/data/html/2026/11/25/2026112550353.html",
-        "relation_known_date": "2026-11-25",
-        "ingest_mode": "AUTO",
-        "from_entity": "대한항공"
-      },
-      {
-        "ticker": "020560",
-        "company_name": "아시아나항공",
-        "relation_grade": "THEME",
-        "relation_score": 35,
-        "relation_type": "CONTEXT_MENTION",
-        "evidence_text": "이벤트 원문에 상장사명 명시: 아시아나항공",
-        "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://biz.newdaily.co.kr/site/data/html/2026/11/25/2026112550353.html",
-        "relation_known_date": "2026-11-25",
-        "ingest_mode": "AUTO",
-        "from_entity": "아시아나항공"
-      },
-      {
-        "ticker": "272450",
-        "company_name": "진에어",
-        "relation_grade": "THEME",
-        "relation_score": 35,
-        "relation_type": "CONTEXT_MENTION",
-        "evidence_text": "이벤트 원문에 상장사명 명시: 진에어",
-        "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://biz.newdaily.co.kr/site/data/html/2026/11/25/2026112550353.html",
-        "relation_known_date": "2026-11-25",
-        "ingest_mode": "AUTO",
-        "from_entity": "진에어"
-      },
-      {
-        "ticker": "298690",
-        "company_name": "에어부산",
-        "relation_grade": "THEME",
-        "relation_score": 35,
-        "relation_type": "CONTEXT_MENTION",
-        "evidence_text": "이벤트 원문에 상장사명 명시: 에어부산",
-        "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://biz.newdaily.co.kr/site/data/html/2026/11/25/2026112550353.html",
-        "relation_known_date": "2026-11-25",
-        "ingest_mode": "AUTO",
-        "from_entity": "에어부산"
-      }
-    ],
-    "company": "대한항공",
-    "event_type": "M_AND_A",
-    "event_name": "대한항공 \"거버넌스 구조 탄탄 … LCC 3사 통합효과 1778억원 예상\"",
-    "event_date": "2027-02-01",
-    "date_precision": "MONTH",
-    "window_start": "2027-02-01",
-    "window_end": "2027-02-28",
-    "relation_grade": "A",
-    "relation_score": 100,
-    "relation_type": "DIRECT_MENTION",
-    "relation_ingest_mode": "AUTO",
-    "event_score": 71,
-    "insight": {
-      "score": 71,
-      "tier": "FOCUS",
-      "label": "근거 충실",
-      "components": {
-        "schedule": {
-          "label": "일정 신뢰도",
-          "points": 15,
-          "max": 30
-        },
-        "relation": {
-          "label": "관련주 근거",
-          "points": 21,
-          "max": 25
-        },
-        "history": {
-          "label": "과거 비교 근거",
-          "points": 20,
-          "max": 25
-        },
-        "market": {
-          "label": "현재 가격 관측",
-          "points": 10,
-          "max": 10
-        },
-        "timing": {
-          "label": "일정 접근·신선도",
-          "points": 5,
-          "max": 10
-        }
-      },
-      "reasons": [
-        "기사 기반 일정 · 기간형 일정",
-        "직접 1개 · 경제관계 0개",
-        "D+5 완료 사건 12건"
-      ],
-      "missing": [],
-      "history_confidence": "SUPPORTED",
-      "market": {
-        "as_of": "2026-11-27",
-        "price": 30150.0,
-        "return_20d": 0.135593,
-        "volume_ratio_20d": 0.92,
-        "sessions": 67,
-        "source": "Yahoo Finance",
-        "ticker": "003490"
-      },
-      "coverage": {
-        "eligible_events": 19,
-        "priced_events": 18,
-        "complete_events": 12,
-        "security_samples": 12,
-        "not_calculated_events": 1,
-        "completion_percent": 63
-      },
-      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
-    },
-    "status": "EXPECTED",
-    "source_name": "NEWS_FUTURE",
-    "source_url": "https://biz.newdaily.co.kr/site/data/html/2026/11/25/2026112550353.html"
-  },
-  {
     "event_id": "KR_NEWS_FUTURE_d07f81e3ccb31029697a185852a3d93b9ced9cc3",
     "d_day": 63,
     "d_day_far_future": false,
@@ -78232,6 +79562,141 @@
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
     "source_url": "https://www.fnnews.com/news/202611251846415098"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_581f8620b1628801c2ea7cce020eb931a0175847",
+    "d_day": 63,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "003490",
+    "primary_ticker": "003490",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "003490",
+        "company_name": "대한항공",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 대한항공",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://biz.newdaily.co.kr/site/data/html/2026/11/25/2026112550353.html",
+        "relation_known_date": "2026-11-25",
+        "ingest_mode": "AUTO",
+        "from_entity": "대한항공"
+      },
+      {
+        "ticker": "020560",
+        "company_name": "아시아나항공",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 아시아나항공",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://biz.newdaily.co.kr/site/data/html/2026/11/25/2026112550353.html",
+        "relation_known_date": "2026-11-25",
+        "ingest_mode": "AUTO",
+        "from_entity": "아시아나항공"
+      },
+      {
+        "ticker": "272450",
+        "company_name": "진에어",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 진에어",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://biz.newdaily.co.kr/site/data/html/2026/11/25/2026112550353.html",
+        "relation_known_date": "2026-11-25",
+        "ingest_mode": "AUTO",
+        "from_entity": "진에어"
+      },
+      {
+        "ticker": "298690",
+        "company_name": "에어부산",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 에어부산",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://biz.newdaily.co.kr/site/data/html/2026/11/25/2026112550353.html",
+        "relation_known_date": "2026-11-25",
+        "ingest_mode": "AUTO",
+        "from_entity": "에어부산"
+      }
+    ],
+    "company": "대한항공",
+    "event_type": "M_AND_A",
+    "event_name": "대한항공 \"거버넌스 구조 탄탄 … LCC 3사 통합효과 1778억원 예상\"",
+    "event_date": "2027-02-01",
+    "date_precision": "MONTH",
+    "window_start": "2027-02-01",
+    "window_end": "2027-02-28",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 71,
+    "insight": {
+      "score": 71,
+      "tier": "FOCUS",
+      "label": "근거 충실",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 15,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 20,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 5,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 12건"
+      ],
+      "missing": [],
+      "history_confidence": "SUPPORTED",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 30150.0,
+        "return_20d": 0.135593,
+        "volume_ratio_20d": 0.92,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "003490"
+      },
+      "coverage": {
+        "eligible_events": 19,
+        "priced_events": 18,
+        "complete_events": 12,
+        "security_samples": 12,
+        "not_calculated_events": 1,
+        "completion_percent": 63
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://biz.newdaily.co.kr/site/data/html/2026/11/25/2026112550353.html"
   },
   {
     "event_id": "KR_NEWS_FUTURE_c2b9d0a381de3ef6c64c93dae6715f21f4fb6a4d",
@@ -78980,6 +80445,128 @@
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
     "source_url": "https://www.industrynews.co.kr/news/articleView.html?idxno=90356"
+  },
+  {
+    "event_id": "KR_KIND_IPO_053ff0fde7b70d248fe0b2d388e8e37366b64306",
+    "d_day": 65,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "066970",
+    "primary_ticker": "",
+    "anchor_status": "b_only",
+    "related_securities": [
+      {
+        "ticker": "066970",
+        "company_name": "엘앤에프",
+        "relation_grade": "B",
+        "relation_score": 90,
+        "relation_type": "IPO_PARENT",
+        "evidence_text": "엘앤에프: 엘앤에프는 자회사 제이에이치화학공업(JHC)과 씨아이에스케미칼 을 중심으로 NCM과 LFP 배터리 리사이클링 체계를 구축하고 있으며, 폐배터리 전처리부터 후처리까지 이어지는 밸류체인 완성에 나서고 있다 | https://www.todayenergy.kr/news/articleView.html?idxno=301049",
+        "evidence_source": "",
+        "source_url": "",
+        "relation_known_date": "",
+        "ingest_mode": "AUTO",
+        "from_entity": ""
+      },
+      {
+        "ticker": "439270",
+        "company_name": "크리에이츠",
+        "relation_grade": "B",
+        "relation_score": 76,
+        "relation_type": "IPO_INVESTOR",
+        "evidence_text": "크리에이츠: 28일 금융투자업계에 따르면 크리에이츠, 영광와이케이엠씨, 씨엔티테크, 싸이몬, 씨아이에스케미칼 , 엠아이티, 에이스엔지니어링 등이 기업공개(IPO) 재도전에 나섰다 | https://www.hankyung.com/article/2026092800901",
+        "evidence_source": "",
+        "source_url": "",
+        "relation_known_date": "",
+        "ingest_mode": "AUTO",
+        "from_entity": ""
+      },
+      {
+        "ticker": "345290",
+        "company_name": "영광와이케이엠씨",
+        "relation_grade": "B",
+        "relation_score": 76,
+        "relation_type": "IPO_INVESTOR",
+        "evidence_text": "영광와이케이엠씨: 28일 금융투자업계에 따르면 크리에이츠, 영광와이케이엠씨, 씨엔티테크, 싸이몬, 씨아이에스케미칼 , 엠아이티, 에이스엔지니어링 등이 기업공개(IPO) 재도전에 나섰다 | https://www.hankyung.com/article/2026092800901",
+        "evidence_source": "",
+        "source_url": "",
+        "relation_known_date": "",
+        "ingest_mode": "AUTO",
+        "from_entity": ""
+      }
+    ],
+    "company": "씨아이에스케미칼",
+    "event_type": "IPO_LISTING",
+    "event_name": "씨아이에스케미칼 상장예정일",
+    "event_date": "2027-02-03",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2027-02-03",
+    "window_end": "2027-02-03",
+    "relation_grade": "B",
+    "relation_score": 90,
+    "relation_type": "IPO_PARENT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 85,
+    "insight": {
+      "score": 85,
+      "tier": "FOCUS",
+      "label": "근거 충실",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 30,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 20,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 20,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 5,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "공식 일정 · 날짜 확정",
+        "직접 0개 · 경제관계 3개",
+        "D+5 완료 사건 15건"
+      ],
+      "missing": [],
+      "history_confidence": "SUPPORTED",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 72400.0,
+        "return_20d": -0.117073,
+        "volume_ratio_20d": 0.833,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "066970"
+      },
+      "coverage": {
+        "eligible_events": 17,
+        "priced_events": 16,
+        "complete_events": 15,
+        "security_samples": 71,
+        "not_calculated_events": 1,
+        "completion_percent": 88
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "CONFIRMED",
+    "source_name": "KIND_IPO",
+    "source_url": "https://kind.krx.co.kr/listinvstg/pubofrprogcom.do?method=searchPubofrProgComMain"
   },
   {
     "event_id": "KR_NEWS_FUTURE_03f6492209ab0f067888d40d5e40ed816e8e1c9b",
@@ -84615,7 +86202,7 @@
         "price": 7297.4902,
         "return_20d": -0.054777,
         "volume_ratio_20d": 0.662,
-        "sessions": 70,
+        "sessions": 69,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -84867,27 +86454,14 @@
     "source_url": "https://www.ekn.kr/web/view.php?key=20261124023534031"
   },
   {
-    "event_id": "KR_NEWS_FUTURE_e0b18d7bf9c8a36d363ed83bcf22a65e34699275",
+    "event_id": "KR_NEWS_FUTURE_2e8741a7f762f49b763b8c6dc74d2700a63a7a87",
     "d_day": 107,
     "d_day_far_future": false,
     "country": "KR",
-    "ticker": "298690",
-    "primary_ticker": "298690",
-    "anchor_status": "primary",
+    "ticker": "272450",
+    "primary_ticker": "272450",
+    "anchor_status": "anchored_from_relation",
     "related_securities": [
-      {
-        "ticker": "298690",
-        "company_name": "에어부산",
-        "relation_grade": "A",
-        "relation_score": 100,
-        "relation_type": "DIRECT",
-        "evidence_text": "직접 당사자",
-        "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://www.insightkorea.co.kr/news/articleView.html?idxno=259864",
-        "relation_known_date": "2026-11-26",
-        "ingest_mode": "AUTO",
-        "from_entity": "수사받는 조원태"
-      },
       {
         "ticker": "272450",
         "company_name": "진에어",
@@ -84896,22 +86470,35 @@
         "relation_type": "DIRECT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: 진에어",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://www.insightkorea.co.kr/news/articleView.html?idxno=259864",
-        "relation_known_date": "2026-11-26",
+        "source_url": "https://www.newsq.co.kr/news/articleView.html?idxno=501094",
+        "relation_known_date": "2026-11-30",
         "ingest_mode": "AUTO",
         "from_entity": "진에어"
+      },
+      {
+        "ticker": "298690",
+        "company_name": "에어부산",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 에어부산",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.newsq.co.kr/news/articleView.html?idxno=501094",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "에어부산"
       }
     ],
-    "company": "수사받는 조원태",
+    "company": "진에어",
     "event_type": "M_AND_A",
-    "event_name": "조원태 한진그룹 회장, '통합 LLC' 진에어 본사 부산에 둔다",
+    "event_name": "진에어, 부산서 국내 최대 LCC 도약 [뉴스Q]",
     "event_date": "2027-03-17",
     "date_precision": "EXACT_DATE",
     "window_start": "2027-03-17",
     "window_end": "2027-03-17",
     "relation_grade": "A",
     "relation_score": 100,
-    "relation_type": "DIRECT",
+    "relation_type": "DIRECT_MENTION",
     "relation_ingest_mode": "AUTO",
     "event_score": 68,
     "insight": {
@@ -84947,7 +86534,7 @@
       },
       "reasons": [
         "기사 기반 일정 · 날짜 확정",
-        "직접 2개 · 경제관계 0개",
+        "직접 1개 · 경제관계 0개",
         "D+5 완료 사건 12건",
         "최근 20거래일 20% 이상 상승 · 급등 부담"
       ],
@@ -84955,12 +86542,12 @@
       "history_confidence": "SUPPORTED",
       "market": {
         "as_of": "2026-11-27",
-        "price": 1880.0,
-        "return_20d": 0.313767,
-        "volume_ratio_20d": 0.147,
+        "price": 7460.0,
+        "return_20d": 0.402256,
+        "volume_ratio_20d": 0.585,
         "sessions": 67,
         "source": "Yahoo Finance",
-        "ticker": "298690"
+        "ticker": "272450"
       },
       "coverage": {
         "eligible_events": 19,
@@ -84974,7 +86561,7 @@
     },
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
-    "source_url": "https://www.insightkorea.co.kr/news/articleView.html?idxno=259864"
+    "source_url": "https://www.newsq.co.kr/news/articleView.html?idxno=501094"
   },
   {
     "event_id": "KR_NEWS_FUTURE_35ee4c1c6f4b8e58b9aff8bc215e53c0f85df31d",
@@ -89153,6 +90740,104 @@
     "source_url": "https://www.theguru.co.kr/news/article.html?no=110282"
   },
   {
+    "event_id": "KR_NEWS_FUTURE_b1c57d95084d2c1a98c3f65be91509731e3aae8e",
+    "d_day": 122,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "206650",
+    "primary_ticker": "206650",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "206650",
+        "company_name": "유바이오로직스",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 유바이오로직스",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.hitnews.co.kr/news/articleView.html?idxno=81198",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "유바이오로직스"
+      }
+    ],
+    "company": "유바이오로직스",
+    "event_type": "CAPEX",
+    "event_name": "콜레라로 '최대 실적' 유바이오로직스, 공공백신 '3각 편대' 시동",
+    "event_date": "2027-04-01",
+    "date_precision": "QUARTER",
+    "window_start": "2027-04-01",
+    "window_end": "2027-06-30",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 49,
+    "insight": {
+      "score": 49,
+      "tier": "WATCH",
+      "label": "일정 관찰",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 13,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 2,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 3,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 1건 · 소표본"
+      ],
+      "missing": [
+        "충분한 과거 사건 표본"
+      ],
+      "history_confidence": "LIMITED",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 9200.0,
+        "return_20d": 0.190168,
+        "volume_ratio_20d": 1.577,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "206650"
+      },
+      "coverage": {
+        "eligible_events": 2,
+        "priced_events": 2,
+        "complete_events": 1,
+        "security_samples": 1,
+        "not_calculated_events": 0,
+        "completion_percent": 50
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.hitnews.co.kr/news/articleView.html?idxno=81198"
+  },
+  {
     "event_id": "KR_NEWS_FUTURE_7713db60333121610fe58b4afae08fafd8479461",
     "d_day": 130,
     "d_day_far_future": false,
@@ -89661,7 +91346,7 @@
         "price": 7297.4902,
         "return_20d": -0.054777,
         "volume_ratio_20d": 0.662,
-        "sessions": 70,
+        "sessions": 69,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -91426,7 +93111,7 @@
     ],
     "company": "정부",
     "event_type": "TENDER",
-    "event_name": "정부·한수원 체코원전 ‘납기 준수’ 의지…시공 재입찰 순항이 관건",
+    "event_name": "정부·한수원 체코 원전 ‘납기 준수’ 의지…시공 재입찰 순항이 관건",
     "event_date": "2027-06-01",
     "date_precision": "MONTH",
     "window_start": "2027-06-01",
@@ -92403,7 +94088,7 @@
         "price": 7297.4902,
         "return_20d": -0.054777,
         "volume_ratio_20d": 0.662,
-        "sessions": 70,
+        "sessions": 69,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -92438,8 +94123,8 @@
         "relation_type": "DIRECT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: HLB",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://www.news2day.co.kr/article/20261120500229",
-        "relation_known_date": "2026-11-20",
+        "source_url": "https://www.fntimes.com/html/view.php?ud=20261130105120567fd637f543_18",
+        "relation_known_date": "2026-11-30",
         "ingest_mode": "AUTO",
         "from_entity": "HLB"
       },
@@ -92451,15 +94136,15 @@
         "relation_type": "CONTEXT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: HLB생명과학",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://www.news2day.co.kr/article/20261120500229",
-        "relation_known_date": "2026-11-20",
+        "source_url": "https://www.fntimes.com/html/view.php?ud=20261130105120567fd637f543_18",
+        "relation_known_date": "2026-11-30",
         "ingest_mode": "AUTO",
         "from_entity": "HLB생명과학"
       }
     ],
     "company": "HLB",
     "event_type": "M_AND_A",
-    "event_name": "HLB·HLB생명과학, 합병 재추진...리보세라닙 상업화 대비",
+    "event_name": "HLB·HLB생명과학 합병, 주주 투자환경에 미칠 효과는?",
     "event_date": "2027-06-30",
     "date_precision": "EXACT_DATE",
     "window_start": "2027-06-30",
@@ -92468,9 +94153,9 @@
     "relation_score": 100,
     "relation_type": "DIRECT_MENTION",
     "relation_ingest_mode": "AUTO",
-    "event_score": 72,
+    "event_score": 73,
     "insight": {
-      "score": 72,
+      "score": 73,
       "tier": "FOCUS",
       "label": "근거 충실",
       "components": {
@@ -92496,7 +94181,7 @@
         },
         "timing": {
           "label": "일정 접근·신선도",
-          "points": 2,
+          "points": 3,
           "max": 10
         }
       },
@@ -92528,7 +94213,7 @@
     },
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
-    "source_url": "https://www.news2day.co.kr/article/20261120500229"
+    "source_url": "https://www.fntimes.com/html/view.php?ud=20261130105120567fd637f543_18"
   },
   {
     "event_id": "KR_NEWS_FUTURE_0636b5f33118c7fe9197ab994de5183d686ecc59",
@@ -98282,6 +99967,105 @@
     "source_url": "https://www.ikbc.co.kr/article/view/kbc202611290034"
   },
   {
+    "event_id": "KR_NEWS_FUTURE_47b0ba31406cb4b78eb5a859f7281c8b60116ce3",
+    "d_day": 213,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "241710",
+    "primary_ticker": "241710",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "241710",
+        "company_name": "코스메카코리아",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 코스메카코리아",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.businesspost.co.kr/BP?command=article_view&num=453209",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "코스메카코리아"
+      }
+    ],
+    "company": "코스메카코리아",
+    "event_type": "PLANT_OPERATION",
+    "event_name": "한화투자 \"코스메카코리아 4분기부터 수익성 개선, 내년 에는 신공장 효...",
+    "event_date": "2027-07-01",
+    "date_precision": "HALF_YEAR",
+    "window_start": "2027-07-01",
+    "window_end": "2027-12-31",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 43,
+    "insight": {
+      "score": 43,
+      "tier": "WATCH",
+      "label": "일정 관찰",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 12,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 2,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 5,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 3,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 1건 · 소표본",
+        "최근 20거래일 20% 이상 상승 · 급등 부담"
+      ],
+      "missing": [
+        "충분한 과거 사건 표본"
+      ],
+      "history_confidence": "LIMITED",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 120800.0,
+        "return_20d": 0.276956,
+        "volume_ratio_20d": 3.954,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "241710"
+      },
+      "coverage": {
+        "eligible_events": 1,
+        "priced_events": 1,
+        "complete_events": 1,
+        "security_samples": 1,
+        "not_calculated_events": 0,
+        "completion_percent": 100
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.businesspost.co.kr/BP?command=article_view&num=453209"
+  },
+  {
     "event_id": "US_FED_FOMC_881541bb0fe02ba7a8dfbb308b847d8eee821f5f",
     "d_day": 240,
     "d_day_far_future": false,
@@ -98361,7 +100145,7 @@
         "price": 7297.4902,
         "return_20d": -0.054777,
         "volume_ratio_20d": 0.662,
-        "sessions": 70,
+        "sessions": 69,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -99389,7 +101173,7 @@
         "price": 7297.4902,
         "return_20d": -0.054777,
         "volume_ratio_20d": 0.662,
-        "sessions": 70,
+        "sessions": 69,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -100669,7 +102453,7 @@
         "price": 7297.4902,
         "return_20d": -0.054777,
         "volume_ratio_20d": 0.662,
-        "sessions": 70,
+        "sessions": 69,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -100879,7 +102663,7 @@
         "price": 7297.4902,
         "return_20d": -0.054777,
         "volume_ratio_20d": 0.662,
-        "sessions": 70,
+        "sessions": 69,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -101327,6 +103111,102 @@
     "source_url": "https://www.g-enews.com/view.php?ud=202611270811168704923c501012_1"
   },
   {
+    "event_id": "KR_NEWS_FUTURE_59d4fc46946a11c244834e241444be959e671d54",
+    "d_day": 366,
+    "d_day_far_future": true,
+    "country": "KR",
+    "ticker": "453340",
+    "primary_ticker": "453340",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "453340",
+        "company_name": "현대그린푸드",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 현대그린푸드",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.jasm.co.kr/news/view/326814/?sc=Naver",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "현대그린푸드"
+      }
+    ],
+    "company": "현대그린푸드",
+    "event_type": "M_AND_A",
+    "event_name": "IBK證 \"현대그린푸드, 메디굿파트너스 인수 는 합리적\"",
+    "event_date": "2027-12-01",
+    "date_precision": "MONTH",
+    "window_start": "2027-12-01",
+    "window_end": "2027-12-31",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 69,
+    "insight": {
+      "score": 69,
+      "tier": "FOCUS",
+      "label": "근거 충실",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 15,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 20,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 3,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 12건"
+      ],
+      "missing": [],
+      "history_confidence": "SUPPORTED",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 18970.0,
+        "return_20d": -0.018624,
+        "volume_ratio_20d": 1.776,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "453340"
+      },
+      "coverage": {
+        "eligible_events": 19,
+        "priced_events": 18,
+        "complete_events": 12,
+        "security_samples": 12,
+        "not_calculated_events": 1,
+        "completion_percent": 63
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.jasm.co.kr/news/view/326814/?sc=Naver"
+  },
+  {
     "event_id": "US_FED_FOMC_bd9946dcc990c3743eda9b9f21290415226c4d46",
     "d_day": 373,
     "d_day_far_future": true,
@@ -101406,7 +103286,7 @@
         "price": 7297.4902,
         "return_20d": -0.054777,
         "volume_ratio_20d": 0.662,
-        "sessions": 70,
+        "sessions": 69,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -109769,6 +111649,118 @@
     "source_url": "https://www.banronbodo.com/news/articleView.html?idxno=33402"
   },
   {
+    "event_id": "KR_NEWS_FUTURE_d6cc601caa8a0b7ca078afe87279ca6257cdc3f6",
+    "d_day": 549,
+    "d_day_far_future": true,
+    "country": "KR",
+    "ticker": "005930",
+    "primary_ticker": "",
+    "anchor_status": "theme_proxy_only",
+    "related_securities": [
+      {
+        "ticker": "005930",
+        "company_name": "삼성전자",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 삼성전자",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.korea.kr/news/contributePolicyView.do?newsId=148976646&call_from=naver_news",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "삼성전자"
+      },
+      {
+        "ticker": "000660",
+        "company_name": "SK하이닉스",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: SK하이닉스",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.korea.kr/news/contributePolicyView.do?newsId=148976646&call_from=naver_news",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "SK하이닉스"
+      }
+    ],
+    "company": "첫 삽 뜬 메가프로젝트",
+    "event_type": "PLANT_OPERATION",
+    "event_name": "첫 삽 뜬 메가프로젝트…속도를 국가경쟁력으로 바꿔야",
+    "event_date": "2028-06-01",
+    "date_precision": "MONTH",
+    "window_start": "2028-06-01",
+    "window_end": "2028-06-30",
+    "relation_grade": "THEME",
+    "relation_score": 35,
+    "relation_type": "CONTEXT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 34,
+    "insight": {
+      "score": 34,
+      "tier": "CHECK",
+      "label": "추가 확인",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 15,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 6,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 0,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 3,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "검증된 개별 관련주 부족",
+        "D+5 완료 사건 0건"
+      ],
+      "missing": [
+        "검증된 개별 관련주",
+        "충분한 과거 사건 표본"
+      ],
+      "history_confidence": "NONE",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 177900.0,
+        "return_20d": -0.209333,
+        "volume_ratio_20d": 0.564,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "005930"
+      },
+      "coverage": {
+        "eligible_events": 0,
+        "priced_events": 0,
+        "complete_events": 0,
+        "security_samples": 0,
+        "not_calculated_events": 0,
+        "completion_percent": null
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.korea.kr/news/contributePolicyView.do?newsId=148976646&call_from=naver_news"
+  },
+  {
     "event_id": "KR_NEWS_FUTURE_8f53695a9ea635e085b3c3d830e12020f2ddce6b",
     "d_day": 579,
     "d_day_far_future": true,
@@ -115623,15 +117615,15 @@
         "relation_type": "DIRECT_MENTION",
         "evidence_text": "이벤트 원문에 상장사명 명시: GS",
         "evidence_source": "NEWS_FUTURE",
-        "source_url": "https://www.mtnews.net/news/articleView.html?idxno=26693",
-        "relation_known_date": "2026-11-28",
+        "source_url": "https://www.sedaily.com/article/20120196?ref=naver",
+        "relation_known_date": "2026-11-29",
         "ingest_mode": "AUTO",
         "from_entity": "GS"
       }
     ],
     "company": "GS",
     "event_type": "CAPEX",
-    "event_name": "GS, 동해 1.2GW급 AI 데이터센터 착공… 2029년 준공·가동 목표",
+    "event_name": "GS, 동해에 1.2GW급 AI 데이터센터 착공…2029년 가동 목표",
     "event_date": "2029-01-01",
     "date_precision": "YEAR",
     "window_start": "2029-01-01",
@@ -115702,7 +117694,7 @@
     },
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
-    "source_url": "https://www.mtnews.net/news/articleView.html?idxno=26693"
+    "source_url": "https://www.sedaily.com/article/20120196?ref=naver"
   },
   {
     "event_id": "KR_NEWS_FUTURE_ddcaadbf535a2a3bdf3c815c4ac51c0102f9b3df",
@@ -115801,6 +117793,200 @@
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
     "source_url": "https://www.ebn.co.kr/news/articleView.html?idxno=1733307"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_6d082ff0c57433f6789f4d01709dccc14f47c1ed",
+    "d_day": 763,
+    "d_day_far_future": true,
+    "country": "KR",
+    "ticker": "0009K0",
+    "primary_ticker": "0009K0",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "0009K0",
+        "company_name": "에임드바이오",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 에임드바이오",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.sedaily.com/article/20120466?ref=naver",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "에임드바이오"
+      }
+    ],
+    "company": "에임드바이오",
+    "event_type": "APPROVAL",
+    "event_name": "에임드바이오, 이르면 2029년 美 신약 허가 기대 [Why바이오]",
+    "event_date": "2029-01-01",
+    "date_precision": "YEAR",
+    "window_start": "2029-01-01",
+    "window_end": "2029-12-31",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 45,
+    "insight": {
+      "score": 45,
+      "tier": "WATCH",
+      "label": "일정 관찰",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 11,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 0,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 3,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 0건"
+      ],
+      "missing": [
+        "충분한 과거 사건 표본"
+      ],
+      "history_confidence": "NONE",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 16840.0,
+        "return_20d": -0.107105,
+        "volume_ratio_20d": 1.974,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "0009K0"
+      },
+      "coverage": {
+        "eligible_events": 1,
+        "priced_events": 1,
+        "complete_events": 0,
+        "security_samples": 0,
+        "not_calculated_events": 0,
+        "completion_percent": 0
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.sedaily.com/article/20120466?ref=naver"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_32a052dbfeb846c4694d2f38f5dd627165e5c7a9",
+    "d_day": 763,
+    "d_day_far_future": true,
+    "country": "KR",
+    "ticker": "0009K0",
+    "primary_ticker": "0009K0",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "0009K0",
+        "company_name": "에임드바이오",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 에임드바이오",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "http://www.newsprime.co.kr/news/article.html?no=756958",
+        "relation_known_date": "2026-11-30",
+        "ingest_mode": "AUTO",
+        "from_entity": "에임드바이오"
+      }
+    ],
+    "company": "에임드바이오",
+    "event_type": "CLINICAL_RESULT",
+    "event_name": "에임드바이오, 임상 데이터 확인으로 신약가치 재평가…\"2029년 가속 승...",
+    "event_date": "2029-01-01",
+    "date_precision": "YEAR",
+    "window_start": "2029-01-01",
+    "window_end": "2029-12-31",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 67,
+    "insight": {
+      "score": 67,
+      "tier": "FOCUS",
+      "label": "근거 충실",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 11,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 22,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 3,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 9건"
+      ],
+      "missing": [],
+      "history_confidence": "SUPPORTED",
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 16840.0,
+        "return_20d": -0.107105,
+        "volume_ratio_20d": 1.974,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "0009K0"
+      },
+      "coverage": {
+        "eligible_events": 9,
+        "priced_events": 9,
+        "complete_events": 9,
+        "security_samples": 9,
+        "not_calculated_events": 0,
+        "completion_percent": 100
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "http://www.newsprime.co.kr/news/article.html?no=756958"
   },
   {
     "event_id": "KR_NEWS_FUTURE_de25cc26c5642a4d2c910ca64b6f825cdbff4927",
@@ -124324,7 +126510,7 @@
       "reasons": [
         "공식 일정 · 날짜 확정",
         "직접 0개 · 경제관계 4개",
-        "D+5 완료 사건 10건"
+        "D+5 완료 사건 11건"
       ],
       "missing": [
         "최근 가격·거래량"
@@ -124332,12 +126518,12 @@
       "history_confidence": "SUPPORTED",
       "market": null,
       "coverage": {
-        "eligible_events": 14,
-        "priced_events": 13,
-        "complete_events": 10,
-        "security_samples": 39,
+        "eligible_events": 15,
+        "priced_events": 14,
+        "complete_events": 11,
+        "security_samples": 40,
         "not_calculated_events": 1,
-        "completion_percent": 71
+        "completion_percent": 73
       },
       "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
     },
@@ -124366,19 +126552,6 @@
         "relation_known_date": "2026-11-20",
         "ingest_mode": "AUTO",
         "from_entity": "하나에어로"
-      },
-      {
-        "ticker": "347700",
-        "company_name": "스피어",
-        "relation_grade": "B",
-        "relation_score": 64,
-        "relation_type": "IPO_BUSINESS_RELATION",
-        "evidence_text": "스피어: ◇ 스피어 1조원대 장기계약···스페이스X 공급망株 급등 27일 한국거래소에 따르면 전날 코스닥시장에서 하나에어로 다이내믹스는 전 거래일 대비 30% 상승한 5200원에 거래를 마치며 상한가를 기록했다 | https://www.sisajournal-e.com/news/articleView.html?idxno=425359",
-        "evidence_source": "",
-        "source_url": "",
-        "relation_known_date": "",
-        "ingest_mode": "AUTO",
-        "from_entity": ""
       }
     ],
     "company": "하나에어로",
@@ -124426,7 +126599,7 @@
       },
       "reasons": [
         "공식 일정 · 날짜 확정",
-        "직접 1개 · 경제관계 1개",
+        "직접 1개 · 경제관계 0개",
         "D+5 완료 사건 7건"
       ],
       "missing": [
@@ -124529,7 +126702,7 @@
         "price": 158.5,
         "return_20d": 0.0045,
         "volume_ratio_20d": 0.622,
-        "sessions": 70,
+        "sessions": 69,
         "source": "Yahoo Finance",
         "ticker": "XBI"
       },
@@ -129652,7 +131825,7 @@
         },
         "market": {
           "label": "현재 가격 관측",
-          "points": 0,
+          "points": 10,
           "max": 10
         },
         "timing": {
@@ -129667,11 +131840,18 @@
         "D+5 완료 사건 0건"
       ],
       "missing": [
-        "충분한 과거 사건 표본",
-        "최근 가격·거래량"
+        "충분한 과거 사건 표본"
       ],
       "history_confidence": "NONE",
-      "market": null,
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 6780.0,
+        "return_20d": -0.093583,
+        "volume_ratio_20d": 1.087,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "033790"
+      },
       "coverage": {
         "eligible_events": 1,
         "priced_events": 1,
@@ -136145,6 +138325,19 @@
         "relation_known_date": "2026-11-02",
         "ingest_mode": "AUTO",
         "from_entity": "영광"
+      },
+      {
+        "ticker": "051600",
+        "company_name": "한전KPS",
+        "relation_grade": "B",
+        "relation_score": 64,
+        "relation_type": "IPO_BUSINESS_RELATION",
+        "evidence_text": "한전KPS: 김홍연 한전KPS 사장은 \"고품질 무결점 책임정비를 통해 발전설비의 안정과 안전을 책임지고 고객 가치를 창출한 노력이 인정받아 매우 영광 \"이라며 \"수상을 계기로 미래를 준비하는 지속가능한 100년 기업으로 더욱 | https://www.dailian.co.kr/news/view/1721196/?sc=Naver",
+        "evidence_source": "",
+        "source_url": "",
+        "relation_known_date": "",
+        "ingest_mode": "AUTO",
+        "from_entity": ""
       }
     ],
     "company": "영광",
@@ -136181,7 +138374,7 @@
         },
         "market": {
           "label": "현재 가격 관측",
-          "points": 0,
+          "points": 10,
           "max": 10
         },
         "timing": {
@@ -136192,15 +138385,22 @@
       },
       "reasons": [
         "공식 일정 · 날짜 확정",
-        "직접 1개 · 경제관계 0개",
+        "직접 1개 · 경제관계 1개",
         "D+5 완료 사건 0건"
       ],
       "missing": [
-        "충분한 과거 사건 표본",
-        "최근 가격·거래량"
+        "충분한 과거 사건 표본"
       ],
       "history_confidence": "NONE",
-      "market": null,
+      "market": {
+        "as_of": "2026-11-27",
+        "price": 34350.0,
+        "return_20d": -0.165249,
+        "volume_ratio_20d": 0.509,
+        "sessions": 67,
+        "source": "Yahoo Finance",
+        "ticker": "051600"
+      },
       "coverage": {
         "eligible_events": 5,
         "priced_events": 0,
@@ -136400,7 +138600,7 @@
         "price": 158.5,
         "return_20d": 0.0045,
         "volume_ratio_20d": 0.622,
-        "sessions": 70,
+        "sessions": 69,
         "source": "Yahoo Finance",
         "ticker": "XBI"
       },
