@@ -275,14 +275,6 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "003160": {
-    "as_of": "2026-12-03",
-    "price": 27900.0,
-    "return_20d": -0.027875,
-    "volume_ratio_20d": 0.818,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "003220": {
     "as_of": "2026-12-03",
     "price": 7860.0,
@@ -372,14 +364,6 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "004560": {
-    "as_of": "2026-12-03",
-    "price": 10590.0,
-    "return_20d": 0.044379,
-    "volume_ratio_20d": 1.268,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "004690": {
     "as_of": "2026-12-03",
     "price": 139900.0,
@@ -405,14 +389,6 @@
     "source": "Yahoo Finance"
   },
   "005280": null,
-  "005290": {
-    "as_of": "2026-12-03",
-    "price": 37750.0,
-    "return_20d": 0.086331,
-    "volume_ratio_20d": 0.984,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "005380": {
     "as_of": "2026-12-03",
     "price": 280000.0,
@@ -490,14 +466,6 @@
     "price": 478500.0,
     "return_20d": -0.059921,
     "volume_ratio_20d": 1.573,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "006740": {
-    "as_of": "2026-12-03",
-    "price": 3305.0,
-    "return_20d": -0.010479,
-    "volume_ratio_20d": 1.563,
     "sessions": 69,
     "source": "Yahoo Finance"
   },
@@ -719,14 +687,6 @@
     "sessions": 68,
     "source": "Yahoo Finance"
   },
-  "012160": {
-    "as_of": "2026-12-03",
-    "price": 1905.0,
-    "return_20d": 0.205696,
-    "volume_ratio_20d": 0.347,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "012170": {
     "as_of": "2026-12-03",
     "price": 3520.0,
@@ -765,22 +725,6 @@
     "price": 1306.0,
     "return_20d": -0.008352,
     "volume_ratio_20d": 0.812,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "013720": {
-    "as_of": "2026-12-03",
-    "price": 1994.0,
-    "return_20d": -0.10583,
-    "volume_ratio_20d": 1.342,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "014130": {
-    "as_of": "2026-12-03",
-    "price": 2420.0,
-    "return_20d": 0.049892,
-    "volume_ratio_20d": 2.668,
     "sessions": 69,
     "source": "Yahoo Finance"
   },
@@ -1061,14 +1005,6 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "033270": {
-    "as_of": "2026-12-03",
-    "price": 16750.0,
-    "return_20d": 0.043614,
-    "volume_ratio_20d": 0.562,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "033500": {
     "as_of": "2026-12-03",
     "price": 12660.0,
@@ -1181,14 +1117,6 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "037440": {
-    "as_of": "2026-12-03",
-    "price": 3710.0,
-    "return_20d": -0.017219,
-    "volume_ratio_20d": 0.431,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "037560": {
     "as_of": "2026-12-03",
     "price": 1391.0,
@@ -1243,14 +1171,6 @@
     "price": 2090.0,
     "return_20d": 0.032099,
     "volume_ratio_20d": 1.62,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "041190": {
-    "as_of": "2026-12-03",
-    "price": 4740.0,
-    "return_20d": -0.009404,
-    "volume_ratio_20d": 2.222,
     "sessions": 69,
     "source": "Yahoo Finance"
   },
@@ -1367,14 +1287,6 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "053350": {
-    "as_of": "2026-12-03",
-    "price": 3945.0,
-    "return_20d": -0.341402,
-    "volume_ratio_20d": 1.467,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "053690": {
     "as_of": "2026-12-03",
     "price": 16960.0,
@@ -1396,14 +1308,6 @@
     "price": 27600.0,
     "return_20d": 0.121951,
     "volume_ratio_20d": 3.44,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "056080": {
-    "as_of": "2026-12-03",
-    "price": 10200.0,
-    "return_20d": 0.20283,
-    "volume_ratio_20d": 0.966,
     "sessions": 69,
     "source": "Yahoo Finance"
   },
@@ -1429,22 +1333,6 @@
     "price": 26650.0,
     "return_20d": 0.034951,
     "volume_ratio_20d": 1.783,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "060900": {
-    "as_of": "2026-12-03",
-    "price": 3260.0,
-    "return_20d": 0.978155,
-    "volume_ratio_20d": 2.916,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "060980": {
-    "as_of": "2026-12-03",
-    "price": 32550.0,
-    "return_20d": -0.034125,
-    "volume_ratio_20d": 0.761,
     "sessions": 69,
     "source": "Yahoo Finance"
   },
@@ -1489,22 +1377,6 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "067000": {
-    "as_of": "2026-12-03",
-    "price": 1046.0,
-    "return_20d": 0.050201,
-    "volume_ratio_20d": 5.097,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "067170": {
-    "as_of": "2026-12-03",
-    "price": 2255.0,
-    "return_20d": 0.193122,
-    "volume_ratio_20d": 2.362,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "067630": {
     "as_of": "2026-12-03",
     "price": 2405.0,
@@ -1519,6 +1391,14 @@
     "return_20d": 0.025761,
     "volume_ratio_20d": 2.465,
     "sessions": 69,
+    "source": "Yahoo Finance"
+  },
+  "068330": {
+    "as_of": "2026-12-02",
+    "price": 1104.0,
+    "return_20d": 0.108434,
+    "volume_ratio_20d": 1.428,
+    "sessions": 68,
     "source": "Yahoo Finance"
   },
   "068760": {
@@ -1606,14 +1486,6 @@
     "price": 1385.0,
     "return_20d": 0.05806,
     "volume_ratio_20d": 0.461,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "080010": {
-    "as_of": "2026-12-03",
-    "price": 6800.0,
-    "return_20d": 0.041348,
-    "volume_ratio_20d": 2.202,
     "sessions": 69,
     "source": "Yahoo Finance"
   },
@@ -1729,14 +1601,6 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "089970": {
-    "as_of": "2026-12-03",
-    "price": 39150.0,
-    "return_20d": 0.182779,
-    "volume_ratio_20d": 2.081,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "091440": {
     "as_of": "2026-12-03",
     "price": 1276.0,
@@ -1750,14 +1614,6 @@
     "price": 2615.0,
     "return_20d": 0.103376,
     "volume_ratio_20d": 0.854,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "093050": {
-    "as_of": "2026-12-03",
-    "price": 23200.0,
-    "return_20d": 0.047404,
-    "volume_ratio_20d": 1.094,
     "sessions": 69,
     "source": "Yahoo Finance"
   },
@@ -1814,14 +1670,6 @@
     "price": 33700.0,
     "return_20d": -0.297917,
     "volume_ratio_20d": 0.625,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "098460": {
-    "as_of": "2026-12-03",
-    "price": 27550.0,
-    "return_20d": 0.240991,
-    "volume_ratio_20d": 4.546,
     "sessions": 69,
     "source": "Yahoo Finance"
   },
@@ -2034,14 +1882,6 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "134380": {
-    "as_of": "2026-12-03",
-    "price": 12050.0,
-    "return_20d": 0.075893,
-    "volume_ratio_20d": 1.225,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "136150": {
     "as_of": "2026-12-03",
     "price": 6710.0,
@@ -2106,28 +1946,12 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "150900": {
-    "as_of": "2026-12-03",
-    "price": 8520.0,
-    "return_20d": 0.856209,
-    "volume_ratio_20d": 1.296,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "151860": {
     "as_of": "2026-12-03",
     "price": 3795.0,
     "return_20d": -0.205236,
     "volume_ratio_20d": 0.748,
     "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "154030": {
-    "as_of": "2026-12-02",
-    "price": 1456.0,
-    "return_20d": -0.031271,
-    "volume_ratio_20d": 1.716,
-    "sessions": 68,
     "source": "Yahoo Finance"
   },
   "160550": {
@@ -2315,14 +2139,6 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "198940": {
-    "as_of": "2026-12-02",
-    "price": 1074.0,
-    "return_20d": -0.081266,
-    "volume_ratio_20d": 0.315,
-    "sessions": 68,
-    "source": "Yahoo Finance"
-  },
   "199550": {
     "as_of": "2026-12-03",
     "price": 3260.0,
@@ -2336,14 +2152,6 @@
     "price": 8050.0,
     "return_20d": 0.087838,
     "volume_ratio_20d": 0.962,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "201490": {
-    "as_of": "2026-12-03",
-    "price": 2715.0,
-    "return_20d": 0.052326,
-    "volume_ratio_20d": 15.175,
     "sessions": 69,
     "source": "Yahoo Finance"
   },
@@ -2438,11 +2246,11 @@
     "source": "Yahoo Finance"
   },
   "232680": {
-    "as_of": "2026-12-02",
-    "price": 15700.0,
-    "return_20d": 0.26409,
-    "volume_ratio_20d": 1.582,
-    "sessions": 68,
+    "as_of": "2026-12-03",
+    "price": 15820.0,
+    "return_20d": 0.388938,
+    "volume_ratio_20d": 0.0,
+    "sessions": 69,
     "source": "Yahoo Finance"
   },
   "235980": {
@@ -2758,14 +2566,6 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "304840": {
-    "as_of": "2026-12-02",
-    "price": 1938.0,
-    "return_20d": 0.727273,
-    "volume_ratio_20d": 0.392,
-    "sessions": 68,
-    "source": "Yahoo Finance"
-  },
   "307950": {
     "as_of": "2026-12-03",
     "price": 415000.0,
@@ -2943,14 +2743,6 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "362990": {
-    "as_of": "2026-12-03",
-    "price": 1464.0,
-    "return_20d": 0.229219,
-    "volume_ratio_20d": 0.784,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "363250": {
     "as_of": "2026-12-03",
     "price": 3925.0,
@@ -2964,14 +2756,6 @@
     "price": 27450.0,
     "return_20d": 0.178112,
     "volume_ratio_20d": 1.372,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "373200": {
-    "as_of": "2026-12-03",
-    "price": 1846.0,
-    "return_20d": -0.300758,
-    "volume_ratio_20d": 1.534,
     "sessions": 69,
     "source": "Yahoo Finance"
   },
@@ -3016,18 +2800,10 @@
     "source": "Yahoo Finance"
   },
   "388050": {
-    "as_of": "2026-12-02",
-    "price": 7250.0,
-    "return_20d": -0.075255,
-    "volume_ratio_20d": 0.544,
-    "sessions": 68,
-    "source": "Yahoo Finance"
-  },
-  "388610": {
     "as_of": "2026-12-03",
-    "price": 5080.0,
-    "return_20d": 0.248157,
-    "volume_ratio_20d": 8.152,
+    "price": 8490.0,
+    "return_20d": 0.089859,
+    "volume_ratio_20d": 0.0,
     "sessions": 69,
     "source": "Yahoo Finance"
   },
@@ -3036,14 +2812,6 @@
     "price": 33700.0,
     "return_20d": 0.180385,
     "volume_ratio_20d": 1.481,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "394800": {
-    "as_of": "2026-12-03",
-    "price": 8760.0,
-    "return_20d": 0.678161,
-    "volume_ratio_20d": 1.729,
     "sessions": 69,
     "source": "Yahoo Finance"
   },
@@ -3119,22 +2887,6 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "420770": {
-    "as_of": "2026-12-03",
-    "price": 85000.0,
-    "return_20d": 0.237263,
-    "volume_ratio_20d": 1.204,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "431190": {
-    "as_of": "2026-12-03",
-    "price": 2515.0,
-    "return_20d": 0.047917,
-    "volume_ratio_20d": 0.775,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "437730": {
     "as_of": "2026-12-03",
     "price": 70100.0,
@@ -3191,14 +2943,6 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "441270": {
-    "as_of": "2026-12-03",
-    "price": 6620.0,
-    "return_20d": -0.051576,
-    "volume_ratio_20d": 0.934,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "448710": {
     "as_of": "2026-12-03",
     "price": 9490.0,
@@ -3208,14 +2952,6 @@
     "source": "Yahoo Finance"
   },
   "450140": null,
-  "451220": {
-    "as_of": "2026-12-02",
-    "price": 6950.0,
-    "return_20d": -0.184272,
-    "volume_ratio_20d": 0.404,
-    "sessions": 68,
-    "source": "Yahoo Finance"
-  },
   "452260": {
     "as_of": "2026-12-03",
     "price": 2145.0,
@@ -3272,14 +3008,6 @@
     "sessions": 68,
     "source": "Yahoo Finance"
   },
-  "457600": {
-    "as_of": "2026-12-03",
-    "price": 2665.0,
-    "return_20d": 0.284337,
-    "volume_ratio_20d": 6.404,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "458870": {
     "as_of": "2026-12-03",
     "price": 17250.0,
@@ -3289,11 +3017,11 @@
     "source": "Yahoo Finance"
   },
   "462510": {
-    "as_of": "2026-12-02",
-    "price": 1903.0,
-    "return_20d": 0.001579,
-    "volume_ratio_20d": 0.345,
-    "sessions": 68,
+    "as_of": "2026-12-03",
+    "price": 1899.0,
+    "return_20d": 0.05971,
+    "volume_ratio_20d": 0.0,
+    "sessions": 69,
     "source": "Yahoo Finance"
   },
   "465480": {
@@ -3361,14 +3089,6 @@
     "sessions": 69,
     "source": "Yahoo Finance"
   },
-  "477850": {
-    "as_of": "2026-12-03",
-    "price": 15340.0,
-    "return_20d": 0.163002,
-    "volume_ratio_20d": 1.349,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
   "484120": {
     "as_of": "2026-12-03",
     "price": 16830.0,
@@ -3391,14 +3111,6 @@
     "return_20d": 0.13289,
     "volume_ratio_20d": 2.033,
     "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "487400": {
-    "as_of": "2026-12-03",
-    "price": 4365.0,
-    "return_20d": 0.261561,
-    "volume_ratio_20d": 0.7,
-    "sessions": 25,
     "source": "Yahoo Finance"
   },
   "487570": {
@@ -3441,14 +3153,6 @@
     "price": 2955.0,
     "return_20d": -0.006723,
     "volume_ratio_20d": 1.14,
-    "sessions": 69,
-    "source": "Yahoo Finance"
-  },
-  "900300": {
-    "as_of": "2026-12-03",
-    "price": 1934.0,
-    "return_20d": -0.166379,
-    "volume_ratio_20d": 1.123,
     "sessions": 69,
     "source": "Yahoo Finance"
   },
