@@ -3,7 +3,7 @@ KR_KIND_IPO_ad4821a8291ab1af54535a38d4482e46008cc2ae,0200G0,B,76,IPO_INVESTOR,"�
 KR_KIND_IPO_7a94ec521b66d5a584d72ad5cf9304a8fca23281,420610,B,76,IPO_INVESTOR,인텔리빅스: 지난달 30일 상장한 인텔리빅스와 크리에이츠 의 기관투자자 15일 의무보유확약 물량은 16일부터 매도할 수 있어요 | https://news.bizwatch.co.kr/article/market/2026/11/13/0024
 KR_KIND_IPO_81bfec927fc30451d4700230ccffeb3194e205e4,452280,B,64,IPO_BUSINESS_RELATION,"한선엔지니어링: 국내 기업 가운데 블룸에너지향 '반복 공급' 단계에 올라 실적 기여도가 뚜렷한 주력 벤더로는 비나텍(126340), 코세스(089890), 서진시스템(178320), 티앤이코리아 (0053F0), 한선엔지니어링(452280) 등이 꼽힌다 | http://www.newsprime.co.kr/news/article.html?no=757177"
 KR_KIND_IPO_22b1edbb2ea1b2abd5cabf9e7c2316a8b6b2f247,005940,B,76,IPO_INVESTOR,"NH투자증권: 한화투자증권은 올해 페스카로 상장에 NH투자증권과 공동주관사로 참여했고, 한화플러스제6호스팩 의 코스닥 상장을 위한 예비심사를 지난달 청구했다 | https://www.etoday.co.kr/news/view/2535555"
-KR_KIND_IPO_832784cc1f6eb61b3b81a0e156cf38dcfca1b75e,420610,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 인텔리빅스
+KR_KIND_IPO_832784cc1f6eb61b3b81a0e156cf38dcfca1b75e,054950,B,76,IPO_INVESTOR,제이브이엠: 참가 △ 인텔리빅스 - 오후 2시 회사에서 투자자 이해 증진과 기업가치 제고를 위한 IR 진행 △트리니티항공 - 오후 3시 서울에서 2026년 3분기 경영실적과 사업현황 설명 ■ 12월 8일(화) — 9건 △제이브이엠 | http://www.kjdaily.com/article.php?aid=1796519044694546276
 KR_KIND_IPO_5a3452ed7550c9d112a70cb1ad2e8756a6e4b71f,359410,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 영광
 KR_KIND_IPO_c36644468a48de410093c57ca68cf92dc10cdd85,037620,B,76,IPO_INVESTOR,미래에셋증권: 10월에는 엘리스그룹 상장을 주관한 미래에셋증권이 2위로 올라섰고 NH투자증권도 이달 래블업 을 상장시키며 추격에 나섰다 | https://www.newstopkorea.com/ko-kr/articles/49305
 KR_KIND_IPO_561e48a87092e0fc9bbbb7ded749dfef7c92f18b,0231Y0,B,76,IPO_INVESTOR,"신영스팩12호: 이 가운데 신영스팩12호, 우리투자제1호스팩, 아이엠스팩1호 등 스팩 3곳을 제외하면 일반기업의 신규상장 예비심사 청구는 20곳이다 | http://www.thevaluenews.co.kr/news/view.php?idx=201221"
@@ -440,7 +440,6 @@ KR_NEWS_FUTURE_756c7153a4c206abd9bc06750e14cde6f948de18,051600,B,84,OFFICIAL_CON
 KR_NEWS_FUTURE_049b8de4b70ca040952a4c323de5074849b43873,086450,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 동국제약
 KR_NEWS_FUTURE_be9b0f84ed4c42ea0b88fe551a7d46aa843cb0df,001720,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 신영증권
 KR_NEWS_FUTURE_0f391c666e74e93d9372bdd85b2912edc76e8610,039200,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 오스코텍
-KR_NEWS_FUTURE_f53100406e361cab15f26e87df8ef73afca0d29c,181710,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: NHN
 KR_NEWS_FUTURE_f5bde8295a79a826f28f6c418528bcb39e62b53c,405100,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 큐알티
 KR_NEWS_FUTURE_fd95b3d3fa0143e3c1a28cf84b31f29f31d4311b,286940,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 롯데이노베이트
 KR_NEWS_FUTURE_edf2bf6da9e50ef5339524d4c3ec86a4d55d07a4,000150,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 두산
@@ -1828,3 +1827,13 @@ KR_NEWS_FUTURE_9f307db65c94d95c0b69b173dc41dbc96da0d5e9,000720,A,100,DIRECT_MENT
 KR_NEWS_FUTURE_390044851ec50fd920eb1046003653853e3c8222,067250,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 케이조선
 KR_NEWS_FUTURE_a933d6447151ba3f14d5a64c55dd607a2a39488e,000830,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 삼성물산
 KR_NEWS_FUTURE_dc0f8ae011ba2245db188263afe937c95d5ca64c,174900,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 앱클론
+KR_NEWS_FUTURE_024c6e56b991fda8c933843803835ac4f8205782,010130,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 고려아연
+KR_NEWS_FUTURE_da9657844803be1c8c34b89f2f9efe4e2d9aa5c2,000830,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 삼성물산
+KR_NEWS_FUTURE_47a82a3b464000b02a6ed719c00808117f71a026,018260,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 삼성에스디에스
+KR_NEWS_FUTURE_ae30ec0cf2746d91682fce0a98d87d8ef65b5b88,018260,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 삼성에스디에스
+KR_NEWS_FUTURE_92bce8ad3f1a49f1e7274116420024397dc5ec71,251970,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 펌텍코리아
+KR_NEWS_FUTURE_7203392e5385ac3474d813a094d98187b492952a,251970,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 펌텍코리아
+KR_NEWS_FUTURE_63728803c9950ae918dc1142f861b7856f42314c,003520,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 영진약품
+KR_NEWS_FUTURE_0d4f5c1767547a066ba669b1f812d436ddbf9d18,241560,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 두산밥캣
+KR_NEWS_FUTURE_cbca8e0505a6339ac1b8e04b8fcc89e591ce9d8c,028300,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: HLB
+KR_NEWS_FUTURE_e29d0b27cd159bd39a86a496b54bb844d0313776,490470,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 세미파이브
