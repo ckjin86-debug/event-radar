@@ -884,3 +884,12 @@ FDA_ADVISORY,SUCCESS,1,7.138,,2026-12-07T22:25:23.407255
 KIND_IPO,SUCCESS,8,1.658,,2026-12-07T22:25:23.407255
 FED_FOMC,SUCCESS,56,0.184,,2026-12-07T22:25:23.407255
 GAMES_RELEASE,SUCCESS,1,1.496,,2026-12-07T22:25:23.407255
+DART,FAILED,0,10.012,"HTTPSConnectionPool(host='opendart.fss.or.kr', port=443): Max retries exceeded with url: /api/list.json?crtfc_key=ba91e9b83758fb789ff4ace675dc7dd5b8dfb82e&bgn_de=20261201&end_de=20261208&pblntf_ty=B&page_count=100 (Caused by ConnectTimeoutError(<HTTPSConnection(host='opendart.fss.or.kr', port=443) at 0x7ced70127b60>, 'Connection to opendart.fss.or.kr timed out. (connect timeout=10)'))",2026-12-08T07:01:23.076959
+DART_5PCT,FAILED,0,10.012,"HTTPSConnectionPool(host='opendart.fss.or.kr', port=443): Max retries exceeded with url: /api/list.json?crtfc_key=ba91e9b83758fb789ff4ace675dc7dd5b8dfb82e&bgn_de=20261201&end_de=20261208&pblntf_ty=D&pblntf_detail_ty=D001&page_no=1&page_count=100 (Caused by ConnectTimeoutError(<HTTPSConnection(host='opendart.fss.or.kr', port=443) at 0x7ced701275f0>, 'Connection to opendart.fss.or.kr timed out. (connect timeout=10)'))",2026-12-08T07:01:23.076959
+SEC,SUCCESS,0,21.33,,2026-12-08T07:01:23.076959
+SEC_13DG,SUCCESS,20,3.749,,2026-12-08T07:01:23.076959
+NEWS_FUTURE,SUCCESS,307,10.102,,2026-12-08T07:01:23.076959
+FDA_ADVISORY,SUCCESS,1,6.709,,2026-12-08T07:01:23.076959
+KIND_IPO,FAILED,0,0.102,KIND initial page returned HTTP 403,2026-12-08T07:01:23.076959
+FED_FOMC,SUCCESS,56,0.274,,2026-12-08T07:01:23.076959
+GAMES_RELEASE,SUCCESS,1,1.843,,2026-12-08T07:01:23.076959
