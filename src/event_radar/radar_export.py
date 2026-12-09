@@ -1,0 +1,565 @@
+"""시장별 레이더 JSON — `site/data/radar/*.json`.
+
+The existing site files keep their contracts (``events.json`` untouched,
+``five_pct.json`` last 300). This module adds the market-split contract
+from the 2026-12-09 design so the site and the Pickle mini-app can read
+one source:
+
+    radar/kr_five_pct.json   한국 5% 공시 (상한 없음, signal_class)
+    radar/us_five_pct.json   미국 13D/13G
+    radar/kr_schedule.json   한국 고영향 일정 (결속 규칙 통과분)
+    radar/us_schedule.json   미국 고영향 일정
+    radar/kr_overlap.json    5% 보유 ∩ 45일 내 촉매
+    radar/us_overlap.json
+    radar/meta.json          생성 시각·건수·필터 퍼널
+
+Rows carry their evidence (``impact_breakdown``, ``date_binding``,
+``subject_binding``, average-price method) and never an estimated value:
+a missing price or date stays ``None``.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from datetime import date
+from pathlib import Path
+from typing import Any, Iterable, Optional
+
+from event_radar.collectors.news_future import (
+    evaluate_future_catalyst,
+    is_news_digest,
+    precision_policy,
+)
+from event_radar.five_pct_signals import classify_five_pct, sort_key
+from event_radar.models import Event, EventSecurity
+
+# 설계 §3-4(6) 촉매 가중.
+CATALYST_WEIGHTS = {
+    "CLINICAL_RESULT": 5.0,
+    "APPROVAL": 5.0,
+    "M_AND_A": 5.0,
+    "CONTROL_DISPUTE": 5.0,
+    "RIGHTS_ISSUE": 3.0,
+    "CONVERTIBLE_LISTING": 3.0,
+    "LOCKUP_EXPIRY": 3.0,
+    "PRODUCT_LAUNCH": 3.0,
+    "INDEX_INCLUSION": 3.0,
+    "EARNINGS": 2.0,
+    "POLICY": 2.0,
+    "COURT_RULING": 2.0,
+    "TENDER": 2.0,
+    "ELECTION": 2.0,
+    "CAPEX": 1.5,
+    "CAPEX_FINANCING": 1.5,
+    "CONTRACT": 1.5,
+    "PLANT_OPERATION": 1.5,
+    "IPO_LISTING": 2.0,
+}
+NEGATIVE_CATALYSTS = {"RIGHTS_ISSUE", "CONVERTIBLE_LISTING", "LOCKUP_EXPIRY"}
+
+RELATION_MULTIPLIER = {"A": 1.0, "B": 0.9, "THEME": 0.7, "PROXY": 0.7}
+OFFICIAL_SOURCES = {"FED_FOMC", "FDA_ADVISORY", "KIND_IPO", "DART", "GAMES_CALENDAR", "SEC_8K"}
+OVERLAP_HORIZON_DAYS = 45
+# 관계등급이 없는 뉴스의 건설·수주·입찰성 일정은 일정매매 목록에서 뺀다
+# (설계 §3-4(3): CONSTRUCTION_ORDER는 impact 0.3배, 목록 제외).
+UNMAPPED_LOW_SIGNAL = {
+    "CAPEX", "CONTRACT", "TENDER", "PLANT_OPERATION", "CAPEX_FINANCING",
+}
+MAX_ACTIONABLE_ROWS = 140
+MAX_MONTH_ROWS = 80
+MAX_LONG_TERM_ROWS = 120
+
+
+def _num(value: Any) -> Optional[float]:
+    if value is None or value == "":
+        return None
+    try:
+        return float(str(value).replace(",", ""))
+    except (TypeError, ValueError):
+        return None
+
+
+def _compact_backtest(analysis: dict) -> Optional[dict]:
+    backtest = analysis.get("backtest")
+    if not isinstance(backtest, dict):
+        return None
+    latest = backtest.get("latest") or {}
+    first = backtest.get("firstEntry") or {}
+    compact = {
+        "d5": first.get("d5", latest.get("d5")),
+        "d20": first.get("d20", latest.get("d20")),
+        "d60": first.get("d60", latest.get("d60")),
+        "maxRunup": first.get("maxRunup", latest.get("maxRunup")),
+        "mdd": first.get("mdd", latest.get("mdd")),
+        "basis": "firstEntry" if first and not first.get("isSameAsLatest", True) else "latest",
+    }
+    if all(compact[key] is None for key in ("d5", "d20", "d60")):
+        return None
+    return compact
+
+
+def build_five_pct_row(
+    ev: Event,
+    securities: list[EventSecurity],
+    today: date,
+) -> dict:
+    """One compact ``radar/*_five_pct`` row with its gate evidence."""
+    analysis = ev.five_pct_analysis or {}
+    score_input = analysis.get("score_input") or {}
+    ticker = (ev.primary_ticker or "").strip()
+    if not ticker and securities:
+        ticker = (securities[0].ticker or "").strip()
+    company = ev.primary_company
+    reporter = str(analysis.get("reporter") or score_input.get("rpror_nm") or "")
+    signal = classify_five_pct(
+        analysis, country=ev.country, company=company, reporter=reporter
+    )
+
+    hold_rt = _num(analysis.get("hold_stock_rt", score_input.get("hold_stock_rt")))
+    rt_var = _num(analysis.get("stk_rt_var", score_input.get("stk_rt_var")))
+    cnt_var = analysis.get("stk_cnt_var", score_input.get("stk_cnt_var"))
+
+    row = {
+        "event_id": ev.event_id,
+        "market": ev.country,
+        "ticker": ticker,
+        "company": company,
+        "reporter": reporter,
+        "investor_class": analysis.get("investor_class"),
+        "signal_class": signal["signal_class"],
+        "impact_score": signal["impact_score"],
+        "impact_breakdown": signal["impact_breakdown"],
+        "entry_type": signal["entry_type"],
+        "conditions": signal["conditions"],
+        "noise_reason": signal["noise_reason"],
+        "gate_notes": signal["gate_notes"],
+        "hold_rt": hold_rt,
+        "rt_var": rt_var,
+        "cnt_var": cnt_var,
+        "first_entry_dt": analysis.get("first_entry_dt") or score_input.get("first_entry_dt"),
+        "avg_price": _num(analysis.get("est_avg_price")),
+        "avg_price_method": signal["avg_price_method"],
+        "avg_price_method_label": signal["avg_price_method_label"],
+        "avg_price_shares": analysis.get("avg_price_shares"),
+        "avg_price_window": analysis.get("avg_price_window"),
+        "current_price": _num(analysis.get("current_price")),
+        "price_asof": analysis.get("price_asof"),
+        "price_gap_pct": _num(analysis.get("price_gap_pct")),
+        "price_source": analysis.get("price_source"),
+        "price_anomaly": signal.get("price_anomaly", False),
+        "net_shares": signal["buy_flow"]["net_shares"],
+        "net_amount": signal["buy_flow"]["net_amount"],
+        "alpha_score": analysis.get("alpha_score"),
+        "categories": analysis.get("categories") or [],
+        "event_date": ev.event_date.isoformat(),
+        "d_day": (ev.event_date - today).days,
+        "source_name": ev.source_name,
+        "source_url": ev.source_url,
+        "evidence": (ev.evidence_text or "")[:300],
+    }
+    backtest = _compact_backtest(analysis)
+    if backtest:
+        row["backtest"] = backtest
+    if analysis.get("missing_fields"):
+        row["missing_fields"] = analysis["missing_fields"]
+    if analysis.get("sec_form"):
+        row["sec_form"] = analysis["sec_form"]
+    return row
+
+
+_IMPLAUSIBLE_COMPANY_RE = re.compile(
+    r"[\"'‘’“”·]|(?:다|했다|한다|밝혔다|나선다|찾는다|착용|베일|공개한다|선보인다)$"
+    r"|(?:\d+(?:년|일|월|원|명|男|女))$|(?:요구|합의금|협회장)$"
+)
+
+# 종목이 붙지 않은 시장 전체형 일정은 증시·기업과 닿는 근거가 있을 때만 남긴다.
+MARKET_WIDE_EVIDENCE_RE = re.compile(
+    r"상장|주주|의결권|경영권|가처분|공정위|과징금|소송|법원|정부|규제|시행|"
+    r"금융|증시|산업|입찰|공고|선정|선거|공시"
+)
+
+
+def _is_plausible_company(name: str) -> bool:
+    """뉴스 제목이 회사명 자리에 들어온 행(상품·문장)을 걸러낸다."""
+    name = (name or "").strip()
+    if not name or len(name) > 25:
+        return False
+    if _IMPLAUSIBLE_COMPANY_RE.search(name):
+        return False
+    if name.count(" ") >= 3:
+        return False
+    return True
+
+
+def _catalyst_impact(
+    event_type: str,
+    confidence: str,
+    relation_grade: str,
+    announced_at: date,
+    today: date,
+) -> tuple[int, list[dict]]:
+    weight = CATALYST_WEIGHTS.get(event_type, 1.0)
+    confidence_multiplier = 1.0 if confidence == "CONFIRMED" else 0.85
+    relation_multiplier = RELATION_MULTIPLIER.get(relation_grade, 0.6)
+    age = max(0, (today - announced_at).days)
+    freshness = 1.0 if age <= 3 else 0.9 if age <= 14 else 0.8 if age <= 30 else 0.7
+    base = weight * 20
+    score = round(base * confidence_multiplier * relation_multiplier * freshness)
+    breakdown = [
+        {"factor": "촉매 가중", "points": round(base, 1), "note": event_type},
+        {"factor": "확정도", "points": round(base * (confidence_multiplier - 1), 1),
+         "note": confidence},
+        {"factor": "관계등급", "points": round(base * confidence_multiplier * (relation_multiplier - 1), 1),
+         "note": relation_grade},
+        {"factor": "신선도", "points": round(base * confidence_multiplier * relation_multiplier * (freshness - 1), 1),
+         "note": f"발표 {age}일 전"},
+    ]
+    if event_type in NEGATIVE_CATALYSTS:
+        breakdown.append({"factor": "방향성", "points": -10, "note": "물량 부담(오버행)"})
+        score -= 10
+    return max(0, min(100, score)), breakdown
+
+
+def build_schedule_rows(
+    events: Iterable[Event],
+    securities_by_event: dict[str, list[EventSecurity]],
+    today: date,
+    known_companies: Optional[set[str]] = None,
+    stats: Optional[dict] = None,
+) -> list[dict]:
+    """High-impact schedule rows for both markets (binding rules applied)."""
+    rows: list[dict] = []
+    stats = stats if stats is not None else {}
+    for ev in events:
+        if ev.event_type == "5PCT_OWNERSHIP" or ev.source_name in {"DART_5PCT", "SEC_13DG"}:
+            continue
+        if ev.needs_review or ev.status == "CANCELLED":
+            continue
+        if ev.source_name == "NEWS_FUTURE" and is_news_digest(ev.event_name):
+            continue
+        secs = securities_by_event.get(ev.event_id) or []
+        relation_grade = secs[0].relation_grade if secs else "UNMAPPED"
+        ticker = (ev.primary_ticker or (secs[0].ticker if secs else "") or "").strip()
+        if ticker.startswith("^"):
+            # 지수 프록시는 종목이 아니다 (차트·찜 대상 아님).
+            ticker = ""
+        window_start = ev.window_start or ev.event_date
+        window_end = ev.window_end or ev.event_date
+        d_day = (window_start - today).days
+        if window_end < today:
+            continue
+
+        if ev.source_name == "NEWS_FUTURE":
+            if relation_grade not in {"A", "B"}:
+                market_wide = ev.event_type in {"POLICY", "COURT_RULING", "TENDER", "ELECTION"}
+                if market_wide and not MARKET_WIDE_EVIDENCE_RE.search(
+                    f"{ev.event_name} {ev.evidence_text}"
+                ):
+                    market_wide = False
+                if not market_wide and not re.fullmatch(r"\d{6}", ticker or ""):
+                    # 종목이 붙지 않은 뉴스 일정은 매매 레이더의 대상이 아니다.
+                    stats["skipped_no_ticker"] = stats.get("skipped_no_ticker", 0) + 1
+                    continue
+            if not _is_plausible_company(ev.primary_company):
+                stats["skipped_implausible_subject"] = stats.get("skipped_implausible_subject", 0) + 1
+                continue
+            if relation_grade not in {"A", "B"} and ev.event_type in UNMAPPED_LOW_SIGNAL:
+                stats["skipped_unmapped_low_signal"] = stats.get("skipped_unmapped_low_signal", 0) + 1
+                continue
+            verdict = evaluate_future_catalyst(
+                ev.evidence_text or ev.event_name,
+                ev.announced_at.date(),
+                company=ev.primary_company,
+                known_companies=known_companies,
+            )
+            stats["news_candidates"] = stats.get("news_candidates", 0) + 1
+            if not verdict.get("ok"):
+                stats["news_rejected"] = stats.get("news_rejected", 0) + 1
+                reason = str(verdict.get("reason") or "결속 실패")
+                stats.setdefault("reject_reasons", {})
+                stats["reject_reasons"][reason] = stats["reject_reasons"].get(reason, 0) + 1
+                continue
+            event_type = verdict.get("event_type") or ev.event_type
+            binding = verdict.get("date_binding")
+            subject = verdict.get("subject_binding")
+            precision = verdict.get("precision") or ev.date_precision
+            confidence = verdict.get("confidence") or "EXPECTED"
+        else:
+            event_type = ev.event_type
+            binding = {
+                "predicate": "공식 일정",
+                "span": window_start.isoformat(),
+                "clause": (ev.evidence_text or "")[:200],
+            }
+            subject = {"company": ev.primary_company, "in_clause": True, "competing": []}
+            precision = ev.date_precision
+            confidence = "CONFIRMED" if ev.source_name in OFFICIAL_SOURCES else "EXPECTED"
+
+        policy = precision_policy(precision)
+        impact, impact_breakdown = _catalyst_impact(
+            event_type, confidence, relation_grade, ev.announced_at.date(), today
+        )
+        rows.append({
+            "event_id": ev.event_id,
+            "market": ev.country,
+            "ticker": ticker,
+            "company": ev.primary_company,
+            "catalyst_class": event_type,
+            "event_name": ev.event_name[:160],
+            "event_date": ev.event_date.isoformat(),
+            "window_start": window_start.isoformat(),
+            "window_end": window_end.isoformat(),
+            "d_day": d_day,
+            "precision": precision,
+            "actionable": policy["actionable"],
+            "display_mode": policy["display_mode"],
+            "impact_score": impact,
+            "impact_breakdown": impact_breakdown,
+            "confidence": confidence,
+            "relation_grade": relation_grade,
+            "date_binding": binding,
+            "subject_binding": subject,
+            "source_name": ev.source_name,
+            "source_url": ev.source_url,
+        })
+    rows.sort(key=lambda row: (not row["actionable"], row["d_day"], -row["impact_score"]))
+    return rows
+
+
+def build_overlap_rows(
+    five_rows: list[dict],
+    schedule_rows: list[dict],
+    horizon_days: int = OVERLAP_HORIZON_DAYS,
+) -> list[dict]:
+    """5% HIGH_IMPACT/WATCH 종목 ∩ 같은 티커의 향후 촉매."""
+    by_ticker: dict[str, list[dict]] = {}
+    for row in schedule_rows:
+        if not row.get("ticker"):
+            continue
+        if not (0 <= row["d_day"] <= horizon_days):
+            continue
+        by_ticker.setdefault(row["ticker"], []).append(row)
+
+    overlaps: list[dict] = []
+    for five in five_rows:
+        if five.get("signal_class") not in {"HIGH_IMPACT", "WATCH"}:
+            continue
+        ticker = five.get("ticker")
+        if not ticker:
+            continue
+        candidates = sorted(by_ticker.get(ticker, []), key=lambda row: row["d_day"])
+        if not candidates:
+            continue
+        catalyst = candidates[0]
+        five["next_catalyst"] = {
+            "event_id": catalyst["event_id"],
+            "event_type": catalyst["catalyst_class"],
+            "d_day": catalyst["d_day"],
+            "event_date": catalyst["window_start"],
+            "impact_score": catalyst["impact_score"],
+            "precision": catalyst.get("precision"),
+            "confidence": catalyst["confidence"],
+        }
+        overlaps.append({
+            "market": five.get("market"),
+            "ticker": ticker,
+            "company": five.get("company"),
+            "five_event_id": five["event_id"],
+            "schedule_event_id": catalyst["event_id"],
+            "signal_class": five.get("signal_class"),
+            "impact_score": five.get("impact_score"),
+            "avg_price": five.get("avg_price"),
+            "avg_price_method_label": five.get("avg_price_method_label"),
+            "current_price": five.get("current_price"),
+            "price_gap_pct": five.get("price_gap_pct"),
+            "catalyst_class": catalyst["catalyst_class"],
+            "catalyst_name": catalyst.get("event_name"),
+            "catalyst_date": catalyst.get("window_start"),
+            "catalyst_d_day": catalyst["d_day"],
+            "catalyst_impact": catalyst["impact_score"],
+            "catalyst_actionable": catalyst["actionable"],
+            "catalyst_display_mode": catalyst["display_mode"],
+            "confidence": catalyst["confidence"],
+            "evidence": (catalyst.get("date_binding") or {}).get("clause") or "",
+            "source_url": catalyst.get("source_url") or five.get("source_url"),
+        })
+    overlaps.sort(key=lambda row: (row["catalyst_d_day"], -int(row["impact_score"] or 0)))
+    return overlaps
+
+
+def _write(path: Path, payload: Any) -> None:
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+
+
+def export_radar_data(
+    events: list[Event],
+    event_securities: dict[str, list[EventSecurity]],
+    output_dir: Path | str,
+    now_iso: str,
+    today: date,
+    market_snapshots: Optional[dict] = None,
+    schedule_events: Optional[list[Event]] = None,
+) -> dict:
+    """Write the market-split radar files and return their counts."""
+    radar_dir = Path(output_dir) / "radar"
+    radar_dir.mkdir(parents=True, exist_ok=True)
+
+    known_companies = load_known_companies()
+    if not known_companies:
+        known_companies = {
+            ev.primary_company for ev in events
+            if ev.primary_company and len(ev.primary_company) >= 3
+        }
+    five_rows: list[dict] = []
+    for ev in events:
+        if ev.event_type != "5PCT_OWNERSHIP" and ev.source_name not in {"DART_5PCT", "SEC_13DG"}:
+            continue
+        five_rows.append(
+            build_five_pct_row(ev, event_securities.get(ev.event_id, []), today)
+        )
+    five_rows.sort(key=sort_key)
+
+    schedule_stats: dict = {}
+    schedule_rows = build_schedule_rows(
+        schedule_events if schedule_events is not None else events,
+        event_securities, today, known_companies=known_companies,
+        stats=schedule_stats,
+    )
+
+    meta: dict = {"generated_at": now_iso, "markets": {}}
+    for market in ("KR", "US"):
+        market_five = [row for row in five_rows if row["market"] == market]
+        market_schedule_all = [row for row in schedule_rows if row["market"] == market]
+        market_schedule = limit_schedule_rows(market_schedule_all)
+        overlap = build_overlap_rows(market_five, market_schedule)
+        main_rows = [row for row in market_five if row["signal_class"] in {"HIGH_IMPACT", "WATCH"}]
+        exit_rows = [row for row in market_five if row["signal_class"] == "EXIT"]
+        noise_rows = [
+            {
+                "event_id": row["event_id"],
+                "ticker": row["ticker"],
+                "company": row["company"],
+                "reporter": row["reporter"],
+                "noise_reason": row["noise_reason"],
+                "event_date": row["event_date"],
+            }
+            for row in market_five
+            if row["signal_class"] == "NOISE"
+        ]
+        prefix = "kr" if market == "KR" else "us"
+        _write(radar_dir / f"{prefix}_five_pct.json", {
+            "generated_at": now_iso,
+            "market": market,
+            "counts": {
+                "total": len(market_five),
+                "high_impact": sum(1 for row in market_five if row["signal_class"] == "HIGH_IMPACT"),
+                "watch": sum(1 for row in market_five if row["signal_class"] == "WATCH"),
+                "exit": len(exit_rows),
+                "noise": len(noise_rows),
+            },
+            "rows": main_rows + exit_rows,
+            "noise_summary": noise_rows[:300],
+        })
+        _write(radar_dir / f"{prefix}_schedule.json", {
+            "generated_at": now_iso,
+            "market": market,
+            "counts": {
+                "total": len(market_schedule),
+                "candidates": len(market_schedule_all),
+                "actionable": sum(1 for row in market_schedule if row["actionable"]),
+                "month_window": sum(1 for row in market_schedule if row["display_mode"] == "THIS_MONTH"),
+                "long_term": sum(1 for row in market_schedule if row["display_mode"] == "LONG_TERM"),
+            },
+            "rows": market_schedule,
+        })
+        _write(radar_dir / f"{prefix}_overlap.json", {
+            "generated_at": now_iso,
+            "market": market,
+            "counts": {"total": len(overlap)},
+            "rows": overlap,
+        })
+        meta["markets"][market] = {
+            "five_pct": {
+                "total": len(market_five),
+                "high_impact": sum(1 for row in market_five if row["signal_class"] == "HIGH_IMPACT"),
+                "watch": sum(1 for row in market_five if row["signal_class"] == "WATCH"),
+                "exit": len(exit_rows),
+                "noise": len(noise_rows),
+                "with_avg_price": sum(1 for row in market_five if row.get("avg_price")),
+            },
+            "schedule": {
+                "total": len(market_schedule),
+                "actionable": sum(1 for row in market_schedule if row["actionable"]),
+                "by_catalyst": _count_by(market_schedule, "catalyst_class"),
+            },
+            "overlap": len(overlap),
+        }
+    meta["news_filter"] = schedule_stats
+    meta["disclaimer"] = (
+        "관찰 우선순위 도구입니다. 매수·매도 추천이 아니며, 평단은 공시 원문 근거와 "
+        "추정(VWAP)을 구분해 표시합니다."
+    )
+    _write(radar_dir / "meta.json", meta)
+    return meta
+
+
+def load_known_companies(path: Optional[Path | str] = None) -> set[str]:
+    """상장사 명칭 사전 — 주체 결속에서 '다른 회사' 판별에 쓴다."""
+    candidates = [Path(path)] if path else [
+        Path("data/cache/listed_companies_kr.csv"),
+        Path(__file__).resolve().parents[2] / "data/cache/listed_companies_kr.csv",
+    ]
+    for candidate in candidates:
+        if not candidate.exists():
+            continue
+        names: set[str] = set()
+        try:
+            import csv
+            with candidate.open(encoding="utf-8") as handle:
+                for row in csv.DictReader(handle):
+                    name = (row.get("company") or "").strip()
+                    if len(name) >= 3 and " " not in name:
+                        names.add(name)
+        except OSError:
+            continue
+        if names:
+            return names
+    return set()
+
+
+def limit_schedule_rows(rows: list[dict]) -> list[dict]:
+    """D-7 이내는 전부, 나머지는 점수 상위 N + 이번 달/장기 관찰 상한."""
+    near = [row for row in rows if row["actionable"] and row["d_day"] <= 7]
+    actionable = sorted(
+        (row for row in rows if row["actionable"] and row["d_day"] > 7),
+        key=lambda row: (-row["impact_score"], row["d_day"]),
+    )[:MAX_ACTIONABLE_ROWS]
+    month = sorted(
+        (row for row in rows if row["display_mode"] == "THIS_MONTH"),
+        key=lambda row: (-row["impact_score"], row["d_day"]),
+    )[:MAX_MONTH_ROWS]
+    long_term = sorted(
+        (row for row in rows if row["display_mode"] == "LONG_TERM"),
+        key=lambda row: (-row["impact_score"], row["d_day"]),
+    )[:MAX_LONG_TERM_ROWS]
+    seen: set[str] = set()
+    kept: list[dict] = []
+    for row in near + actionable + month + long_term:
+        if row["event_id"] in seen:
+            continue
+        seen.add(row["event_id"])
+        kept.append(row)
+    kept.sort(key=lambda row: (not row["actionable"], row["d_day"], -row["impact_score"]))
+    return kept
+
+
+def _count_by(rows: list[dict], key: str) -> dict:
+    counts: dict[str, int] = {}
+    for row in rows:
+        value = str(row.get(key) or "UNKNOWN")
+        counts[value] = counts.get(value, 0) + 1
+    return dict(sorted(counts.items(), key=lambda item: -item[1]))

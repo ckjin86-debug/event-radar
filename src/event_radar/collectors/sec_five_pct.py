@@ -78,7 +78,26 @@ MAX_FILINGS = 20
 
 _TICKER_RE = re.compile(r"\(([A-Z]{1,5})\)")
 _CIK_SUFFIX_RE = re.compile(r"\s*\(CIK[^)]+\)", re.IGNORECASE)
-_MONEY_RE = re.compile(r"\$\s*([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?)")
+_MONEY_RE = re.compile(r"\$\s*([0-9][0-9,]*(?:\.[0-9]+)?)")
+# Item 3 서술의 총취득금액 표현 (설계 §3-3 ②: 패턴 확대)
+_CONSIDERATION_RE = re.compile(
+    r"(?:aggregate\s+(?:purchase\s+)?(?:price|consideration)|total\s+consideration|"
+    r"aggregate\s+amount\s+of\s+funds|purchase\s+price\s+of)\s*"
+    r"(?:of|was|is|:)?\s*\$?\s*([0-9][0-9,]*(?:\.[0-9]+)?)",
+    re.IGNORECASE,
+)
+# Item 5(c) 서술/표: "12,000 shares at $12.50"
+_SHARES_AT_PRICE_RE = re.compile(
+    r"([0-9][0-9,]*)\s+shares?\s*(?:at|@)\s*\$?\s*([0-9][0-9,]*(?:\.[0-9]+)?)",
+    re.IGNORECASE,
+)
+_AMENDMENT_NO_RE = re.compile(r"<amendmentNo>\s*([0-9]+)", re.IGNORECASE)
+_PREVIOUSLY_FILED_RE = re.compile(
+    r"<previouslyFiledFlag>\s*([^<]+)", re.IGNORECASE
+)
+_DATE_OF_EVENT_RE = re.compile(r"<dateOfEvent>\s*([^<]+)", re.IGNORECASE)
+_ISSUER_CIK_RE = re.compile(r"<issuerCik>\s*([0-9]+)", re.IGNORECASE)
+_SUBMISSION_TYPE_RE = re.compile(r"<submissionType>\s*([^<]+)", re.IGNORECASE)
 
 
 class SecFivePctCollector:
@@ -316,6 +335,7 @@ class SecFivePctCollector:
         # Priority 2 (DERIVED): Item 3 fundsSource total amount / shares.
         est_avg_price = None
         price_source = None
+        price_basis = None
         if funds_source and numeric_shares > 0:
             money = _MONEY_RE.search(funds_source)
             if money:
@@ -331,6 +351,40 @@ class SecFivePctCollector:
                             f"DERIVED: SEC 13D Item 3 총취득금액(${money.group(1)})"
                             f"/취득주식수({numeric_shares:,}주)"
                         )
+                        price_basis = "ITEM3_FUNDS"
+
+        # Item 3의 총취득금액 표현이 다르면 한 번 더, 그래도 없으면 Item 5(c)
+        # 의 "N shares at $X" 서술로 단가를 얻는다 (설계 §3-3 ②).
+        if est_avg_price is None and funds_source and numeric_shares > 0:
+            consideration = _CONSIDERATION_RE.search(funds_source)
+            if consideration:
+                try:
+                    raw_dollar = float(consideration.group(1).replace(",", ""))
+                except (TypeError, ValueError):
+                    raw_dollar = 0.0
+                if raw_dollar > 1000:
+                    derived = raw_dollar / numeric_shares
+                    if 0.5 <= derived <= 5000:
+                        est_avg_price = round(derived, 2)
+                        price_source = (
+                            f"DERIVED: SEC 13D Item 3 총취득금액(${consideration.group(1)})"
+                            f"/취득주식수({numeric_shares:,}주)"
+                        )
+                        price_basis = "ITEM3_CONSIDERATION"
+        if est_avg_price is None and purpose_text:
+            trade = _SHARES_AT_PRICE_RE.search(purpose_text)
+            if trade:
+                try:
+                    trade_price = float(trade.group(2).replace(",", ""))
+                except (TypeError, ValueError):
+                    trade_price = 0.0
+                if 0.5 <= trade_price <= 5000:
+                    est_avg_price = round(trade_price, 2)
+                    price_source = (
+                        f"DERIVED: SEC 13D Item 5(c) 거래단가(${trade.group(2)}"
+                        f", {trade.group(1)}주)"
+                    )
+                    price_basis = "ITEM5C_TRADE"
 
         if purpose_text:
             snippet_source = purpose_text
@@ -355,8 +409,51 @@ class SecFivePctCollector:
             "funds_source": funds_source,
             "est_avg_price": est_avg_price,
             "price_source": price_source,
+            "price_basis": price_basis,
             "summary_snippet": snippet,
+            # 문서 자체가 말하는 정정 여부 — EFTS의 form 문자열보다 신뢰한다.
+            "amendment_no": self._document_amendment_no(xml),
+            "previously_filed": self._document_flag(xml, _PREVIOUSLY_FILED_RE),
+            "date_of_event": self._document_date_of_event(xml),
+            "issuer_cik": self._document_issuer_cik(xml),
+            "submission_type": self._document_flag(xml, _SUBMISSION_TYPE_RE),
         }
+
+    # ------------------------------------------------------------------
+    # Document-level facts (not part of the person record)
+    # ------------------------------------------------------------------
+    @staticmethod
+    def _document_amendment_no(xml: str) -> int:
+        match = _AMENDMENT_NO_RE.search(xml or "")
+        if not match:
+            return 0
+        try:
+            return max(0, int(match.group(1)))
+        except ValueError:
+            return 0
+
+    @staticmethod
+    def _document_flag(xml: str, pattern) -> Optional[str]:
+        match = pattern.search(xml or "")
+        return match.group(1).strip() if match else None
+
+    @staticmethod
+    def _document_date_of_event(xml: str) -> Optional[str]:
+        raw = SecFivePctCollector._document_flag(xml, _DATE_OF_EVENT_RE)
+        if not raw:
+            return None
+        raw = raw.strip()
+        for fmt in ("%m/%d/%Y", "%Y-%m-%d", "%m/%d/%y"):
+            try:
+                return datetime.strptime(raw, fmt).date().isoformat()
+            except ValueError:
+                continue
+        return None
+
+    @staticmethod
+    def _document_issuer_cik(xml: str) -> Optional[str]:
+        match = _ISSUER_CIK_RE.search(xml or "")
+        return str(int(match.group(1))) if match else None
 
     # ------------------------------------------------------------------
     # Name helpers (original display_names handling)
@@ -366,15 +463,25 @@ class SecFivePctCollector:
         return _CIK_SUFFIX_RE.sub("", str(raw or "")).strip()
 
     # ------------------------------------------------------------------
-    def _event_from_hit(
+    def _candidate_from_hit(
         self,
         hit: dict,
         fixture: Optional[dict],
         ticker_map: dict[str, tuple[str, str]],
         since: datetime,
-    ) -> Optional[RawEvent]:
+    ) -> Optional[dict]:
+        """Parse one EFTS hit into the facts a filing row needs.
+
+        The EFTS ``form`` string is not trusted on its own: the document
+        carries ``amendmentNo``/``submissionType``, and a filing whose
+        document says it is an original report must be scored as one even
+        when search labelled it ``/A`` (design §2-3: all 97 US hits came
+        back as ``/A``, so ``is_new_entry`` could never be true).
+        """
         src = hit.get("_source") or {}
-        form = str(src.get("form") or src.get("root_form") or "SCHEDULE 13D").strip()
+        form_label = str(
+            src.get("form") or src.get("root_form") or "SCHEDULE 13D"
+        ).strip()
         display_names = src.get("display_names") or []
         if not isinstance(display_names, list) or not display_names:
             return None
@@ -394,11 +501,20 @@ class SecFivePctCollector:
             return None
 
         file_date = str(src.get("file_date") or since.date().isoformat())[:10]
-        is_13d = "13D" in form
-        is_amend = "/A" in form
+        detail = self._parse_primary_doc(
+            self._load_primary_doc_xml(cik, adsh, fixture), form=form_label
+        )
+        if detail is None:
+            # percentOfClass unreadable: the original skipped the filing.
+            return None
 
-        # Ticker: the subject's "(TICKER)" suffix first (original), then
-        # the SEC company_tickers mapping for the subject CIK.
+        document_type = str(detail.get("submission_type") or form_label)
+        amendment_no = int(detail.get("amendment_no") or 0)
+        is_amend = amendment_no > 0 or (
+            amendment_no == 0 and "/A" in document_type.upper()
+        )
+        is_13d = "13D" in (document_type or form_label).upper()
+
         ticker_match = _TICKER_RE.search(subject_raw)
         ticker = ticker_match.group(1) if ticker_match else ""
         mapped_ticker, mapped_title = ticker_map.get(cik.zfill(10), ("", ""))
@@ -415,14 +531,6 @@ class SecFivePctCollector:
             corp_name = mapped_title
         filer_name = self._clean_display_name(filer_raw)
 
-        detail = self._parse_primary_doc(
-            self._load_primary_doc_xml(cik, adsh, fixture), form=form
-        )
-        if detail is None:
-            # percentOfClass unreadable: the original skipped the filing.
-            return None
-
-        hold_rt = detail["percent_of_class"]
         reporter = detail["reporting_person_name"] or filer_name
         if not detail["reporting_person_name"]:
             missing_fields.append("reportingPersonName")
@@ -431,35 +539,142 @@ class SecFivePctCollector:
         if detail["est_avg_price"] is None:
             missing_fields.append("fundsSource")
 
-        curr_purpose = "경영권 영향" if is_13d else "단순투자"
-        if is_13d:
-            prev_purpose = "경영권 영향" if is_amend else "단순투자"
+        return {
+            "hit": hit,
+            "adsh": adsh,
+            "cik": str(detail.get("issuer_cik") or cik),
+            "filing_cik": cik,
+            "form_label": form_label,
+            "document_type": document_type,
+            "is_13d": is_13d,
+            "is_amend": is_amend,
+            "amendment_no": amendment_no,
+            "file_date": file_date,
+            "date_of_event": detail.get("date_of_event"),
+            "hold_rt": detail["percent_of_class"],
+            "hold_cnt": detail["aggregate_amount_owned"],
+            "numeric_shares": int(detail.get("numeric_shares") or 0),
+            "reporter": reporter,
+            "corp_name": corp_name,
+            "ticker": ticker,
+            "est_avg_price": detail["est_avg_price"],
+            "price_source": detail["price_source"],
+            "price_basis": detail.get("price_basis"),
+            "summary_snippet": detail.get("summary_snippet") or "",
+            "missing_fields": missing_fields,
+        }
+
+    @staticmethod
+    def _reporter_key(name: str) -> str:
+        return re.sub(r"[^0-9A-Za-z가-힣]", "", str(name or "")).lower()
+
+    def _apply_reporter_history(self, candidates: list[dict]) -> None:
+        """Same (issuer, reporter) filings in the discovery window form a series.
+
+        An amendment's real change is the difference from that reporter's
+        previous filing for the same issuer — the EFTS hit alone carries
+        no history, which is why every US row used to report ``-``.
+        """
+        groups: dict[tuple[str, str], list[dict]] = {}
+        for cand in candidates:
+            key = (cand["cik"], self._reporter_key(cand["reporter"]))
+            groups.setdefault(key, []).append(cand)
+
+        for rows in groups.values():
+            rows.sort(key=lambda item: (item["file_date"], item["adsh"]))
+            first_entry = None
+            streak = 0
+            previous: Optional[dict] = None
+            for cand in rows:
+                hold = float(cand["hold_rt"] or 0.0)
+                if hold >= 5.0 and first_entry is None:
+                    first_entry = cand["file_date"]
+                if previous is None:
+                    delta_rt = 0.0 if cand["is_amend"] else hold
+                    delta_cnt = None
+                else:
+                    delta_rt = round(hold - float(previous["hold_rt"] or 0.0), 2)
+                    if cand["numeric_shares"] > 0 and previous["numeric_shares"] > 0:
+                        delta_cnt = cand["numeric_shares"] - previous["numeric_shares"]
+                    else:
+                        delta_cnt = None
+                grew = bool(
+                    (delta_cnt is not None and delta_cnt > 0)
+                    or (delta_cnt is None and delta_rt > 0)
+                )
+                streak = streak + 1 if grew else (1 if hold >= 5.0 and delta_rt > 0 else 0)
+                cand["prev"] = previous
+                cand["prev_rcept_dt"] = previous["file_date"] if previous else None
+                cand["first_entry_dt"] = first_entry or cand["file_date"]
+                cand["stk_rt_var"] = delta_rt
+                cand["stk_cnt_var"] = delta_cnt
+                cand["accum_count"] = max(1, streak) if (grew or not cand["is_amend"]) else 0
+                cand["purpose"] = "경영권 영향" if cand["is_13d"] else "단순투자"
+                cand["history"] = [
+                    {
+                        "rcept_no": row["adsh"],
+                        "rcept_dt": row["file_date"],
+                        "hold_stock_rt": row["hold_rt"],
+                        "hold_stock_cnt": row["hold_cnt"],
+                    }
+                    for row in rows
+                ]
+                previous = cand
+
+    def _event_from_candidate(
+        self, cand: dict, since: datetime
+    ) -> RawEvent:
+        """Build one RawEvent from a parsed filing + its reporter history."""
+        adsh = cand["adsh"]
+        file_date = cand["file_date"]
+        hold_rt = cand["hold_rt"]
+        hold_cnt = cand["hold_cnt"]
+        reporter = cand["reporter"]
+        is_13d = cand["is_13d"]
+        is_amend = cand["is_amend"]
+        prev = cand.get("prev")
+        stk_rt_var = cand.get("stk_rt_var", 0.0 if is_amend else hold_rt)
+        delta_cnt = cand.get("stk_cnt_var")
+        if isinstance(prev, dict) and prev.get("purpose"):
+            prev_purpose = prev["purpose"]
         else:
-            prev_purpose = "단순투자"
-        stk_rt_var = 0 if is_amend else hold_rt
-        hold_cnt = detail["aggregate_amount_owned"]
-        is_new_entry = (not is_amend) and hold_rt >= 5.0
+            # 정정 13D의 직전 목적은 경영참여, 신규 보고는 단순투자에서 상향.
+            prev_purpose = "경영권 영향" if (is_13d and is_amend) else "단순투자"
+        curr_purpose = "경영권 영향" if is_13d else "단순투자"
+        prev_hold = float(prev["hold_rt"]) if prev else None
+        is_new_entry = (not is_amend and hold_rt >= 5.0) or (
+            prev_hold is not None and prev_hold < 5.0 <= hold_rt
+        )
+        if is_new_entry and prev is None:
+            stk_rt_var = hold_rt
+
+        if delta_cnt is None:
+            stk_cnt_var = "-"
+        else:
+            stk_cnt_var = f"{delta_cnt:,}" if delta_cnt < 0 else f"+{delta_cnt:,}"
 
         report_nm = (
-            f"{form} ({'Active Ownership' if is_13d else 'Passive Ownership'})"
+            f"{cand['form_label']} ({'Active Ownership' if is_13d else 'Passive Ownership'})"
         )
         report_resn = (
             f"SCHEDULE {'13D' if is_13d else '13G'} ({adsh}): "
-            f"{detail['summary_snippet'] or 'Official SEC Ownership Filing'}"
+            f"{cand['summary_snippet'] or 'Official SEC Ownership Filing'}"
         )
-
+        # 교차 확인: 같은 (발행사, 보고자)의 직전 보고가 있으면 그 변화가
+        # 진짜 증감이다. 없으면 문서가 정정이라 할 때만 0으로 둔다.
         item = {
             "market": "US",
             "rcept_no": adsh,
             "rcept_dt": file_date,
-            "prev_rcept_dt": None,
-            "first_entry_dt": file_date,
-            "corp_code": cik,
-            "corp_name": corp_name,
-            "stock_code": ticker,
+            "date_of_event": cand.get("date_of_event"),
+            "prev_rcept_dt": cand.get("prev_rcept_dt"),
+            "first_entry_dt": cand.get("first_entry_dt") or file_date,
+            "corp_code": cand["cik"],
+            "corp_name": cand["corp_name"],
+            "stock_code": cand["ticker"],
             "rpror_nm": reporter,
             "hold_stock_cnt": hold_cnt,
-            "stk_cnt_var": "-",
+            "stk_cnt_var": stk_cnt_var,
             "hold_stock_rt": hold_rt,
             "stk_rt_var": stk_rt_var,
             "curr_purpose": curr_purpose,
@@ -467,28 +682,42 @@ class SecFivePctCollector:
             "report_resn": report_resn,
             "report_nm": report_nm,
             "is_new_entry": is_new_entry,
-            "accum_count": 1 if is_new_entry else 0,
-            "est_avg_price": detail["est_avg_price"],
-            "price_source": detail["price_source"],
+            "accum_count": cand.get("accum_count") or (1 if is_new_entry else 0),
+            "est_avg_price": cand["est_avg_price"],
+            "price_source": cand["price_source"],
+            "avg_price_method": "ITEM3_DERIVED" if cand["est_avg_price"] else None,
             "current_price": None,
             "ownership_freshness": compute_ownership_freshness(file_date),
         }
         evaluation = evaluate_signal_score(item)
 
-        history_entry = {
-            "rcept_dt": file_date,
-            "rcept_no": adsh,
-            "hold_stock_rt": hold_rt,
-            "stk_rt_var": stk_rt_var,
-            "hold_stock_cnt": hold_cnt,
-            "stk_cnt_var": "-",
-            "curr_purpose": curr_purpose,
-            "report_resn": report_resn,
-        }
-        processed = {**item, "eval": evaluation, "history": [history_entry]}
+        history_entries = [
+            {
+                "rcept_dt": row.get("rcept_dt"),
+                "rcept_no": row.get("rcept_no"),
+                "hold_stock_rt": row.get("hold_stock_rt"),
+                "stk_rt_var": stk_rt_var if row.get("rcept_no") == adsh else None,
+                "hold_stock_cnt": row.get("hold_stock_cnt"),
+                "stk_cnt_var": stk_cnt_var if row.get("rcept_no") == adsh else "-",
+                "curr_purpose": curr_purpose,
+                "report_resn": "",
+            }
+            for row in (cand.get("history") or [{"rcept_no": adsh}])
+        ]
+        processed = {**item, "eval": evaluation, "history": history_entries}
         analysis = DartFivePctCollector._analysis_payload(processed)
-        if missing_fields:
-            analysis["missing_fields"] = missing_fields
+        if cand["missing_fields"]:
+            analysis["missing_fields"] = cand["missing_fields"]
+        analysis["history_basis"] = (
+            "REPORTER_WINDOW" if prev else ("DOCUMENT_ONLY" if cand["is_amend"] else "FIRST_FILING")
+        )
+        analysis["sec_form"] = {
+            "efst_form": cand["form_label"],
+            "document_type": cand["document_type"],
+            "amendment_no": cand["amendment_no"],
+            "date_of_event": cand.get("date_of_event"),
+            "price_basis": cand.get("price_basis"),
+        }
 
         try:
             ann_date = datetime.strptime(file_date, "%Y-%m-%d")
@@ -506,32 +735,30 @@ class SecFivePctCollector:
             facts.append(f"보유주식수 {hold_cnt}주")
         evidence_text = " · ".join(facts)
 
-        event_name = f"{corp_name} {report_nm}".strip()
+        event_name = f"{cand['corp_name']} {report_nm}".strip()
         if reporter:
             event_name = f"{event_name} (대표보고자: {reporter})"
 
         try:
-            cik_int = str(int(cik))
+            cik_int = str(int(cand["filing_cik"]))
             source_url = SEC_FILING_INDEX_URL.format(
                 cik=cik_int, adsh=adsh.replace("-", ""), accession=adsh
             )
         except (TypeError, ValueError):
             source_url = ""
 
-        if ticker:
-            primary_ticker = ticker
-        elif cik.isdigit():
-            primary_ticker = f"CIK{int(cik)}"
+        if cand["ticker"]:
+            primary_ticker = cand["ticker"]
+        elif cand["filing_cik"].isdigit():
+            primary_ticker = f"CIK{int(cand['filing_cik'])}"
         else:
-            primary_ticker = cik
+            primary_ticker = cand["filing_cik"]
 
         raw_payload = {
             "sec_filing": {
-                key: value
-                for key, value in processed.items()
-                if key not in {"eval", "history"}
+                key: value for key, value in processed.items() if key not in {"eval", "history"}
             },
-            "history": [history_entry],
+            "history": history_entries,
             "five_pct_analysis": analysis,
         }
 
@@ -542,7 +769,7 @@ class SecFivePctCollector:
             source_url=source_url,
             country="US",
             primary_ticker=primary_ticker,
-            primary_company=corp_name,
+            primary_company=cand["corp_name"],
             event_type="5PCT_OWNERSHIP",
             event_name=event_name,
             announced_at=ann_date,
@@ -553,6 +780,20 @@ class SecFivePctCollector:
             ingest_mode="AUTO",
             raw_payload=raw_payload,
         )
+
+    def _event_from_hit(
+        self,
+        hit: dict,
+        fixture: Optional[dict],
+        ticker_map: dict[str, tuple[str, str]],
+        since: datetime,
+    ) -> Optional[RawEvent]:
+        """Single-filing helper (no reporter history) — kept for callers."""
+        cand = self._candidate_from_hit(hit, fixture, ticker_map, since)
+        if cand is None:
+            return None
+        self._apply_reporter_history([cand])
+        return self._event_from_candidate(cand, since)
 
     # ------------------------------------------------------------------
     def collect(self, since: datetime) -> list[RawEvent]:
@@ -565,10 +806,14 @@ class SecFivePctCollector:
             hits = self._discover_hits(since, fixture)
             ticker_map = self._load_company_tickers(fixture)
 
+            candidates: list[dict] = []
             for hit in hits[:MAX_FILINGS]:
-                event = self._event_from_hit(hit, fixture, ticker_map, since)
-                if event is not None:
-                    events.append(event)
+                cand = self._candidate_from_hit(hit, fixture, ticker_map, since)
+                if cand is not None:
+                    candidates.append(cand)
+            self._apply_reporter_history(candidates)
+            for cand in candidates:
+                events.append(self._event_from_candidate(cand, since))
 
             duration = time.time() - start_time
             log_collector_run(

@@ -85,10 +85,10 @@ EVENT_PATTERNS: dict[str, str] = {
         r"|(?:제품|서비스|플랫폼).{0,24}(?:출시|공개)"
     ),
     "CONTRACT": r"수주|공급\s*계약|대형\s*계약",
-    "TENDER": r"입찰|우선협상",
+    "TENDER": r"입찰|우선협상|시공사\s*선정",
     "COURT_RULING": r"판결|선고",
     "CLINICAL_RESULT": r"임상.{0,16}(?:결과|데이터|발표)",
-    "M_AND_A": r"합병|인수(?!권)|M&A",
+    "M_AND_A": r"합병|인수(?!권)|M&A|거래\s*종결|주식교환|영업양수도",
     "CAPEX": r"착공|시설투자|설비투자|증설",
     "POLICY": r"(?:정책|규제).{0,16}(?:시행|발표|결정)",
     "CONTROL_DISPUTE": r"경영권.{0,16}(?:분쟁|갈등|표대결|주총)|(?:임시)?주총.{0,16}(?:경영권|표대결)|가처분.{0,16}(?:경영권|의결권)",
@@ -369,6 +369,201 @@ def extract_future_catalyst(text: str, reference_date: date) -> tuple[FutureWind
 
 def is_news_digest(title: str) -> bool:
     return bool(re.search(r"사설|칼럼|기고|브리프|브리핑|알공|인물탐구|Who Is|바이오스냅", title, re.IGNORECASE))
+
+
+# ----------------------------------------------------------------------
+# 일정 정밀도: 날짜-촉매 결속 + 주체 결속 (설계 §3-4)
+# ----------------------------------------------------------------------
+# 날짜 술어 사전. 날짜 앞뒤 28자 문맥에서 촉매 유형별 인정/배제 술어를
+# 본다. 금액·기간의 끝(만기·종료일)과 홍보·행사 종료는 촉매 일정이
+# 아니므로 유형과 무관하게 배제한다.
+GLOBAL_DATE_REJECT_RE = re.compile(
+    r"계약\s*(?:종료일|만기일|기간)|만기일|종료일|까지|부터|법\s*시행일|"
+    r"시행되는|발행일|홍보관|견본주택|프로모션|이벤트|개봉\s*영화|공고일"
+)
+
+DATE_BINDING_RULES: dict[str, dict[str, re.Pattern]] = {
+    "CLINICAL_RESULT": {
+        "accept": re.compile(r"임상|톱라인|탑라인|결과|발표|PDUFA|허가|결정|데이터"),
+    },
+    "APPROVAL": {
+        "accept": re.compile(r"승인|허가|FDA|품목허가|결정"),
+    },
+    "M_AND_A": {
+        "accept": re.compile(r"합병|인수|거래\s*종결|주주총회|승인|주식교환|영업양수도"),
+        "reject": re.compile(r"인수\s*(?:검토|전망|설)|지분\s*매입|행보|관심"),
+    },
+    "PRODUCT_LAUNCH": {
+        "accept": re.compile(r"출시|론칭|공개|발매"),
+        "reject": re.compile(r"프로모션|이벤트|굿즈|협업|개봉"),
+    },
+    "CAPEX": {
+        "accept": re.compile(r"착공|준공|상업\s*가동|가동|증설|시설투자"),
+        "reject": re.compile(r"홍보관|견본주택|공사비|재건축\s*조합"),
+    },
+    "PLANT_OPERATION": {
+        "accept": re.compile(r"상업\s*가동|가동|준공|완공"),
+    },
+    "CONTRACT": {
+        "accept": re.compile(r"수주|공급\s*계약|계약\s*체결|납품"),
+        "reject": re.compile(r"계약\s*(?:종료|만기|기간|연장)"),
+    },
+    "TENDER": {
+        "accept": re.compile(r"입찰|우선협상|선정|낙찰|PQ"),
+    },
+    "COURT_RULING": {
+        "accept": re.compile(r"선고|판결|판정|결정"),
+    },
+    "CONTROL_DISPUTE": {
+        "accept": re.compile(r"주주총회|주총|표대결|가처분|소집|의결권"),
+    },
+    "CAPEX_FINANCING": {
+        "accept": re.compile(r"납입일|신주\s*상장|전환가액|유상증자|조정"),
+    },
+    "POLICY": {
+        "accept": re.compile(r"시행|발표|결정|개정|공포"),
+    },
+    "ELECTION": {
+        "accept": re.compile(r"선거|경선|후보|투표"),
+    },
+}
+
+# 광범위 창은 D-Day 목록이 아니라 별도 구역으로 보낸다 (설계 §3-4(4)).
+PRECISION_DISPLAY = {
+    "EXACT_DATE": {"actionable": True, "display_mode": "D_DAY"},
+    "WEEK": {"actionable": True, "display_mode": "D_DAY"},
+    "MONTH": {"actionable": False, "display_mode": "THIS_MONTH"},
+    "QUARTER": {"actionable": False, "display_mode": "LONG_TERM"},
+    "HALF_YEAR": {"actionable": False, "display_mode": "LONG_TERM"},
+    "YEAR": {"actionable": False, "display_mode": "LONG_TERM"},
+}
+
+_SUBJECT_SUFFIXES = (
+    "전자", "화학", "바이오", "제약", "건설", "중공업", "항공", "해운",
+    "식품", "통신", "금융", "증권", "은행", "에너지", "소재", "시스템",
+    "홀딩스", "그룹", "리츠", "산업", "테크", "텍", "모비스", "물산",
+)
+
+
+def precision_policy(precision: str) -> dict:
+    """EXACT/WEEK → D-Day, MONTH → 이번 달 창, 분기·반기·연간 → 장기 관찰."""
+    return dict(PRECISION_DISPLAY.get(str(precision or "").upper(),
+                                      {"actionable": False, "display_mode": "LONG_TERM"}))
+
+
+def _clause_around(text: str, start: int, end: int) -> str:
+    """Return the sentence that contains the date span."""
+    boundaries = [0]
+    boundaries += [m.end() for m in re.finditer(r"(?<!\d)[.!?。！？]+(?!\d)", text)]
+    boundaries.append(len(text))
+    for left, right in zip(boundaries, boundaries[1:]):
+        if left <= start < right:
+            return text[left:right].strip()
+    return text[max(0, start - 60): end + 60].strip()
+
+
+def _date_predicate(text: str, start: int, end: int, event_type: str, radius: int = 28) -> dict:
+    """Check the words around the date span: accepted predicate or rejection."""
+    context = text[max(0, start - radius): min(len(text), end + radius)]
+    if GLOBAL_DATE_REJECT_RE.search(context):
+        return {"ok": False, "reason": "날짜 술어가 촉매가 아님(만기·종료·행사)",
+                "predicate": context.strip()}
+    rules = DATE_BINDING_RULES.get(event_type) or {}
+    reject = rules.get("reject")
+    if reject is not None and reject.search(context):
+        return {"ok": False, "reason": "촉매 유형과 날짜 술어 불일치", "predicate": context.strip()}
+    accept = rules.get("accept")
+    if accept is not None and not accept.search(context):
+        return {"ok": False, "reason": "인정 술어 없음", "predicate": context.strip()}
+    return {"ok": True, "predicate": context.strip()}
+
+
+def _subject_binding(
+    clause: str,
+    company: str,
+    known_companies: Optional[set[str]] = None,
+) -> dict:
+    """Clause subject must belong to the headline company, not another firm."""
+    company_key = re.sub(r"[^0-9A-Za-z가-힣]", "", company or "").lower()
+    compact = re.sub(r"[^0-9A-Za-z가-힣]", "", clause or "").lower()
+    in_clause = bool(company_key) and company_key in compact
+    competing: list[str] = []
+    if known_companies:
+        for name in known_companies:
+            key = re.sub(r"[^0-9A-Za-z가-힣]", "", name or "").lower()
+            if len(key) < 3 or key == company_key or key not in compact:
+                continue
+            competing.append(name)
+    return {
+        "company": company or None,
+        "in_clause": in_clause,
+        "competing": competing[:3],
+    }
+
+
+def evaluate_future_catalyst(
+    text: str,
+    reference_date: date,
+    company: str = "",
+    known_companies: Optional[set[str]] = None,
+) -> dict:
+    """`extract_future_catalyst` + date-binding and subject-binding rules.
+
+    Returns ``{"ok": bool, "reason": str|None, ...}`` so callers can keep
+    an audit trail (the radar exports the binding evidence with the row).
+    """
+    candidate = extract_future_catalyst(text, reference_date)
+    if candidate is None:
+        return {"ok": False, "reason": "촉매·날짜 미검출", "window": None, "event_type": None}
+    window, event_type = candidate
+
+    normalized = _clean_text(text)
+    start = normalized.find(_clean_text(window.matched_text)) if window.matched_text else -1
+    if start < 0 and window.matched_text:
+        start = text.find(window.matched_text)
+    span_len = len(_clean_text(window.matched_text)) if window.matched_text else 0
+    clause = _clause_around(normalized, max(0, start), max(0, start) + span_len)
+
+    binding = _date_predicate(
+        normalized, max(0, start), max(0, start) + span_len, event_type
+    )
+    subject = _subject_binding(clause, company, known_companies)
+    result = {
+        "ok": bool(binding.get("ok")),
+        "reason": binding.get("reason"),
+        "window": window,
+        "event_type": event_type,
+        "date_binding": {
+            "predicate": binding.get("predicate"),
+            "span": window.matched_text,
+            "clause": clause[:200],
+        },
+        "subject_binding": subject,
+        "precision": window.precision,
+        "confidence": "EXPECTED",
+    }
+    if not result["ok"]:
+        return result
+    # 주체 결속: 절에 다른 상장사명이 있고 제목 회사가 절에 없으면 오결속.
+    if company and not subject["in_clause"] and subject["competing"]:
+        result["ok"] = False
+        result["reason"] = f"주체 불일치({subject['competing'][0]})"
+    return result
+
+
+def bind_future_catalyst(
+    text: str,
+    reference_date: date,
+    company: str = "",
+    known_companies: Optional[set[str]] = None,
+) -> Optional[dict]:
+    """Strict variant of `extract_future_catalyst`; None when binding fails."""
+    result = evaluate_future_catalyst(text, reference_date, company, known_companies)
+    return result if result.get("ok") else None
+
+
+def is_news_digest_title(title: str) -> bool:
+    return is_news_digest(title)
 
 
 def _is_low_quality_company(company: str, event_type: str) -> bool:

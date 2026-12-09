@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import math
 import re
+from datetime import date
 from typing import Any, Callable, Optional
 
 import requests
@@ -72,6 +73,25 @@ _TAG_RE = re.compile(r"<[^>]+>")
 _DATE_CELL_RE = re.compile(
     r"^\d{4}(?:[.\-/]\d{2}[.\-/]\d{2}|년\s*\d{1,2}월\s*\d{1,2}일)"
 )
+# 같은 셀에서 변동일 자체를 뽑는다 (누적 평단의 시간순 정렬용).
+_DATE_VALUE_RE = re.compile(
+    r"^(?P<y>\d{4})(?:[.\-/](?P<m>\d{1,2})[.\-/](?P<d>\d{1,2})|년\s*(?P<km>\d{1,2})월\s*(?P<kd>\d{1,2})일)"
+)
+_SELL_METHOD_RE = re.compile(r"처분|매도")
+
+def _date_cell_value(text: str):
+    """변동일 셀 → date (해석 실패 시 None)."""
+    match = _DATE_VALUE_RE.match(str(text or "").strip())
+    if not match:
+        return None
+    try:
+        return date(
+            int(match.group("y")),
+            int(match.group("m") or match.group("km")),
+            int(match.group("d") or match.group("kd")),
+        )
+    except (TypeError, ValueError):
+        return None
 # 원본 매수 방법 정규식. '처분'/'매도' 포함 시 별도로 제외한다.
 _BUY_METHOD_RE = re.compile(r"(?:장내매수|장외매수|시간외매수|유상증자|신주인수권|취득|매수)")
 _FLOAT_PREFIX_RE = re.compile(r"^[+-]?(?:\d+\.?\d*|\.\d+)")
@@ -142,6 +162,9 @@ def parse_dart_document_html(combined_html: str) -> dict:
     total_cost = 0
     total_shares = 0
     extracted_prices: list[str] = []
+    # 시간순 누적 평단(five_pct_chain)용 매수/매도 행. 원본 평균 계산은
+    # 그대로 두고, 같은 행 순회에서 위치 변동만 따로 모은다.
+    position_rows: list[dict] = []
 
     for tr_match in _TR_RE.finditer(combined_html or ""):
         cells = [_cell_text(m) for m in _TD_RE.findall(tr_match.group(1))]
@@ -189,11 +212,8 @@ def parse_dart_document_html(combined_html: str) -> dict:
         # 4:주식종류, 5:변동전, 6:증감, 7:변동후, 8:취득/처분단가, 9:비고]
         if len(cells) >= 9 and _DATE_CELL_RE.match(cells[2]):
             method = cells[3] or ""
-            is_buy_method = (
-                bool(_BUY_METHOD_RE.search(method))
-                and "처분" not in method
-                and "매도" not in method
-            )
+            is_sell_method = bool(_SELL_METHOD_RE.search(method))
+            is_buy_method = bool(_BUY_METHOD_RE.search(method)) and not is_sell_method
             qty_raw = cells[6] or ""
             price_raw = cells[8] or ""
 
@@ -201,19 +221,36 @@ def parse_dart_document_html(combined_html: str) -> dict:
             qty_num = _js_int_from_digits(qty_raw)
             unit_price = _js_int_from_digits(price_raw, strip_parens=True)
 
+            priced = unit_price is not None and UNIT_PRICE_MIN <= unit_price <= UNIT_PRICE_MAX
             if (
                 is_buy_method
                 and not is_negative_qty
                 and qty_num is not None
                 and qty_num > 0
-                and unit_price is not None
-                and UNIT_PRICE_MIN <= unit_price <= UNIT_PRICE_MAX
+                and priced
             ):
                 total_cost += qty_num * unit_price
                 total_shares += qty_num
                 formatted_price = f"{unit_price:,}원"
                 if formatted_price not in extracted_prices:
                     extracted_prices.append(formatted_price)
+
+            trade_date = _date_cell_value(cells[2])
+            if trade_date is not None and qty_num is not None and qty_num > 0:
+                if is_buy_method and not is_negative_qty:
+                    position_rows.append({
+                        "date": trade_date.isoformat(),
+                        "method": method,
+                        "delta": qty_num,
+                        "price": unit_price if priced else None,
+                    })
+                elif is_sell_method or is_negative_qty:
+                    position_rows.append({
+                        "date": trade_date.isoformat(),
+                        "method": method,
+                        "delta": -qty_num,
+                        "price": unit_price if priced else None,
+                    })
 
     weighted_avg_price: Optional[int] = None
     price_source: Optional[str] = None
@@ -238,6 +275,7 @@ def parse_dart_document_html(combined_html: str) -> dict:
         "unit_prices": extracted_prices[:6],
         "total_shares": total_shares,
         "total_cost": total_cost,
+        "position_rows": position_rows,
     }
 
 
@@ -342,6 +380,7 @@ def parse_dart_report_detail(
         "unit_prices": [],
         "total_shares": 0,
         "total_cost": 0,
+        "position_rows": [],
         "viewer_url": main_url,
     }
     if not rcept_no:

@@ -150,14 +150,18 @@ def enrich_five_pct_event(
 
     item = dict(score_input)
     item["current_price"] = current_price
+    is_us = ev.country == "US"
     if not item.get("est_avg_price"):
         # Priority 3 (VWAP_ESTIMATE): only when no DISCLOSED/DERIVED
-        # average price exists, exactly as in the original.
+        # average price exists, exactly as in the original. US filings
+        # without a previous report widen the window to 60 trading days
+        # (design §3-3 ③) so a long accumulation is not read as one week.
         vwap_result = compute_acquisition_window_vwap(
             candles,
-            score_input.get("rcept_dt"),
+            score_input.get("date_of_event") or score_input.get("rcept_dt"),
             score_input.get("prev_rcept_dt"),
-            is_us=(ev.country == "US"),
+            is_us=is_us,
+            fallback_days=60 if is_us else 7,
         )
         if vwap_result and vwap_result["vwap"]:
             item["est_avg_price"] = vwap_result["vwap"]
@@ -169,6 +173,20 @@ def enrich_five_pct_event(
     result = evaluate_signal_score(item, reference_date=as_of)
     price_gap = result.get("price_gap") or {}
     investor = result.get("investor") or {}
+
+    method = str(item.get("avg_price_method") or "").upper()
+    if method not in {"DISCLOSED_CHAINED", "DISCLOSED_PERIOD", "ITEM3_DERIVED", "VWAP_ESTIMATE"}:
+        source = str(item.get("price_source") or "").upper()
+        if source.startswith("DISCLOSED_CHAINED"):
+            method = "DISCLOSED_CHAINED"
+        elif source.startswith("DISCLOSED"):
+            method = "DISCLOSED_PERIOD"
+        elif source.startswith("DERIVED"):
+            method = "ITEM3_DERIVED"
+        elif source.startswith("VWAP"):
+            method = "VWAP_ESTIMATE"
+        else:
+            method = ""
 
     updated = dict(analysis)
     updated.update({
@@ -187,6 +205,8 @@ def enrich_five_pct_event(
         "est_avg_price": item.get("est_avg_price"),
         "current_price": current_price,
         "price_gap_pct": price_gap.get("gap_pct"),
+        "avg_price_method": method or None,
+        "price_asof": as_of.isoformat(),
         "price_source": price_gap.get("price_source") or (
             normalize_price_source_prefix(item.get("price_source"))
             if item.get("price_source")
@@ -212,3 +232,47 @@ def enrich_five_pct_prices(
         else:
             enriched.append(ev)
     return enriched
+
+
+def write_price_cache(events: list[Event], path: Path | str) -> int:
+    """Persist the price enrichment so export can read it without refetching.
+
+    Design §3-3: canonical 5% rows carry no prices; the pipeline re-derives
+    them every run. This CSV makes the last verified price basis readable
+    (`data/derived/five_pct_prices.csv`) instead of recomputing silently.
+    Returns the number of rows written.
+    """
+    import csv
+    from pathlib import Path as _Path
+
+    rows: list[dict] = []
+    for ev in events:
+        if not _is_five_pct_event(ev):
+            continue
+        analysis = ev.five_pct_analysis or {}
+        if analysis.get("est_avg_price") is None and analysis.get("current_price") is None:
+            continue
+        rows.append({
+            "event_id": ev.event_id,
+            "market": ev.country,
+            "ticker": ev.primary_ticker or "",
+            "rcept_no": (analysis.get("score_input") or {}).get("rcept_no") or "",
+            "avg_price": analysis.get("est_avg_price"),
+            "avg_price_method": analysis.get("avg_price_method") or "",
+            "avg_price_shares": analysis.get("avg_price_shares") or "",
+            "current_price": analysis.get("current_price"),
+            "price_gap_pct": analysis.get("price_gap_pct"),
+            "price_asof": analysis.get("price_asof") or "",
+            "price_source": analysis.get("price_source") or "",
+        })
+    target = _Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fieldnames = list(rows[0].keys()) if rows else [
+        "event_id", "market", "ticker", "rcept_no", "avg_price", "avg_price_method",
+        "avg_price_shares", "current_price", "price_gap_pct", "price_asof", "price_source",
+    ]
+    with target.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+    return len(rows)

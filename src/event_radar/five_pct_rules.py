@@ -481,6 +481,7 @@ def compute_acquisition_window_vwap(
     rcept_date: Any,
     prev_rcept_date: Any = None,
     is_us: bool = False,
+    fallback_days: int = 7,
 ) -> Optional[dict]:
     """매집기간 일봉 VWAP으로 세력 매집단가를 추정 (Priority 3).
 
@@ -505,7 +506,10 @@ def compute_acquisition_window_vwap(
     if end_idx == -1:
         end_idx = len(rows) - 1
 
-    start_idx = max(0, end_idx - 7)  # 기본: 공시 직전 7거래일 매집 윈도우
+    # 기본: 공시 직전 7거래일 매집 윈도우. 미국은 직전 보고일이 없을 때
+    # dateOfEvent까지 최대 60거래일로 넓혀 누적 매집을 반영한다(설계 §3-3 ③).
+    window_days = max(1, int(fallback_days or 7))
+    start_idx = max(0, end_idx - window_days)
     if prev_rcept_date:
         clean_prev = format_date_str(prev_rcept_date)
         found_prev_idx = next(

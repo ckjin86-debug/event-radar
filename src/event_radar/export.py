@@ -15,6 +15,7 @@ from event_radar.backtest.historical import build_historical_peer_frame, eligibl
 from event_radar.insights import build_insight
 from event_radar.collectors.news_future import extract_future_catalyst, is_news_digest
 from event_radar.entity_resolver import is_market_proxy
+from event_radar.radar_export import export_radar_data
 
 
 PUBLIC_NEWS_RELATION_GRADES = {"A", "B", "THEME"}
@@ -399,11 +400,13 @@ def export_site_data(
     # 5% filings live in their own file/tab: they are received disclosures,
     # not scheduled events, so they never join events.json above.
     five_pct_list = []
+    # 5% 상한 없음 (2026-12-09 개편): 캐노니컬 전체를 내보내고, 화면용
+    # 필터는 site/data/radar/*_five_pct.json 의 signal_class가 맡는다.
     for ev in sorted(
         five_pct_events,
         key=lambda item: (item.event_date, item.event_id),
         reverse=True,
-    )[:300]:
+    ):
         sec_list = event_securities.get(ev.event_id, [])
         primary_rel = sec_list[0] if sec_list else None
         if primary_rel is not None:
@@ -723,6 +726,20 @@ def export_site_data(
         "version": "1.0.0",
         "collector_status": collector_status or {},
     }
+
+    # Market-split radar contract (design 2026-12-09). Additive: the files
+    # above keep their formats, and site/data/radar/* is what the mini-app
+    # and the next-generation tabs read.
+    radar_meta = export_radar_data(
+        events=analysis_events,
+        schedule_events=radar_events,
+        event_securities=event_securities,
+        output_dir=out_path,
+        now_iso=now.replace(tzinfo=ZoneInfo('Asia/Seoul')).isoformat(),
+        today=today,
+        market_snapshots=market_snapshots,
+    )
+    metadata["radar"] = radar_meta.get("markets", {})
 
     (out_path / "metadata.json").write_text(
         json.dumps(metadata, ensure_ascii=False, indent=2),

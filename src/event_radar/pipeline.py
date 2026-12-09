@@ -30,7 +30,7 @@ from event_radar.backtest.metrics import summarize_event_group, BacktestSummary
 from event_radar.backtest.strategies import evaluate_strategies, StrategyResult
 from event_radar.scoring import ScoreInput, ScoreResult, calculate_event_score
 from event_radar.five_pct_backtest import enrich_five_pct_backtests
-from event_radar.five_pct_pricing import enrich_five_pct_prices
+from event_radar.five_pct_pricing import enrich_five_pct_prices, write_price_cache
 from event_radar.export import export_site_data
 from event_radar.collectors.base import Collector
 from event_radar.collectors.news_future import extract_future_catalyst
@@ -662,6 +662,9 @@ def run_pipeline(
             price_provider=five_pct_provider,
             as_of=now.date(),
         )
+        # 가격 산출 근거를 남긴다 (설계 §3-3): 다음 실행·export·미니앱이
+        # 같은 값을 재계산 없이 읽을 수 있다.
+        write_price_cache(current_events, derived_dir / "five_pct_prices.csv")
 
     # 9. Export Site Data
     export_site_data(

@@ -39,6 +39,7 @@ import requests
 from event_radar.models import RawEvent
 from event_radar.collectors.base import CollectorRunLog, log_collector_run
 from event_radar.dart_document import parse_dart_report_detail
+from event_radar.five_pct_chain import chain_position, chained_price_source
 from event_radar.five_pct_rules import (
     evaluate_signal_score,
     process_majorstock_history,
@@ -55,6 +56,23 @@ MAX_PAGES = 5
 # Per-run cap on majorstock history lookups (the original used 30; the
 # radar's wider discovery window needs headroom, capped at 60 corps).
 MAX_MAJORSTOCK_CORPS = 60
+# 누적(이동평균) 평단: 5% 진입 이후 보고서를 최대 이만큼 읽고, 한 실행에서
+# 원문 다운로드 예산을 넘지 않는다 (설계 §3-3 ①②: 우선순위 상위부터).
+MAX_CHAINED_REPORTS = 6
+MAX_DOCUMENT_FETCHES = 80
+DEFAULT_DOCUMENT_CACHE_DIR = Path("data/cache/dart_docs")
+
+
+def _position_window(position_rows: Optional[list]) -> Optional[dict]:
+    """세부변동내역 행들의 거래일 범위 (없으면 None)."""
+    days = sorted(
+        str(row.get("date"))
+        for row in (position_rows or [])
+        if isinstance(row, dict) and row.get("date")
+    )
+    if not days:
+        return None
+    return {"start": days[0], "end": days[-1]}
 
 
 class DartFivePctCollector:
@@ -68,10 +86,22 @@ class DartFivePctCollector:
         fixture_path: Optional[Path | str] = None,
         timeout: int = 10,
         document_fetcher: Optional[Callable[[str], dict]] = None,
+        document_cache_dir: Optional[Path | str] = None,
+        max_chained_reports: int = MAX_CHAINED_REPORTS,
+        max_document_fetches: int = MAX_DOCUMENT_FETCHES,
     ):
         self.api_key = api_key or os.getenv("DART_API_KEY", "")
         self.fixture_path = Path(fixture_path) if fixture_path else None
         self.timeout = timeout
+        # 원문 파싱 결과 캐시: 재실행 시 같은 보고서를 다시 받지 않는다.
+        self.document_cache_dir = (
+            Path(document_cache_dir)
+            if document_cache_dir is not None
+            else DEFAULT_DOCUMENT_CACHE_DIR
+        )
+        self.max_chained_reports = max(2, int(max_chained_reports))
+        self.max_document_fetches = max(0, int(max_document_fetches))
+        self._document_fetches = 0
         # Optional injection point for the DISCLOSED document parse
         # (rcept_no -> dart_document.parse_dart_report_detail result).
         # Tests pass a fake; production uses dart_document with the
@@ -295,6 +325,8 @@ class DartFivePctCollector:
         "curr_purpose", "prev_purpose", "report_resn", "report_nm",
         "is_new_entry", "accum_count", "est_avg_price", "price_source",
         "current_price", "ownership_freshness",
+        # 누적 평단 산출 근거 (export/미니앱이 그대로 노출)
+        "avg_price_method", "avg_price_shares", "avg_price_window",
     )
 
     # ------------------------------------------------------------------
@@ -322,6 +354,9 @@ class DartFivePctCollector:
             "category": evaluation.get("category"),
             "categories": evaluation.get("categories") or [],
             "first_entry_dt": processed.get("first_entry_dt"),
+            "avg_price_method": processed.get("avg_price_method"),
+            "avg_price_shares": processed.get("avg_price_shares"),
+            "avg_price_window": processed.get("avg_price_window"),
             "hold_stock_rt": processed.get("hold_stock_rt"),
             "stk_rt_var": processed.get("stk_rt_var"),
             "stk_cnt_var": processed.get("stk_cnt_var"),
@@ -434,7 +469,7 @@ class DartFivePctCollector:
         ):
             return
 
-        detail = self._document_detail(target_no, fixture)
+        detail = self._document_detail_cached(target_no, fixture)
         if not detail or not detail.get("ok"):
             return
 
@@ -446,7 +481,13 @@ class DartFivePctCollector:
                 detail.get("price_source")
                 or "DISCLOSED: 원문 제3부 세부변동내역 가중평균"
             )
+            target["avg_price_method"] = "DISCLOSED_PERIOD"
+            target["avg_price_shares"] = int(detail.get("total_shares") or 0) or None
+            target["avg_price_window"] = _position_window(detail.get("position_rows"))
             changed = True
+
+        if detail.get("position_rows"):
+            changed = self._apply_chained_average(target, detail, fixture) or changed
 
         doc_purpose = detail.get("curr_purpose")
         if doc_purpose and doc_purpose != target.get("curr_purpose"):
@@ -459,6 +500,103 @@ class DartFivePctCollector:
                 key: value for key, value in target.items() if key != "eval"
             }
             target["eval"] = evaluate_signal_score(eval_input)
+
+    # ------------------------------------------------------------------
+    # 누적(이동평균) 평단 — 5% 진입 이후 보고서 전체
+    # ------------------------------------------------------------------
+    def _document_detail_cached(
+        self, rcept_no: str, fixture: Optional[dict]
+    ) -> Optional[dict]:
+        """`_document_detail` + `data/cache/dart_docs/{rcept_no}.json`.
+
+        Fixture mode never touches the disk cache (tests stay hermetic);
+        live parsing is capped by the per-run download budget and every
+        successful parse is kept so later runs do not re-download.
+        """
+        rcept_no = str(rcept_no or "").strip()
+        if not rcept_no:
+            return None
+        if fixture is not None or self.document_fetcher is not None:
+            # Tests and injected fetchers stay hermetic: no disk cache.
+            return self._document_detail(rcept_no, fixture)
+
+        cache_path = self.document_cache_dir / f"{rcept_no}.json"
+        if cache_path.exists():
+            try:
+                cached = json.loads(cache_path.read_text(encoding="utf-8"))
+                if isinstance(cached, dict) and cached.get("ok"):
+                    return cached
+            except (OSError, ValueError):
+                pass
+
+        if self._document_fetches >= self.max_document_fetches:
+            return None
+        self._document_fetches += 1
+        detail = self._document_detail(rcept_no, fixture)
+        if detail and detail.get("ok"):
+            try:
+                self.document_cache_dir.mkdir(parents=True, exist_ok=True)
+                cache_path.write_text(
+                    json.dumps(detail, ensure_ascii=False), encoding="utf-8"
+                )
+            except OSError:
+                pass
+        return detail
+
+    def _apply_chained_average(
+        self,
+        target: dict,
+        latest_detail: dict,
+        fixture: Optional[dict],
+    ) -> bool:
+        """Fold the reporter's post-entry reports into a moving average.
+
+        Only runs when the latest document actually yielded trade rows;
+        older reports come from the majorstock history (newest first),
+        limited to MAX_CHAINED_REPORTS and the per-run fetch budget. A
+        single parseable report keeps the original single-report average
+        (labelled DISCLOSED_PERIOD).
+        """
+        latest_no = str(target.get("rcept_no") or "").strip()
+        history = target.get("history") or []
+        rcept_nos: list[str] = []
+        for entry in history:
+            if not isinstance(entry, dict):
+                continue
+            number = str(entry.get("rcept_no") or "").strip()
+            if number and number != latest_no and number not in rcept_nos:
+                rcept_nos.append(number)
+        if not rcept_nos:
+            return False
+
+        reports = [latest_detail.get("position_rows") or []]
+        reports_used = 1
+        for number in rcept_nos[: self.max_chained_reports - 1]:
+            detail = self._document_detail_cached(number, fixture)
+            rows = (detail or {}).get("position_rows") or []
+            if rows:
+                reports.append(rows)
+                reports_used += 1
+        if reports_used < 2:
+            return False
+
+        chained = chain_position(
+            reports,
+            entry_date=target.get("first_entry_dt"),
+            is_us=str(target.get("market") or "KR").upper() == "US",
+        )
+        if not chained or not chained.get("avg_price"):
+            return False
+
+        target["est_avg_price"] = chained["avg_price"]
+        target["price_source"] = chained_price_source(chained, reports_used)
+        target["avg_price_method"] = "DISCLOSED_CHAINED"
+        target["avg_price_shares"] = chained["shares"]
+        target["avg_price_window"] = {
+            "start": chained["window_start"],
+            "end": chained["window_end"],
+        }
+        return True
 
     @staticmethod
     def _parse_rcept_dt(value: object, fallback: datetime) -> datetime:
