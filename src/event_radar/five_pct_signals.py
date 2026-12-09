@@ -156,9 +156,15 @@ def classify_five_pct(
     reporter = reporter or str(analysis.get("reporter") or score_input.get("rpror_nm") or "")
     company = company or str(score_input.get("corp_name") or "")
 
-    hold_rt = _num(analysis.get("hold_stock_rt", score_input.get("hold_stock_rt"))) or 0.0
-    diff = _num(analysis.get("stk_rt_var", score_input.get("stk_rt_var")))
-    cnt_delta = _num(analysis.get("stk_cnt_var", score_input.get("stk_cnt_var")))
+    hold_rt = _num(score_input.get("hold_stock_rt"))
+    if hold_rt in (None, 0.0):
+        hold_rt = _num(analysis.get("hold_stock_rt")) or hold_rt or 0.0
+    diff = _num(score_input.get("stk_rt_var"))
+    if diff is None:
+        diff = _num(analysis.get("stk_rt_var"))
+    cnt_delta = _num(score_input.get("stk_cnt_var"))
+    if cnt_delta is None:
+        cnt_delta = _num(analysis.get("stk_cnt_var"))
     net_shares = cnt_delta if cnt_delta is not None else None
     if net_shares is None and diff is not None and diff > 0 and hold_rt > 0:
         net_shares = None  # %p만으로 주식수를 만들지 않는다
@@ -220,9 +226,11 @@ def classify_five_pct(
     signal_class = None
     noise_reason = None
 
-    if entry_type == "EXIT":
-        signal_class = "EXIT"
-        noise_reason = "5% 미만 이탈" if hold_rt < 5.0 else "순매도"
+    # 탈락 게이트 순서: 결측 → 패시브/ETF → CB·기계적 → 이탈 → 순매수 없음.
+    # ETF·패시브가 5%를 이탈한 경우는 '경보'가 아니라 노이즈다.
+    if hold_rt <= 0:
+        # 보유비율을 원문에서 못 읽은 행(미국 13D/A 일부)은 이탈이 아니라 결측.
+        signal_class, noise_reason = "NOISE", "보유비율 결측(원문 판독 실패)"
     elif investor_type == "PASSIVE" or _PASSIVE_REPORTER_RE.search(reporter):
         signal_class, noise_reason = "NOISE", "패시브/ETF·인덱스 운용사"
     elif _FUND_SUBJECT_RE.search(company):
@@ -235,6 +243,9 @@ def classify_five_pct(
         signal_class, noise_reason = "NOISE", (
             "CB/메자닌" if reason["is_mezzanine_or_cb"] else "기계적 변동·내부이체"
         )
+    elif entry_type == "EXIT":
+        signal_class = "EXIT"
+        noise_reason = "5% 미만 이탈" if hold_rt < 5.0 else "순매도"
     elif no_buy:
         if hold_rt < 5.0:
             signal_class, noise_reason = "EXIT", "5% 미만"

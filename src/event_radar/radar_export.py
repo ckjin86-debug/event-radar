@@ -116,9 +116,15 @@ def build_five_pct_row(
         analysis, country=ev.country, company=company, reporter=reporter
     )
 
-    hold_rt = _num(analysis.get("hold_stock_rt", score_input.get("hold_stock_rt")))
-    rt_var = _num(analysis.get("stk_rt_var", score_input.get("stk_rt_var")))
-    cnt_var = analysis.get("stk_cnt_var", score_input.get("stk_cnt_var"))
+    # score_input이 채점 기준값이다. 일부 미국 행은 analysis 쪽에 0.0만 남아
+    # 있어(결측) 그대로 쓰면 보유 0%로 보인다 — 결측이면 반대쪽을 본다.
+    hold_rt = _num(score_input.get("hold_stock_rt"))
+    if hold_rt in (None, 0.0):
+        hold_rt = _num(analysis.get("hold_stock_rt")) or hold_rt
+    rt_var = _num(score_input.get("stk_rt_var"))
+    if rt_var is None:
+        rt_var = _num(analysis.get("stk_rt_var"))
+    cnt_var = score_input.get("stk_cnt_var") or analysis.get("stk_cnt_var")
 
     row = {
         "event_id": ev.event_id,
