@@ -9,3 +9,6 @@ build/
 .env
 .DS_Store
 Thumbs.db
+
+# DART 원문 파싱 캐시 (실행 간 재사용, 저장소에는 올리지 않음)
+data/cache/dart_docs/
