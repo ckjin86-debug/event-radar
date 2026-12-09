@@ -250,6 +250,12 @@ def build_schedule_rows(
         if ticker.startswith("^"):
             # 지수 프록시는 종목이 아니다 (차트·찜 대상 아님).
             ticker = ""
+        if ev.source_name == "NEWS_FUTURE" and ev.primary_company:
+            # 뉴스 제목에서 뽑은 회사명으로 상장 티커를 다시 맞춘다
+            # (예: '삼성전자' 기사가 다른 종목 코드로 붙은 경우 교정).
+            mapped = load_company_ticker_map().get(ev.primary_company.strip())
+            if mapped:
+                ticker = mapped
         window_start = ev.window_start or ev.event_date
         window_end = ev.window_end or ev.event_date
         d_day = (window_start - today).days
@@ -535,6 +541,39 @@ def load_known_companies(path: Optional[Path | str] = None) -> set[str]:
         if names:
             return names
     return set()
+
+
+_COMPANY_TICKER_CACHE: Optional[dict[str, str]] = None
+
+
+def load_company_ticker_map(path: Optional[Path | str] = None) -> dict[str, str]:
+    """상장사명 → 티커. 뉴스 제목에서 뽑은 회사명의 티커 오결속을 바로잡는다."""
+    global _COMPANY_TICKER_CACHE
+    if _COMPANY_TICKER_CACHE is not None and path is None:
+        return _COMPANY_TICKER_CACHE
+    candidates = [Path(path)] if path else [
+        Path("data/cache/listed_companies_kr.csv"),
+        Path(__file__).resolve().parents[2] / "data/cache/listed_companies_kr.csv",
+    ]
+    mapping: dict[str, str] = {}
+    for candidate in candidates:
+        if not candidate.exists():
+            continue
+        try:
+            import csv
+            with candidate.open(encoding="utf-8") as handle:
+                for row in csv.DictReader(handle):
+                    name = (row.get("company") or "").strip()
+                    ticker = (row.get("ticker") or "").strip()
+                    if name and ticker and name not in mapping:
+                        mapping[name] = ticker
+        except OSError:
+            continue
+        if mapping:
+            break
+    if path is None:
+        _COMPANY_TICKER_CACHE = mapping
+    return mapping
 
 
 def limit_schedule_rows(rows: list[dict]) -> list[dict]:
