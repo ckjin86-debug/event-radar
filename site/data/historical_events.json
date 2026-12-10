@@ -1,5 +1,30 @@
 [
   {
+    "event_id": "US_FED_FOMC_f58d532f7e3b63c6fa8f0b523ff171c240dd2348",
+    "country": "US",
+    "event_type": "FOMC_DECISION",
+    "event_name": "FOMC policy decision 2026-12-09",
+    "event_date": "2026-12-09",
+    "company": "Federal Reserve",
+    "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "evidence_text": "2026 December 8-9*",
+    "related_securities": [
+      {
+        "ticker": "^GSPC",
+        "company_name": "",
+        "relation_grade": "PROXY",
+        "relation_score": 0,
+        "relation_type": "MARKET_PROXY",
+        "evidence_text": "시장/섹터 반응 참고용 프록시",
+        "evidence_source": "FED_FOMC",
+        "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "relation_known_date": "2026-12-09",
+        "ingest_mode": "AUTO",
+        "from_entity": "Federal Reserve"
+      }
+    ]
+  },
+  {
     "event_id": "US_FED_FOMC_b3e6d8a21ccf92cf7373fe509ad6b5ef9b3c3548",
     "country": "US",
     "event_type": "FOMC_DECISION",

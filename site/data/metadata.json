@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-09T14:23:25.168414+09:00",
-  "total_events": 1576,
-  "kr_events": 1444,
-  "us_events": 132,
+  "generated_at": "2026-12-10T09:58:29.840506+09:00",
+  "total_events": 1598,
+  "kr_events": 1467,
+  "us_events": 131,
   "historical_seed_events": 11,
-  "official_historical_events": 47,
-  "events_with_d5": 1230,
-  "events_with_market_data": 1287,
-  "news_candidates": 9051,
-  "news_visible": 1370,
+  "official_historical_events": 48,
+  "events_with_d5": 1253,
+  "events_with_market_data": 1310,
+  "news_candidates": 9256,
+  "news_visible": 1391,
   "version": "1.0.0",
   "collector_status": {
     "HISTORICAL_SEED": "SUCCESS",
@@ -21,5 +21,83 @@
     "KIND_IPO": "SUCCESS",
     "FED_FOMC": "SUCCESS",
     "GAMES_RELEASE": "SUCCESS"
+  },
+  "radar": {
+    "KR": {
+      "five_pct": {
+        "total": 1120,
+        "high_impact": 94,
+        "watch": 452,
+        "exit": 109,
+        "noise": 465,
+        "with_avg_price": 1118
+      },
+      "schedule": {
+        "total": 399,
+        "actionable": 199,
+        "by_catalyst": {
+          "M_AND_A": 235,
+          "CLINICAL_RESULT": 59,
+          "PRODUCT_LAUNCH": 24,
+          "TENDER": 21,
+          "APPROVAL": 21,
+          "COURT_RULING": 16,
+          "CONTROL_DISPUTE": 11,
+          "IPO_LISTING": 9,
+          "CAPEX": 2,
+          "ELECTION": 1
+        }
+      },
+      "overlap": 31,
+      "plan": {
+        "gated_rows": 546,
+        "tickers": 391,
+        "computed": 280,
+        "with_entries": 280,
+        "actions": {
+          "WAIT": 175,
+          "BUY_ON_PULLBACK": 18,
+          "BUY_NOW": 84,
+          "BUY_ON_BREAKOUT": 3
+        },
+        "skipped": {
+          "진 지지 레벨 없음(현재가 아래 근거 부족)": 13,
+          "가격 이력 부족(30봉 미만)": 42,
+          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 154,
+          "진입 후보가 Hard Stop 아래 — 행동가격 산출 불가": 38,
+          "기준 목표가 평단 대비 여력 없음 — 행동가격 산출 불가": 18,
+          "가격 데이터 없음": 1
+        },
+        "avg_entry_score": 66.5
+      }
+    },
+    "US": {
+      "five_pct": {
+        "total": 500,
+        "high_impact": 0,
+        "watch": 0,
+        "exit": 77,
+        "noise": 423,
+        "with_avg_price": 446
+      },
+      "schedule": {
+        "total": 10,
+        "actionable": 10,
+        "by_catalyst": {
+          "FOMC_DECISION": 9,
+          "FDA_ADVISORY_COMMITTEE": 1
+        }
+      },
+      "overlap": 0,
+      "plan": {
+        "gated_rows": 0,
+        "tickers": 0,
+        "computed": 0,
+        "with_entries": 0,
+        "actions": {},
+        "skipped": {},
+        "avg_entry_score": null
+      }
+    }
   }
 }
