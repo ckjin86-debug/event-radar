@@ -223,10 +223,13 @@ const ACTION_KR = {BUY_NOW:"지금 매수",BUY_ON_PULLBACK:"눌림 매수",BUY_O
 function actionKR(a){ return ACTION_KR[a]||a||"–"; }
 function planClass(a){ return String(a||"").startsWith("BUY") ? "buy" : a==="PASS" ? "pass" : "wait"; }
 function num0(v){ if(v===null||v===undefined||v==="") return "–"; const n=Number(v); return isFinite(n)? n.toLocaleString("ko-KR",{maximumFractionDigits:0}) : "–"; }
+function planEntryPrice(e){ return (e && typeof e==="object") ? e.price : e; }
+function planRr(plan){ const v = (plan && plan.rr && plan.rr.at_avg!=null) ? plan.rr.at_avg : (plan?plan.rr_at_avg:null); return v; }
 function planLine(plan){
   if(!plan || !plan.action) return "";
-  const entries = (plan.entries||[]).map(num0).join(" / ") || "–";
-  const rr = plan.rr_at_avg!=null ? Number(plan.rr_at_avg).toFixed(1) : "–";
+  const entries = (plan.entries||[]).map(e=>num0(planEntryPrice(e))).join(" / ") || "–";
+  const rrValue = planRr(plan);
+  const rr = rrValue!=null ? Number(rrValue).toFixed(1) : "–";
   return `<div class="plan">
     <span class="act ${planClass(plan.action)}">${esc(actionKR(plan.action))}</span>
     <span class="kv">진입 <b>${entries}</b></span>
