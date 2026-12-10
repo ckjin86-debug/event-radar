@@ -1,5 +1,11 @@
 """Regenerate site/data/radar/*.json from canonical data (offline-safe).
 
+주의: 이 스크립트는 canonical CSV만 읽으므로, 수집 파이프라인이 방금 모은
+이벤트(메모리 상태)로 만드는 결과와 일정 퍼널이 다를 수 있다(2026-12-10 실측
+일정 348 vs 399행 — canonical에 저장되며 줄어든 본문·주체 정보 때문).
+운영 경로는 파이프라인(collect.py)이고, 이 스크립트는 계산기 재검증·오프라인
+재생성용이다.
+
 Used for the 2026-12-09 radar rollout and for local verification: it
 loads the canonical events, prices the 5% rows from the local price cache
 (no network), writes the price cache CSV, and emits the market-split
