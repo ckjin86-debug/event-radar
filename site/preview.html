@@ -182,7 +182,8 @@ async function call(path, params){
   // 정적 미리보기 — Pages의 radar JSON을 직접 읽는다(백엔드 없음).
   const p = new URLSearchParams(params||{});
   const market = (p.get("market")||"KR").toUpperCase();
-  const kind = p.get("kind")||"five";
+  const kindRaw = p.get("kind")||"five";
+  const kind = kindRaw==="five" ? "five_pct" : kindRaw;
   const base = "data/radar/";
   const loadJson = async (name) => (await fetch(base+name+".json?v="+Date.now())).json();
   if(path==="radar"){
