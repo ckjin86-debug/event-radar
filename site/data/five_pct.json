@@ -1,5 +1,5577 @@
 [
   {
+    "event_id": "KR_DART_5PCT_20261210000757",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "091440",
+    "primary_ticker": "091440",
+    "related_securities": [
+      {
+        "ticker": "091440",
+        "company_name": "한울소재과학",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000757",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "한울소재과학",
+        "name": "한울소재과학"
+      }
+    ],
+    "company": "한울소재과학",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "한울소재과학 주식등의대량보유상황보고서(약식) (대표보고자: 해리슨투자조합1호)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -2,
+    "alpha_score": -2,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "PEF/투자조합 핵심 주체 (해리슨투자조합1호)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: - 대표조합원 변경에 따른 특별관계자 제외 및 추가\n- 특별관계자 의결권있는 주식 장내매매\n- 특별관계자 전환사채매매계약 체결 및 이행\n- 특별관계자 전환사채 전환청구권 행사",
+        "points": -2
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-182,648주) 및 지분율(-1.47%p) 감소",
+        "points": -2
+      }
+    ],
+    "investor_class": "PEF/투자조합",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "PEF/투자조합 핵심 주체 (해리슨투자조합1호) · 보고사유: - 대표조합원 변경에 따른 특별관계자 제외 및 추가\n- 특별관계자 의결권있는 주식 장내매매\n- 특별관계자 전환사채매매계약 체결 및 이행\n- 특별관계자 전환사채 전환청구권 행사 · 직전 보고 대비 보유주식수(-182,648주) 및 지분율(-1.47%p) 감소",
+      "score": -2
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000757",
+    "est_avg_price": 2399,
+    "current_price": 1184.0,
+    "price_gap_pct": -50.6,
+    "price_source": "VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(1,432,567주, 2025-06-20~2026-11-27, 보고서 6건)",
+    "hold_stock_rt": 12.46,
+    "stk_rt_var": -1.47,
+    "stk_cnt_var": "-182,648",
+    "first_entry_dt": "2025-02-11",
+    "reporter": "해리슨투자조합1호",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 1184.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-02-11",
+        "marketBaseDate": "2025-02-11",
+        "elapsedDays": 667,
+        "availTradingDays": 447,
+        "basePrice": 3610.0,
+        "cumReturn": -67.2,
+        "d5": -2.6,
+        "d20": 24.7,
+        "d60": -12.2,
+        "maxRunup": 32.0,
+        "mdd": -28.7,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000704",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "025620",
+    "primary_ticker": "025620",
+    "related_securities": [
+      {
+        "ticker": "025620",
+        "company_name": "차AI헬스케어",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000704",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "차AI헬스케어",
+        "name": "차AI헬스케어"
+      },
+      {
+        "ticker": "078860",
+        "company_name": "아이오케이이엔엠",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 아이오케이이엔엠",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000704",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "아이오케이이엔엠",
+        "name": "아이오케이이엔엠"
+      }
+    ],
+    "company": "차AI헬스케어",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "차AI헬스케어 주식등의대량보유상황보고서(일반) (대표보고자: 아이오케이이엔엠)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 3,
+    "alpha_score": 3,
+    "score_breakdown": [
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "POSITIVE",
+      "label": "지분공시",
+      "summary": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+      "score": 3
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000704",
+    "est_avg_price": 5300,
+    "current_price": 5180.0,
+    "price_gap_pct": -2.3,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 6.42,
+    "stk_rt_var": 0.0,
+    "stk_cnt_var": "0",
+    "first_entry_dt": "2025-10-17",
+    "reporter": "아이오케이이엔엠",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 5180.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-10-17",
+        "marketBaseDate": "2025-10-17",
+        "elapsedDays": 419,
+        "availTradingDays": 282,
+        "basePrice": 15000.0,
+        "cumReturn": -65.5,
+        "d5": -2.9,
+        "d20": -10.0,
+        "d60": -29.2,
+        "maxRunup": 11.9,
+        "mdd": -34.5,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000675",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "033270",
+    "primary_ticker": "033270",
+    "related_securities": [
+      {
+        "ticker": "033270",
+        "company_name": "유나이티드",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000675",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "유나이티드",
+        "name": "유나이티드"
+      }
+    ],
+    "company": "유나이티드",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "유나이티드 주식등의대량보유상황보고서(일반) (대표보고자: 강원호)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 11,
+    "alpha_score": 11,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (강원호)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+17,693) 및 지분율 +0.12%p 확대",
+        "points": 1
+      },
+      {
+        "strategy": "전략 2 (연속 매집)",
+        "reason": "공식 이력 기준 2회 연속 실제 보유주식수 증가 확인",
+        "points": 3
+      },
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: 장내매수",
+        "points": 2
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 2,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (강원호) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 실제 보유주식수 증가(+17,693) 및 지분율 +0.12%p 확대 · 공식 이력 기준 2회 연속 실제 보유주식수 증가 확인 · 보고사유: 장내매수",
+      "score": 11
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000675",
+    "est_avg_price": 16783,
+    "current_price": 17120.0,
+    "price_gap_pct": 2.0,
+    "price_source": "VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(13,643주, 2026-12-03~2026-12-08, 보고서 2건)",
+    "hold_stock_rt": 42.15,
+    "stk_rt_var": 0.12,
+    "stk_cnt_var": "+17,693",
+    "first_entry_dt": "2026-12-03",
+    "reporter": "강원호",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 17120.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-12-03",
+        "marketBaseDate": "2026-12-03",
+        "elapsedDays": 7,
+        "availTradingDays": 5,
+        "basePrice": 16750.0,
+        "cumReturn": 2.2,
+        "d5": 2.2,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 3.0,
+        "mdd": -1.4,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000632",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "026910",
+    "primary_ticker": "026910",
+    "related_securities": [
+      {
+        "ticker": "026910",
+        "company_name": "광진실업",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000632",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "광진실업",
+        "name": "광진실업"
+      }
+    ],
+    "company": "광진실업",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "광진실업 주식등의대량보유상황보고서(일반) (대표보고자: 카이로스)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 6,
+    "alpha_score": 6,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (카이로스)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 경영권 영향(13D) 공식 상향",
+        "points": 5
+      },
+      {
+        "strategy": "전략 6 (세력 평단 하회)",
+        "reason": "세력 매집단가 대비 현재가 -9.6% 할인 구간 [VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP]",
+        "points": 1
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(0주) 및 지분율(-1.89%p) 감소",
+        "points": -2
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "경영권 영향",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (카이로스) · 단순투자 (13G/약식) → 경영권 영향(13D) 공식 상향 · 세력 매집단가 대비 현재가 -9.6% 할인 구간 [VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP] · 직전 보고 대비 보유주식수(0주) 및 지분율(-1.89%p) 감소",
+      "score": 6
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000632",
+    "est_avg_price": 1600,
+    "current_price": 1447.0,
+    "price_gap_pct": -9.6,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 11.85,
+    "stk_rt_var": -1.89,
+    "stk_cnt_var": "0",
+    "first_entry_dt": "2026-06-29",
+    "reporter": "카이로스",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 1447.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-06-29",
+        "marketBaseDate": "2026-08-10",
+        "elapsedDays": 164,
+        "availTradingDays": 83,
+        "basePrice": 4420.0,
+        "cumReturn": -67.3,
+        "d5": -9.5,
+        "d20": -26.7,
+        "d60": -33.3,
+        "maxRunup": 17.6,
+        "mdd": -62.1,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000626",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "440110",
+    "primary_ticker": "440110",
+    "related_securities": [
+      {
+        "ticker": "440110",
+        "company_name": "파두",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000626",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "파두",
+        "name": "파두"
+      }
+    ],
+    "company": "파두",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "파두 주식등의대량보유상황보고서(약식) (대표보고자: J.P.MORGANSECURITIESPLC)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -1,
+    "alpha_score": -1,
+    "score_breakdown": [
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-172,040주) 및 지분율(-0.34%p) 감소",
+        "points": -1
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "NEUTRAL",
+      "label": "지분공시",
+      "summary": "직전 보고 대비 보유주식수(-172,040주) 및 지분율(-0.34%p) 감소",
+      "score": -1
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000626",
+    "est_avg_price": 33941,
+    "current_price": 31900.0,
+    "price_gap_pct": -6.0,
+    "price_source": "VWAP_ESTIMATE: 2026-11-30~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 5.04,
+    "stk_rt_var": -0.34,
+    "stk_cnt_var": "-172,040",
+    "first_entry_dt": "2026-11-11",
+    "reporter": "J.P.MORGANSECURITIESPLC",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 31900.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-11-11",
+        "marketBaseDate": "2026-11-11",
+        "elapsedDays": 29,
+        "availTradingDays": 21,
+        "basePrice": 36300.0,
+        "cumReturn": -12.1,
+        "d5": -11.3,
+        "d20": -13.4,
+        "d60": null,
+        "maxRunup": 11.2,
+        "mdd": -31.4,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000617",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "041190",
+    "primary_ticker": "041190",
+    "related_securities": [
+      {
+        "ticker": "041190",
+        "company_name": "우리기술투자",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000617",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "우리기술투자",
+        "name": "우리기술투자"
+      }
+    ],
+    "company": "우리기술투자",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "우리기술투자 주식등의대량보유상황보고서(일반) (대표보고자: 이완근)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 5,
+    "alpha_score": 5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (이완근)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (이완근) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+      "score": 5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000617",
+    "est_avg_price": 4332,
+    "current_price": 4255.0,
+    "price_gap_pct": -1.8,
+    "price_source": "VWAP_ESTIMATE: 2026-12-03~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 32.53,
+    "stk_rt_var": 0.0,
+    "stk_cnt_var": "0",
+    "first_entry_dt": "2025-02-05",
+    "reporter": "이완근",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 4255.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-02-05",
+        "marketBaseDate": "2025-02-05",
+        "elapsedDays": 673,
+        "availTradingDays": 451,
+        "basePrice": 6900.0,
+        "cumReturn": -38.3,
+        "d5": -3.5,
+        "d20": -4.3,
+        "d60": 0.3,
+        "maxRunup": 2.8,
+        "mdd": -20.9,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000585",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "308100",
+    "primary_ticker": "308100",
+    "related_securities": [
+      {
+        "ticker": "308100",
+        "company_name": "형지글로벌",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000585",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "형지글로벌",
+        "name": "형지글로벌"
+      }
+    ],
+    "company": "형지글로벌",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "형지글로벌 주식등의대량보유상황보고서(약식) (대표보고자: 시너지아이비투자)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -4,
+    "alpha_score": -4,
+    "score_breakdown": [
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: 제11회차 전환사채 일부 상환에 따른 지분변동",
+        "points": -2
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-391,181주) 및 지분율(-1.29%p) 감소",
+        "points": -2
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "보고사유: 제11회차 전환사채 일부 상환에 따른 지분변동 · 직전 보고 대비 보유주식수(-391,181주) 및 지분율(-1.29%p) 감소",
+      "score": -4
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000585",
+    "est_avg_price": 301,
+    "current_price": 301.0,
+    "price_gap_pct": 0.0,
+    "price_source": "VWAP_ESTIMATE: 2026-11-10~2026-12-09 매집기간 일봉 VWAP",
+    "hold_stock_rt": 7.04,
+    "stk_rt_var": -1.29,
+    "stk_cnt_var": "-391,181",
+    "first_entry_dt": "2025-04-07",
+    "reporter": "시너지아이비투자",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "cumReturn": 0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": null
+      },
+      "firstEntry": {
+        "baseDate": "2025-04-07",
+        "marketBaseDate": "2025-04-07",
+        "elapsedDays": 612,
+        "availTradingDays": 408,
+        "basePrice": 7040.0390625,
+        "cumReturn": -95.7,
+        "d5": -24.3,
+        "d20": -42.0,
+        "d60": -56.3,
+        "maxRunup": 11.0,
+        "mdd": -73.6,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000584",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "027050",
+    "primary_ticker": "027050",
+    "related_securities": [
+      {
+        "ticker": "027050",
+        "company_name": "코리아나",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000584",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "코리아나",
+        "name": "코리아나"
+      }
+    ],
+    "company": "코리아나",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "코리아나 주식등의대량보유상황보고서(일반) (대표보고자: 유학수)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 13,
+    "alpha_score": 13,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (유학수)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+928,542) 및 지분율 +2.32%p 확대",
+        "points": 2
+      },
+      {
+        "strategy": "전략 2 (연속 매집)",
+        "reason": "공식 이력 기준 3회 연속 실제 보유주식수 증가 확인",
+        "points": 4
+      },
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: 특별관계자 장내매수",
+        "points": 2
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 3,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (유학수) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 실제 보유주식수 증가(+928,542) 및 지분율 +2.32%p 확대 · 공식 이력 기준 3회 연속 실제 보유주식수 증가 확인 · 보고사유: 특별관계자 장내매수",
+      "score": 13
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000584",
+    "est_avg_price": 1469,
+    "current_price": 1411.0,
+    "price_gap_pct": -3.9,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 18.4,
+    "stk_rt_var": 2.32,
+    "stk_cnt_var": "+928,542",
+    "first_entry_dt": "2026-09-04",
+    "reporter": "유학수",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 1411.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-09-04",
+        "marketBaseDate": "2026-09-04",
+        "elapsedDays": 97,
+        "availTradingDays": 65,
+        "basePrice": 1310.0,
+        "cumReturn": 7.7,
+        "d5": 1.5,
+        "d20": -0.2,
+        "d60": -1.0,
+        "maxRunup": 21.8,
+        "mdd": -14.3,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000580",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "009730",
+    "primary_ticker": "009730",
+    "related_securities": [
+      {
+        "ticker": "009730",
+        "company_name": "이렘",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000580",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "이렘",
+        "name": "이렘"
+      }
+    ],
+    "company": "이렘",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "이렘 주식등의대량보유상황보고서(약식) (대표보고자: 아라스틸산업)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -7,
+    "alpha_score": -7,
+    "score_breakdown": [
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 대비 -2.01%p (-3,590,518주) 지분 매도/감소",
+        "points": -3
+      },
+      {
+        "strategy": "전략 7 (5% 이탈 최우선 경보)",
+        "reason": "최신 보유비율 3.55%로 5% 미만 진입 (공시의무 소멸 및 오버행 주의)",
+        "points": -4
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "직전 대비 -2.01%p (-3,590,518주) 지분 매도/감소 · 최신 보유비율 3.55%로 5% 미만 진입 (공시의무 소멸 및 오버행 주의)",
+      "score": -7
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000580",
+    "est_avg_price": 1307,
+    "current_price": 1150.0,
+    "price_gap_pct": -12.0,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 3.55,
+    "stk_rt_var": -2.01,
+    "stk_cnt_var": "-3,590,518",
+    "first_entry_dt": "2026-03-13",
+    "reporter": "아라스틸산업",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 1150.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-03-13",
+        "marketBaseDate": "2026-03-13",
+        "elapsedDays": 272,
+        "availTradingDays": 184,
+        "basePrice": 5472.54736328125,
+        "cumReturn": -79.0,
+        "d5": -5.1,
+        "d20": -13.0,
+        "d60": -67.6,
+        "maxRunup": 14.5,
+        "mdd": -70.2,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000579",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "047920",
+    "primary_ticker": "047920",
+    "related_securities": [
+      {
+        "ticker": "047920",
+        "company_name": "HLB제약",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000579",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "HLB제약",
+        "name": "HLB제약"
+      },
+      {
+        "ticker": "067630",
+        "company_name": "HLB생명과학",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: HLB생명과학",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000579",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "HLB생명과학",
+        "name": "HLB생명과학"
+      }
+    ],
+    "company": "HLB제약",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "HLB제약 주식등의대량보유상황보고서(일반) (대표보고자: HLB생명과학)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 3,
+    "alpha_score": 3,
+    "score_breakdown": [
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "POSITIVE",
+      "label": "지분공시",
+      "summary": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+      "score": 3
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000579",
+    "est_avg_price": 7020,
+    "current_price": 6870.0,
+    "price_gap_pct": -2.1,
+    "price_source": "VWAP_ESTIMATE: 2026-12-03~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 18.97,
+    "stk_rt_var": 0.0,
+    "stk_cnt_var": "0",
+    "first_entry_dt": "2025-01-22",
+    "reporter": "HLB생명과학",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 6870.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-01-22",
+        "marketBaseDate": "2025-01-22",
+        "elapsedDays": 687,
+        "availTradingDays": 457,
+        "basePrice": 26000.0,
+        "cumReturn": -73.6,
+        "d5": 0.2,
+        "d20": 7.1,
+        "d60": -24.1,
+        "maxRunup": 27.9,
+        "mdd": -34.2,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000571",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "023590",
+    "primary_ticker": "023590",
+    "related_securities": [
+      {
+        "ticker": "023590",
+        "company_name": "다우기술",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000571",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "다우기술",
+        "name": "다우기술"
+      }
+    ],
+    "company": "다우기술",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "다우기술 주식등의대량보유상황보고서(약식) (대표보고자: OrbisInvestmentManagementLimited)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 6,
+    "alpha_score": 6,
+    "score_breakdown": [
+      {
+        "strategy": "전략 4 (신규 5% 돌파)",
+        "reason": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (10.46%)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+296,651) 및 지분율 +1.03%p 확대",
+        "points": 2
+      },
+      {
+        "strategy": "전략 5 (임계 구간 돌파)",
+        "reason": "실제 주식 매집으로 지분율 10% 돌파 (단기매매차익 반환 의무 감수)",
+        "points": 2
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": null,
+    "purpose_current": "단순투자",
+    "accumulation_count": 1,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (10.46%) · 실제 보유주식수 증가(+296,651) 및 지분율 +1.03%p 확대 · 실제 주식 매집으로 지분율 10% 돌파 (단기매매차익 반환 의무 감수)",
+      "score": 6
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000571",
+    "est_avg_price": 33862,
+    "current_price": 34700.0,
+    "price_gap_pct": 2.5,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 10.46,
+    "stk_rt_var": 1.03,
+    "stk_cnt_var": "+296,651",
+    "first_entry_dt": "2026-12-10",
+    "reporter": "OrbisInvestmentManagementLimited",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 34700.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 34700.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0,
+        "isSameAsLatest": true
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000566",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "0009K0",
+    "primary_ticker": "0009K0",
+    "related_securities": [
+      {
+        "ticker": "0009K0",
+        "company_name": "에임드바이오",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000566",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "에임드바이오",
+        "name": "에임드바이오"
+      }
+    ],
+    "company": "에임드바이오",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "에임드바이오 주식등의대량보유상황보고서(약식) (대표보고자: 디에스자산운용)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 0,
+    "alpha_score": 0,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "가치투자/구루 핵심 주체 (디에스자산운용)",
+        "points": 3
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-1,376,290주) 및 지분율(-2.24%p) 감소",
+        "points": -3
+      }
+    ],
+    "investor_class": "가치투자/구루",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "NEUTRAL",
+      "label": "지분공시",
+      "summary": "가치투자/구루 핵심 주체 (디에스자산운용) · 직전 보고 대비 보유주식수(-1,376,290주) 및 지분율(-2.24%p) 감소",
+      "score": 0
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000566",
+    "est_avg_price": 18137,
+    "current_price": 18880.0,
+    "price_gap_pct": 4.1,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 5.97,
+    "stk_rt_var": -2.24,
+    "stk_cnt_var": "-1,376,290",
+    "first_entry_dt": "2025-12-11",
+    "reporter": "디에스자산운용",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 18880.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-12-11",
+        "marketBaseDate": "2025-12-11",
+        "elapsedDays": 364,
+        "availTradingDays": 243,
+        "basePrice": 46700.0,
+        "cumReturn": -59.6,
+        "d5": 55.2,
+        "d20": 20.3,
+        "d60": 37.7,
+        "maxRunup": 71.7,
+        "mdd": -1.2,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000561",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "307180",
+    "primary_ticker": "307180",
+    "related_securities": [
+      {
+        "ticker": "307180",
+        "company_name": "아이엘",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000561",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "아이엘",
+        "name": "아이엘"
+      }
+    ],
+    "company": "아이엘",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "아이엘 주식등의대량보유상황보고서(약식) (대표보고자: 상상인플러스저축은행)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -7,
+    "alpha_score": -7,
+    "score_breakdown": [
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 대비 -5.35%p (-1,878,857주) 지분 매도/감소",
+        "points": -3
+      },
+      {
+        "strategy": "전략 7 (5% 이탈 최우선 경보)",
+        "reason": "최신 보유비율 4.00%로 5% 미만 진입 (공시의무 소멸 및 오버행 주의)",
+        "points": -4
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "직전 대비 -5.35%p (-1,878,857주) 지분 매도/감소 · 최신 보유비율 4.00%로 5% 미만 진입 (공시의무 소멸 및 오버행 주의)",
+      "score": -7
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000561",
+    "est_avg_price": 4202,
+    "current_price": 4075.0,
+    "price_gap_pct": -3.0,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 4.0,
+    "stk_rt_var": -5.35,
+    "stk_cnt_var": "-1,878,857",
+    "first_entry_dt": "2025-11-07",
+    "reporter": "상상인플러스저축은행",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 4075.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-11-07",
+        "marketBaseDate": "2025-11-07",
+        "elapsedDays": 398,
+        "availTradingDays": 267,
+        "basePrice": 2710.0,
+        "cumReturn": 50.4,
+        "d5": 3.0,
+        "d20": 15.9,
+        "d60": 53.1,
+        "maxRunup": 95.2,
+        "mdd": -9.6,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000552",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "000100",
+    "primary_ticker": "000100",
+    "related_securities": [
+      {
+        "ticker": "000100",
+        "company_name": "유한양행",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000552",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "유한양행",
+        "name": "유한양행"
+      },
+      {
+        "ticker": "008560",
+        "company_name": "메리츠증권",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 메리츠증권",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000552",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "메리츠증권",
+        "name": "메리츠증권"
+      }
+    ],
+    "company": "유한양행",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "유한양행 주식등의대량보유상황보고서(약식) (대표보고자: 메리츠증권)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 5,
+    "alpha_score": 5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 4 (신규 5% 돌파)",
+        "reason": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (5.13%)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+3,773,627) 및 지분율 +5.13%p 확대",
+        "points": 3
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": null,
+    "purpose_current": "단순투자",
+    "accumulation_count": 1,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (5.13%) · 실제 보유주식수 증가(+3,773,627) 및 지분율 +5.13%p 확대",
+      "score": 5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000552",
+    "est_avg_price": 79150,
+    "current_price": 79200.0,
+    "price_gap_pct": 0.1,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 5.13,
+    "stk_rt_var": 5.13,
+    "stk_cnt_var": "+3,773,627",
+    "first_entry_dt": "2026-12-10",
+    "reporter": "메리츠증권",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 79200.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 79200.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0,
+        "isSameAsLatest": true
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000550",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "450080",
+    "primary_ticker": "450080",
+    "related_securities": [
+      {
+        "ticker": "450080",
+        "company_name": "에코프로머티",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000550",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "에코프로머티",
+        "name": "에코프로머티"
+      },
+      {
+        "ticker": "086520",
+        "company_name": "에코프로",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 에코프로",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000550",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "에코프로",
+        "name": "에코프로"
+      }
+    ],
+    "company": "에코프로머티",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "에코프로머티 주식등의대량보유상황보고서(일반) (대표보고자: 에코프로)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 5,
+    "alpha_score": 5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (에코프로)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (에코프로) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+      "score": 5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000550",
+    "est_avg_price": 29594,
+    "current_price": 32250.0,
+    "price_gap_pct": 9.0,
+    "price_source": "VWAP_ESTIMATE: 2026-11-27~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 46.4,
+    "stk_rt_var": 0.0,
+    "stk_cnt_var": "0",
+    "first_entry_dt": "2025-04-15",
+    "reporter": "에코프로",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 32250.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-04-15",
+        "marketBaseDate": "2025-04-15",
+        "elapsedDays": 604,
+        "availTradingDays": 403,
+        "basePrice": 53800.0,
+        "cumReturn": -40.1,
+        "d5": -2.8,
+        "d20": -15.0,
+        "d60": -2.8,
+        "maxRunup": 7.6,
+        "mdd": -24.5,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000546",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "290650",
+    "primary_ticker": "290650",
+    "related_securities": [
+      {
+        "ticker": "290650",
+        "company_name": "엘앤씨바이오",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000546",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "엘앤씨바이오",
+        "name": "엘앤씨바이오"
+      },
+      {
+        "ticker": "293580",
+        "company_name": "나우IB",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 나우IB",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000546",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "나우IB",
+        "name": "나우IB"
+      }
+    ],
+    "company": "엘앤씨바이오",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "엘앤씨바이오 주식등의대량보유상황보고서(약식) (대표보고자: 나우IB)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -5,
+    "alpha_score": -5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: 장내매도, 유상증자참여, 무상증자, CB상환 따른 변동",
+        "points": -2
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(+1,721,402주) 및 지분율(-2.50%p) 감소",
+        "points": -3
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "보고사유: 장내매도, 유상증자참여, 무상증자, CB상환 따른 변동 · 직전 보고 대비 보유주식수(+1,721,402주) 및 지분율(-2.50%p) 감소",
+      "score": -5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000546",
+    "est_avg_price": 22436,
+    "current_price": 21950.0,
+    "price_gap_pct": -2.2,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 7.1,
+    "stk_rt_var": -2.5,
+    "stk_cnt_var": "+1,721,402",
+    "first_entry_dt": "2025-04-29",
+    "reporter": "나우IB",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 21950.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-04-29",
+        "marketBaseDate": "2025-04-29",
+        "elapsedDays": 590,
+        "availTradingDays": 393,
+        "basePrice": 10444.12890625,
+        "cumReturn": 110.2,
+        "d5": 9.3,
+        "d20": 30.6,
+        "d60": 62.7,
+        "maxRunup": 69.9,
+        "mdd": -3.7,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000530",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "003160",
+    "primary_ticker": "003160",
+    "related_securities": [
+      {
+        "ticker": "003160",
+        "company_name": "디아이",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000530",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "디아이",
+        "name": "디아이"
+      }
+    ],
+    "company": "디아이",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "디아이 주식등의대량보유상황보고서(약식) (대표보고자: J.P.MORGANSECURITIESPLC)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -1,
+    "alpha_score": -1,
+    "score_breakdown": [
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-10,352주) 및 지분율(-0.04%p) 감소",
+        "points": -1
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "NEUTRAL",
+      "label": "지분공시",
+      "summary": "직전 보고 대비 보유주식수(-10,352주) 및 지분율(-0.04%p) 감소",
+      "score": -1
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000530",
+    "est_avg_price": 26581,
+    "current_price": 27300.0,
+    "price_gap_pct": 2.7,
+    "price_source": "VWAP_ESTIMATE: 2026-12-08~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 5.03,
+    "stk_rt_var": -0.04,
+    "stk_cnt_var": "-10,352",
+    "first_entry_dt": "2026-10-16",
+    "reporter": "J.P.MORGANSECURITIESPLC",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 27300.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-10-16",
+        "marketBaseDate": "2026-10-16",
+        "elapsedDays": 55,
+        "availTradingDays": 39,
+        "basePrice": 40500.0,
+        "cumReturn": -32.6,
+        "d5": -7.8,
+        "d20": -23.2,
+        "d60": null,
+        "maxRunup": 12.2,
+        "mdd": -46.3,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000525",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "096240",
+    "primary_ticker": "096240",
+    "related_securities": [
+      {
+        "ticker": "096240",
+        "company_name": "크레버스",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000525",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "크레버스",
+        "name": "크레버스"
+      }
+    ],
+    "company": "크레버스",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "크레버스 주식등의대량보유상황보고서(일반) (대표보고자: 김영화)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 5,
+    "alpha_score": 5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (김영화)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (김영화) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+      "score": 5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000525",
+    "est_avg_price": 8143,
+    "current_price": 8220.0,
+    "price_gap_pct": 0.9,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 27.72,
+    "stk_rt_var": 0.0,
+    "stk_cnt_var": "0",
+    "first_entry_dt": "2025-02-26",
+    "reporter": "김영화",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 8220.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-02-26",
+        "marketBaseDate": "2025-02-26",
+        "elapsedDays": 652,
+        "availTradingDays": 436,
+        "basePrice": 15110.0,
+        "cumReturn": -45.6,
+        "d5": 2.2,
+        "d20": 1.6,
+        "d60": -7.0,
+        "maxRunup": 3.0,
+        "mdd": -14.0,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000517",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "204620",
+    "primary_ticker": "204620",
+    "related_securities": [
+      {
+        "ticker": "204620",
+        "company_name": "글로벌텍스프리",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000517",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "글로벌텍스프리",
+        "name": "글로벌텍스프리"
+      }
+    ],
+    "company": "글로벌텍스프리",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "글로벌텍스프리 주식등의대량보유상황보고서(약식) (대표보고자: 브이아이피자산운용)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 0,
+    "alpha_score": 0,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "가치투자/구루 핵심 주체 (브이아이피자산운용)",
+        "points": 3
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-1,808,666주) 및 지분율(-2.57%p) 감소",
+        "points": -3
+      }
+    ],
+    "investor_class": "가치투자/구루",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "NEUTRAL",
+      "label": "지분공시",
+      "summary": "가치투자/구루 핵심 주체 (브이아이피자산운용) · 직전 보고 대비 보유주식수(-1,808,666주) 및 지분율(-2.57%p) 감소",
+      "score": 0
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000517",
+    "est_avg_price": 6565,
+    "current_price": 6570.0,
+    "price_gap_pct": 0.1,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 5.17,
+    "stk_rt_var": -2.57,
+    "stk_cnt_var": "-1,808,666",
+    "first_entry_dt": "2025-01-10",
+    "reporter": "브이아이피자산운용",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 6570.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-01-10",
+        "marketBaseDate": "2026-05-18",
+        "elapsedDays": 699,
+        "availTradingDays": 140,
+        "basePrice": 5780.0,
+        "cumReturn": 13.7,
+        "d5": -20.4,
+        "d20": -10.9,
+        "d60": -7.8,
+        "maxRunup": 4.5,
+        "mdd": -31.6,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000515",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "204620",
+    "primary_ticker": "204620",
+    "related_securities": [
+      {
+        "ticker": "204620",
+        "company_name": "글로벌텍스프리",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000515",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "글로벌텍스프리",
+        "name": "글로벌텍스프리"
+      }
+    ],
+    "company": "글로벌텍스프리",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "글로벌텍스프리 주식등의대량보유상황보고서 (대표보고자: 에셋밸류인베스터스리미티드)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 5,
+    "alpha_score": 5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 4 (신규 5% 돌파)",
+        "reason": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (5.15%)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+441,960) 및 지분율 +0.62%p 확대",
+        "points": 1
+      },
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: 장내매수로 인한 5% 신규보고",
+        "points": 2
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": null,
+    "purpose_current": "단순투자",
+    "accumulation_count": 1,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (5.15%) · 실제 보유주식수 증가(+441,960) 및 지분율 +0.62%p 확대 · 보고사유: 장내매수로 인한 5% 신규보고",
+      "score": 5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000515",
+    "est_avg_price": 6565,
+    "current_price": 6570.0,
+    "price_gap_pct": 0.1,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 5.15,
+    "stk_rt_var": 0.62,
+    "stk_cnt_var": "+441,960",
+    "first_entry_dt": "2026-12-10",
+    "reporter": "에셋밸류인베스터스리미티드",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 6570.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 6570.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0,
+        "isSameAsLatest": true
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000514",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "019180",
+    "primary_ticker": "019180",
+    "related_securities": [
+      {
+        "ticker": "019180",
+        "company_name": "티에이치엔",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000514",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "티에이치엔",
+        "name": "티에이치엔"
+      }
+    ],
+    "company": "티에이치엔",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "티에이치엔 주식등의대량보유상황보고서(일반) (대표보고자: 이광연)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 5,
+    "alpha_score": 5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (이광연)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (이광연) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+      "score": 5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000514",
+    "est_avg_price": 4208,
+    "current_price": 4270.0,
+    "price_gap_pct": 1.5,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 37.16,
+    "stk_rt_var": 0.0,
+    "stk_cnt_var": "0",
+    "first_entry_dt": "2026-02-24",
+    "reporter": "이광연",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 4270.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-02-24",
+        "marketBaseDate": "2026-02-24",
+        "elapsedDays": 289,
+        "availTradingDays": 196,
+        "basePrice": 8050.0,
+        "cumReturn": -47.0,
+        "d5": -19.3,
+        "d20": 8.4,
+        "d60": -7.5,
+        "maxRunup": 23.2,
+        "mdd": -21.6,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000511",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "0231Y0",
+    "primary_ticker": "0231Y0",
+    "related_securities": [
+      {
+        "ticker": "0231Y0",
+        "company_name": "신영스팩12호",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000511",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "신영스팩12호",
+        "name": "신영스팩12호"
+      },
+      {
+        "ticker": "001720",
+        "company_name": "신영증권",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 신영증권",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000511",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "신영증권",
+        "name": "신영증권"
+      }
+    ],
+    "company": "신영스팩12호",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "신영스팩12호 주식등의대량보유상황보고서(일반) (대표보고자: 신영증권)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 11,
+    "alpha_score": 11,
+    "score_breakdown": [
+      {
+        "strategy": "전략 3 (적극적 주주활동)",
+        "reason": "단순투자가 아닌 일반투자/적극주주 목적 공시",
+        "points": 2
+      },
+      {
+        "strategy": "전략 4 (신규 5% 돌파)",
+        "reason": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (27.43%)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+2,400,000) 및 지분율 +27.43%p 확대",
+        "points": 3
+      },
+      {
+        "strategy": "전략 5 (임계 구간 돌파)",
+        "reason": "실제 주식 매집으로 지분율 10% 돌파 (단기매매차익 반환 의무 감수)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 6 (세력 평단 안전마진)",
+        "reason": "세력 매집단가(2,136) 대비 현재가(1,880)가 -12.0% 할인 구간 [VWAP_ESTIMATE: 2026-12-03~2026-12-10 매집기간 일봉 VWAP]",
+        "points": 2
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": null,
+    "purpose_current": "일반투자",
+    "accumulation_count": 1,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "단순투자가 아닌 일반투자/적극주주 목적 공시 · 실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (27.43%) · 실제 보유주식수 증가(+2,400,000) 및 지분율 +27.43%p 확대 · 실제 주식 매집으로 지분율 10% 돌파 (단기매매차익 반환 의무 감수) · 세력 매집단가(2,136) 대비 현재가(1,880)가 -12.0% 할인 구간 [VWAP_ESTIMATE: 2026-12-03~2026-12-10 매집기간 일봉 VWAP]",
+      "score": 11
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000511",
+    "est_avg_price": 2136,
+    "current_price": 1880.0,
+    "price_gap_pct": -12.0,
+    "price_source": "VWAP_ESTIMATE: 2026-12-03~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 27.43,
+    "stk_rt_var": 27.43,
+    "stk_cnt_var": "+2,400,000",
+    "first_entry_dt": "2026-12-10",
+    "reporter": "신영증권",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 1880.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 1880.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0,
+        "isSameAsLatest": true
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000508",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "071850",
+    "primary_ticker": "071850",
+    "related_securities": [
+      {
+        "ticker": "071850",
+        "company_name": "캐스텍코리아",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000508",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "캐스텍코리아",
+        "name": "캐스텍코리아"
+      }
+    ],
+    "company": "캐스텍코리아",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "캐스텍코리아 주식등의대량보유상황보고서(약식) (대표보고자: 보나네트웍스)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 5,
+    "alpha_score": 5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 4 (신규 5% 돌파)",
+        "reason": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (6.50%)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+1,741,715) 및 지분율 +6.50%p 확대",
+        "points": 3
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": null,
+    "purpose_current": "단순투자",
+    "accumulation_count": 1,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (6.50%) · 실제 보유주식수 증가(+1,741,715) 및 지분율 +6.50%p 확대",
+      "score": 5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000508",
+    "est_avg_price": 1223,
+    "current_price": 1254.0,
+    "price_gap_pct": 2.5,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 6.5,
+    "stk_rt_var": 6.5,
+    "stk_cnt_var": "+1,741,715",
+    "first_entry_dt": "2026-12-10",
+    "reporter": "보나네트웍스",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 1254.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 1254.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0,
+        "isSameAsLatest": true
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000496",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "271560",
+    "primary_ticker": "271560",
+    "related_securities": [
+      {
+        "ticker": "271560",
+        "company_name": "오리온",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000496",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "오리온",
+        "name": "오리온"
+      },
+      {
+        "ticker": "001800",
+        "company_name": "오리온홀딩스",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 오리온홀딩스",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000496",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "오리온홀딩스",
+        "name": "오리온홀딩스"
+      }
+    ],
+    "company": "오리온",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "오리온 주식등의대량보유상황보고서(일반) (대표보고자: 오리온홀딩스)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 5,
+    "alpha_score": 5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "PEF/투자조합 핵심 주체 (오리온홀딩스)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      }
+    ],
+    "investor_class": "PEF/투자조합",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "PEF/투자조합 핵심 주체 (오리온홀딩스) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+      "score": 5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000496",
+    "est_avg_price": 115568,
+    "current_price": 121300.0,
+    "price_gap_pct": 5.0,
+    "price_source": "VWAP_ESTIMATE: 2026-11-09~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 43.82,
+    "stk_rt_var": 0.0,
+    "stk_cnt_var": "0",
+    "first_entry_dt": "2024-12-31",
+    "reporter": "오리온홀딩스",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 121300.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2024-12-31",
+        "marketBaseDate": "2025-01-02",
+        "elapsedDays": 709,
+        "availTradingDays": 471,
+        "basePrice": 103100.0,
+        "cumReturn": 17.7,
+        "d5": -0.9,
+        "d20": -2.8,
+        "d60": 14.4,
+        "maxRunup": 19.8,
+        "mdd": -5.9,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000481",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "001800",
+    "primary_ticker": "001800",
+    "related_securities": [
+      {
+        "ticker": "001800",
+        "company_name": "오리온홀딩스",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000481",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "오리온홀딩스",
+        "name": "오리온홀딩스"
+      }
+    ],
+    "company": "오리온홀딩스",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "오리온홀딩스 주식등의대량보유상황보고서(일반) (대표보고자: 이화경)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 5,
+    "alpha_score": 5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (이화경)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (이화경) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+      "score": 5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000481",
+    "est_avg_price": 23507,
+    "current_price": 26850.0,
+    "price_gap_pct": 14.2,
+    "price_source": "VWAP_ESTIMATE: 2026-11-09~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 66.54,
+    "stk_rt_var": 0.0,
+    "stk_cnt_var": "0",
+    "first_entry_dt": "2024-12-31",
+    "reporter": "이화경",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 26850.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2024-12-31",
+        "marketBaseDate": "2025-01-02",
+        "elapsedDays": 709,
+        "availTradingDays": 471,
+        "basePrice": 15090.0,
+        "cumReturn": 77.9,
+        "d5": -1.2,
+        "d20": -0.7,
+        "d60": 8.9,
+        "maxRunup": 10.9,
+        "mdd": -2.9,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000479",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "091970",
+    "primary_ticker": "091970",
+    "related_securities": [
+      {
+        "ticker": "091970",
+        "company_name": "LSK아이로봇",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000479",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "LSK아이로봇",
+        "name": "LSK아이로봇"
+      }
+    ],
+    "company": "LSK아이로봇",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "LSK아이로봇 주식등의대량보유상황보고서(약식) (대표보고자: 카사솔루션)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 5,
+    "alpha_score": 5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+25,289) 및 지분율 +0.28%p 확대",
+        "points": 1
+      },
+      {
+        "strategy": "전략 2 (연속 매집)",
+        "reason": "공식 이력 기준 3회 연속 실제 보유주식수 증가 확인",
+        "points": 4
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 3,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "실제 보유주식수 증가(+25,289) 및 지분율 +0.28%p 확대 · 공식 이력 기준 3회 연속 실제 보유주식수 증가 확인",
+      "score": 5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000479",
+    "est_avg_price": 3219,
+    "current_price": 3655.0,
+    "price_gap_pct": 13.5,
+    "price_source": "VWAP_ESTIMATE: 2026-11-10~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 25.16,
+    "stk_rt_var": 0.28,
+    "stk_cnt_var": "+25,289",
+    "first_entry_dt": "2026-07-14",
+    "reporter": "카사솔루션",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 3655.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-07-14",
+        "marketBaseDate": "2026-07-14",
+        "elapsedDays": 149,
+        "availTradingDays": 101,
+        "basePrice": 3980.0,
+        "cumReturn": -8.2,
+        "d5": -3.9,
+        "d20": 3.3,
+        "d60": -10.9,
+        "maxRunup": 17.3,
+        "mdd": -16.2,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000473",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "001250",
+    "primary_ticker": "001250",
+    "related_securities": [
+      {
+        "ticker": "001250",
+        "company_name": "GS글로벌",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000473",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "GS글로벌",
+        "name": "GS글로벌"
+      }
+    ],
+    "company": "GS글로벌",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "GS글로벌 주식등의대량보유상황보고서(약식) (대표보고자: 타이거자산운용투자일임)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 6,
+    "alpha_score": 6,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "가치투자/구루 핵심 주체 (타이거자산운용투자일임)",
+        "points": 3
+      },
+      {
+        "strategy": "전략 4 (신규 5% 돌파)",
+        "reason": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (5.22%)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+203,080) 및 지분율 +0.25%p 확대",
+        "points": 1
+      }
+    ],
+    "investor_class": "가치투자/구루",
+    "purpose_prev": null,
+    "purpose_current": "단순투자",
+    "accumulation_count": 1,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "가치투자/구루 핵심 주체 (타이거자산운용투자일임) · 실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (5.22%) · 실제 보유주식수 증가(+203,080) 및 지분율 +0.25%p 확대",
+      "score": 6
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000473",
+    "est_avg_price": 2806,
+    "current_price": 2895.0,
+    "price_gap_pct": 3.2,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 5.22,
+    "stk_rt_var": 0.25,
+    "stk_cnt_var": "+203,080",
+    "first_entry_dt": "2026-12-10",
+    "reporter": "타이거자산운용투자일임",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 2895.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 2895.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0,
+        "isSameAsLatest": true
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000471",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "039200",
+    "primary_ticker": "039200",
+    "related_securities": [
+      {
+        "ticker": "039200",
+        "company_name": "오스코텍",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000471",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "오스코텍",
+        "name": "오스코텍"
+      }
+    ],
+    "company": "오스코텍",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "오스코텍 주식등의대량보유상황보고서(약식) (대표보고자: 타이거자산운용투자일임)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -4,
+    "alpha_score": -4,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "가치투자/구루 핵심 주체 (타이거자산운용투자일임)",
+        "points": 3
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 대비 -1.09%p (-415,866주) 지분 매도/감소",
+        "points": -3
+      },
+      {
+        "strategy": "전략 7 (5% 이탈 최우선 경보)",
+        "reason": "최신 보유비율 4.00%로 5% 미만 진입 (공시의무 소멸 및 오버행 주의)",
+        "points": -4
+      }
+    ],
+    "investor_class": "가치투자/구루",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "가치투자/구루 핵심 주체 (타이거자산운용투자일임) · 직전 대비 -1.09%p (-415,866주) 지분 매도/감소 · 최신 보유비율 4.00%로 5% 미만 진입 (공시의무 소멸 및 오버행 주의)",
+      "score": -4
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000471",
+    "est_avg_price": 32266,
+    "current_price": 31850.0,
+    "price_gap_pct": -1.3,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 4.0,
+    "stk_rt_var": -1.09,
+    "stk_cnt_var": "-415,866",
+    "first_entry_dt": "2026-01-28",
+    "reporter": "타이거자산운용투자일임",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 31850.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-01-28",
+        "marketBaseDate": "2026-03-03",
+        "elapsedDays": 316,
+        "availTradingDays": 192,
+        "basePrice": 55700.0,
+        "cumReturn": -42.8,
+        "d5": -10.5,
+        "d20": -9.2,
+        "d60": -24.5,
+        "maxRunup": 8.1,
+        "mdd": -31.9,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000466",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "473980",
+    "primary_ticker": "473980",
+    "related_securities": [
+      {
+        "ticker": "473980",
+        "company_name": "노머스",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000466",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "노머스",
+        "name": "노머스"
+      }
+    ],
+    "company": "노머스",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "노머스 주식등의대량보유상황보고서(약식) (대표보고자: 타이거자산운용투자일임)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 1,
+    "alpha_score": 1,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "가치투자/구루 핵심 주체 (타이거자산운용투자일임)",
+        "points": 3
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-155,644주) 및 지분율(-1.25%p) 감소",
+        "points": -2
+      }
+    ],
+    "investor_class": "가치투자/구루",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "POSITIVE",
+      "label": "지분공시",
+      "summary": "가치투자/구루 핵심 주체 (타이거자산운용투자일임) · 직전 보고 대비 보유주식수(-155,644주) 및 지분율(-1.25%p) 감소",
+      "score": 1
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000466",
+    "est_avg_price": 12424,
+    "current_price": 12230.0,
+    "price_gap_pct": -1.6,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 9.94,
+    "stk_rt_var": -1.25,
+    "stk_cnt_var": "-155,644",
+    "first_entry_dt": "2026-03-18",
+    "reporter": "타이거자산운용투자일임",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 12230.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-03-18",
+        "marketBaseDate": "2026-03-18",
+        "elapsedDays": 267,
+        "availTradingDays": 181,
+        "basePrice": 18440.0,
+        "cumReturn": -33.7,
+        "d5": -4.4,
+        "d20": 1.5,
+        "d60": -30.4,
+        "maxRunup": 5.7,
+        "mdd": -35.2,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000465",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "296640",
+    "primary_ticker": "296640",
+    "related_securities": [
+      {
+        "ticker": "296640",
+        "company_name": "이노에이엑스",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000465",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "이노에이엑스",
+        "name": "이노에이엑스"
+      }
+    ],
+    "company": "이노에이엑스",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "이노에이엑스 주식등의대량보유상황보고서(일반) (대표보고자: 김길곤)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 8,
+    "alpha_score": 8,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (김길곤)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 경영권 영향(13D) 공식 상향",
+        "points": 5
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+34,659) 및 지분율 +0.67%p 확대",
+        "points": 1
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "경영권 영향",
+    "accumulation_count": 1,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (김길곤) · 단순투자 (13G/약식) → 경영권 영향(13D) 공식 상향 · 실제 보유주식수 증가(+34,659) 및 지분율 +0.67%p 확대",
+      "score": 8
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000465",
+    "est_avg_price": 6757,
+    "current_price": 6560.0,
+    "price_gap_pct": -2.9,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 34.79,
+    "stk_rt_var": 0.67,
+    "stk_cnt_var": "+34,659",
+    "first_entry_dt": "2026-02-13",
+    "reporter": "김길곤",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 6560.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-02-13",
+        "marketBaseDate": "2026-02-13",
+        "elapsedDays": 300,
+        "availTradingDays": 200,
+        "basePrice": 5330.0,
+        "cumReturn": 23.1,
+        "d5": 0.6,
+        "d20": 75.4,
+        "d60": 22.0,
+        "maxRunup": 87.4,
+        "mdd": -1.9,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000463",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "307870",
+    "primary_ticker": "307870",
+    "related_securities": [
+      {
+        "ticker": "307870",
+        "company_name": "비투엔",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000463",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "비투엔",
+        "name": "비투엔"
+      }
+    ],
+    "company": "비투엔",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "비투엔 주식등의대량보유상황보고서(일반) (대표보고자: 스트레지 1호 조합)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -3,
+    "alpha_score": -3,
+    "score_breakdown": [
+      {
+        "strategy": "전략 7 (목적 하향)",
+        "reason": "경영권 영향 (13D) → 일반투자 (적극주주) 보유목적 하향",
+        "points": -3
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "경영권 영향",
+    "purpose_current": "일반투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "경영권 영향 (13D) → 일반투자 (적극주주) 보유목적 하향",
+      "score": -3
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000463",
+    "est_avg_price": 974,
+    "current_price": 966.0,
+    "price_gap_pct": -0.8,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 23.05,
+    "stk_rt_var": 0.0,
+    "stk_cnt_var": "0",
+    "first_entry_dt": "2026-04-08",
+    "reporter": "스트레지 1호 조합",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 966.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-04-08",
+        "marketBaseDate": "2026-11-17",
+        "elapsedDays": 246,
+        "availTradingDays": 17,
+        "basePrice": 985.0,
+        "cumReturn": -1.9,
+        "d5": -2.3,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 1.9,
+        "mdd": -12.1,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000456",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "065530",
+    "primary_ticker": "065530",
+    "related_securities": [
+      {
+        "ticker": "065530",
+        "company_name": "와이어블",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000456",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "와이어블",
+        "name": "와이어블"
+      }
+    ],
+    "company": "와이어블",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "와이어블 주식등의대량보유상황보고서(일반) (대표보고자: 장병권)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 5,
+    "alpha_score": 5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (장병권)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (장병권) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+      "score": 5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000456",
+    "est_avg_price": 1272,
+    "current_price": 1274.0,
+    "price_gap_pct": 0.2,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 50.17,
+    "stk_rt_var": 0.0,
+    "stk_cnt_var": "0",
+    "first_entry_dt": "2024-12-26",
+    "reporter": "장병권",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 1274.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2024-12-26",
+        "marketBaseDate": "2024-12-26",
+        "elapsedDays": 714,
+        "availTradingDays": 474,
+        "basePrice": 1316.0,
+        "cumReturn": -3.2,
+        "d5": -0.2,
+        "d20": 3.0,
+        "d60": -4.7,
+        "maxRunup": 6.3,
+        "mdd": -6.5,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000439",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "448730",
+    "primary_ticker": "448730",
+    "related_securities": [
+      {
+        "ticker": "448730",
+        "company_name": "삼성FN리츠",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000439",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "삼성FN리츠",
+        "name": "삼성FN리츠"
+      },
+      {
+        "ticker": "088350",
+        "company_name": "한화생명",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 한화생명",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000439",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "한화생명",
+        "name": "한화생명"
+      }
+    ],
+    "company": "삼성FN리츠",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "삼성FN리츠 주식등의대량보유상황보고서(약식) (대표보고자: 한화생명)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 0,
+    "alpha_score": 0,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (한화생명)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-438,507주) 및 지분율(-1.95%p) 감소",
+        "points": -2
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": null,
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "NEUTRAL",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (한화생명) · 직전 보고 대비 보유주식수(-438,507주) 및 지분율(-1.95%p) 감소",
+      "score": 0
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000439",
+    "est_avg_price": 4326,
+    "current_price": 4390.0,
+    "price_gap_pct": 1.5,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 7.03,
+    "stk_rt_var": -1.95,
+    "stk_cnt_var": "-438,507",
+    "first_entry_dt": "2026-12-10",
+    "reporter": "한화생명",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 4390.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 4390.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0,
+        "isSameAsLatest": true
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000402",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "183300",
+    "primary_ticker": "183300",
+    "related_securities": [
+      {
+        "ticker": "183300",
+        "company_name": "코미코",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000402",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "코미코",
+        "name": "코미코"
+      }
+    ],
+    "company": "코미코",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "코미코 주식등의대량보유상황보고서(약식) (대표보고자: MiriCapitalManagementLLC)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -6,
+    "alpha_score": -6,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "가치투자/구루 핵심 주체 (MiriCapitalManagementLLC)",
+        "points": 3
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 대비 -1.97%p (+717,656주) 지분 매도/감소",
+        "points": -2
+      },
+      {
+        "strategy": "전략 7 (5% 이탈 최우선 경보)",
+        "reason": "최신 보유비율 3.64%로 5% 미만 진입 (공시의무 소멸 및 오버행 주의)",
+        "points": -4
+      },
+      {
+        "strategy": "전략 7 (목적 하향)",
+        "reason": "일반투자 (적극주주) → 단순투자 (13G/약식) 목적 하향",
+        "points": -3
+      }
+    ],
+    "investor_class": "가치투자/구루",
+    "purpose_prev": "일반투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "가치투자/구루 핵심 주체 (MiriCapitalManagementLLC) · 직전 대비 -1.97%p (+717,656주) 지분 매도/감소 · 최신 보유비율 3.64%로 5% 미만 진입 (공시의무 소멸 및 오버행 주의) · 일반투자 (적극주주) → 단순투자 (13G/약식) 목적 하향",
+      "score": -6
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000402",
+    "est_avg_price": 16922,
+    "current_price": 16050.0,
+    "price_gap_pct": -5.2,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 3.64,
+    "stk_rt_var": -1.97,
+    "stk_cnt_var": "+717,656",
+    "first_entry_dt": "2026-06-04",
+    "reporter": "MiriCapitalManagementLLC",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 16050.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-06-04",
+        "marketBaseDate": "2026-06-04",
+        "elapsedDays": 189,
+        "availTradingDays": 129,
+        "basePrice": 39520.0,
+        "cumReturn": -59.4,
+        "d5": 40.9,
+        "d20": -20.1,
+        "d60": -33.1,
+        "maxRunup": 40.9,
+        "mdd": -46.4,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000377",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "142760",
+    "primary_ticker": "142760",
+    "related_securities": [
+      {
+        "ticker": "142760",
+        "company_name": "모아라이프플러스",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000377",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "모아라이프플러스",
+        "name": "모아라이프플러스"
+      }
+    ],
+    "company": "모아라이프플러스",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "모아라이프플러스 주식등의대량보유상황보고서(약식) (대표보고자: 상상인저축은행)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -4,
+    "alpha_score": -4,
+    "score_breakdown": [
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: 담보처분권 행사(담보주식 장내매도)\n\n※ 담보처분권에 관한 사항은 고객계정 관련 사항으로,\n보고자 자기계정과 무관함",
+        "points": -1
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-2,230,239주) 및 지분율(-9.41%p) 감소",
+        "points": -3
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "보고사유: 담보처분권 행사(담보주식 장내매도)\n\n※ 담보처분권에 관한 사항은 고객계정 관련 사항으로,\n보고자 자기계정과 무관함 · 직전 보고 대비 보유주식수(-2,230,239주) 및 지분율(-9.41%p) 감소",
+      "score": -4
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000377",
+    "est_avg_price": 119,
+    "current_price": 117.0,
+    "price_gap_pct": -1.7,
+    "price_source": "VWAP_ESTIMATE: 2026-11-04~2026-12-09 매집기간 일봉 VWAP",
+    "hold_stock_rt": 8.11,
+    "stk_rt_var": -9.41,
+    "stk_cnt_var": "-2,230,239",
+    "first_entry_dt": "2026-09-22",
+    "reporter": "상상인저축은행",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "cumReturn": 0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": null
+      },
+      "firstEntry": {
+        "baseDate": "2026-09-22",
+        "marketBaseDate": "2026-09-22",
+        "elapsedDays": 79,
+        "availTradingDays": 52,
+        "basePrice": 470.0,
+        "cumReturn": -75.1,
+        "d5": 2.6,
+        "d20": -10.6,
+        "d60": null,
+        "maxRunup": 43.6,
+        "mdd": -82.6,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000365",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "288980",
+    "primary_ticker": "288980",
+    "related_securities": [
+      {
+        "ticker": "288980",
+        "company_name": "모아데이타",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000365",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "모아데이타",
+        "name": "모아데이타"
+      }
+    ],
+    "company": "모아데이타",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "모아데이타 주식등의대량보유상황보고서(약식) (대표보고자: 상상인저축은행)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -5,
+    "alpha_score": -5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: 1. 담보주식 장내매도 통한 담보처분권 행사(고객계정)\n2. 기보유 전환사채 상환(자기계정)\n\n※ 1. 담보처분권에 관한 사항은 고객계정 관련 사항으로, \n보고자 자기계정과 무관함",
+        "points": -2
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-233,081주) 및 지분율(-2.58%p) 감소",
+        "points": -3
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "보고사유: 1. 담보주식 장내매도 통한 담보처분권 행사(고객계정)\n2. 기보유 전환사채 상환(자기계정)\n\n※ 1. 담보처분권에 관한 사항은 고객계정 관련 사항으로, \n보고자 자기계정과 무관함 · 직전 보고 대비 보유주식수(-233,081주) 및 지분율(-2.58%p) 감소",
+      "score": -5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000365",
+    "est_avg_price": 613,
+    "current_price": 521.0,
+    "price_gap_pct": -15.0,
+    "price_source": "VWAP_ESTIMATE: 2026-11-04~2026-12-09 매집기간 일봉 VWAP",
+    "hold_stock_rt": 16.64,
+    "stk_rt_var": -2.58,
+    "stk_cnt_var": "-233,081",
+    "first_entry_dt": "2026-02-10",
+    "reporter": "상상인저축은행",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "cumReturn": 0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": null
+      },
+      "firstEntry": {
+        "baseDate": "2026-02-10",
+        "marketBaseDate": "2026-02-10",
+        "elapsedDays": 303,
+        "availTradingDays": 202,
+        "basePrice": 837.0,
+        "cumReturn": -37.8,
+        "d5": -28.2,
+        "d20": -25.4,
+        "d60": 37.6,
+        "maxRunup": 96.9,
+        "mdd": -37.9,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000359",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "009620",
+    "primary_ticker": "009620",
+    "related_securities": [
+      {
+        "ticker": "009620",
+        "company_name": "삼보산업",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000359",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "삼보산업",
+        "name": "삼보산업"
+      }
+    ],
+    "company": "삼보산업",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "삼보산업 주식등의대량보유상황보고서(약식) (대표보고자: 상상인저축은행)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -3,
+    "alpha_score": -3,
+    "score_breakdown": [
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: 기보유 전환사채 전환가액 조정 및 일부 상환",
+        "points": -2
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-1,857,899주) 및 지분율(0.60%p) 감소",
+        "points": -1
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "보고사유: 기보유 전환사채 전환가액 조정 및 일부 상환 · 직전 보고 대비 보유주식수(-1,857,899주) 및 지분율(0.60%p) 감소",
+      "score": -3
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000359",
+    "est_avg_price": 4720,
+    "current_price": 4630.0,
+    "price_gap_pct": -1.9,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 14.2,
+    "stk_rt_var": 0.6,
+    "stk_cnt_var": "-1,857,899",
+    "first_entry_dt": "2026-02-13",
+    "reporter": "상상인저축은행",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 4630.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-02-13",
+        "marketBaseDate": "2026-02-13",
+        "elapsedDays": 300,
+        "availTradingDays": 200,
+        "basePrice": 8750.0,
+        "cumReturn": -47.1,
+        "d5": 1.8,
+        "d20": -14.2,
+        "d60": -54.7,
+        "maxRunup": 20.9,
+        "mdd": -58.0,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000352",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "200230",
+    "primary_ticker": "200230",
+    "related_securities": [
+      {
+        "ticker": "200230",
+        "company_name": "텔콘RF제약",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000352",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "텔콘RF제약",
+        "name": "텔콘RF제약"
+      }
+    ],
+    "company": "텔콘RF제약",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "텔콘RF제약 주식등의대량보유상황보고서(약식) (대표보고자: 상상인저축은행)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -7,
+    "alpha_score": -7,
+    "score_breakdown": [
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 대비 -2.92%p (-130,552주) 지분 매도/감소",
+        "points": -3
+      },
+      {
+        "strategy": "전략 7 (5% 이탈 최우선 경보)",
+        "reason": "최신 보유비율 4.92%로 5% 미만 진입 (공시의무 소멸 및 오버행 주의)",
+        "points": -4
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "직전 대비 -2.92%p (-130,552주) 지분 매도/감소 · 최신 보유비율 4.92%로 5% 미만 진입 (공시의무 소멸 및 오버행 주의)",
+      "score": -7
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000352",
+    "est_avg_price": 1771,
+    "current_price": 1839.0,
+    "price_gap_pct": 3.8,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 4.92,
+    "stk_rt_var": -2.92,
+    "stk_cnt_var": "-130,552",
+    "first_entry_dt": "2025-05-12",
+    "reporter": "상상인저축은행",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 1839.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-05-12",
+        "marketBaseDate": "2026-07-06",
+        "elapsedDays": 577,
+        "availTradingDays": 107,
+        "basePrice": 2720.0,
+        "cumReturn": -32.4,
+        "d5": -24.4,
+        "d20": -20.0,
+        "d60": -16.4,
+        "maxRunup": 30.0,
+        "mdd": -37.5,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000347",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "225430",
+    "primary_ticker": "225430",
+    "related_securities": [
+      {
+        "ticker": "225430",
+        "company_name": "",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000347",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "케이엠제약",
+        "name": ""
+      },
+      {
+        "ticker": "237720",
+        "company_name": "케이엠제약",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 케이엠제약",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000347",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "케이엠제약",
+        "name": "케이엠제약"
+      }
+    ],
+    "company": "케이엠제약",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "케이엠제약 주식등의대량보유상황보고서(일반) (대표보고자: 강일모)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 5,
+    "alpha_score": 5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (강일모)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (강일모) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+      "score": 5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000347",
+    "est_avg_price": 698,
+    "current_price": 698.0,
+    "price_gap_pct": 0.0,
+    "price_source": "VWAP_ESTIMATE: 2026-11-30~2026-12-09 매집기간 일봉 VWAP",
+    "hold_stock_rt": 49.66,
+    "stk_rt_var": 0.0,
+    "stk_cnt_var": "0",
+    "first_entry_dt": "2025-01-06",
+    "reporter": "강일모",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "cumReturn": 0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": null
+      },
+      "firstEntry": {
+        "baseDate": "2025-01-06",
+        "marketBaseDate": "2025-01-06",
+        "elapsedDays": 703,
+        "availTradingDays": 468,
+        "basePrice": 3280.0,
+        "cumReturn": -78.7,
+        "d5": -5.2,
+        "d20": -12.5,
+        "d60": -17.2,
+        "maxRunup": 10.2,
+        "mdd": -22.3,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000342",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "357780",
+    "primary_ticker": "357780",
+    "related_securities": [
+      {
+        "ticker": "357780",
+        "company_name": "솔브레인",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000342",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "솔브레인",
+        "name": "솔브레인"
+      }
+    ],
+    "company": "솔브레인",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "솔브레인 주식등의대량보유상황보고서(일반) (대표보고자: 정지완)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 5,
+    "alpha_score": 5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (정지완)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (정지완) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+      "score": 5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000342",
+    "est_avg_price": 256804,
+    "current_price": 251000.0,
+    "price_gap_pct": -2.3,
+    "price_source": "VWAP_ESTIMATE: 2026-12-02~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 44.74,
+    "stk_rt_var": 0.0,
+    "stk_cnt_var": "0",
+    "first_entry_dt": "2024-12-20",
+    "reporter": "정지완",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 251000.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2024-12-20",
+        "marketBaseDate": "2025-02-10",
+        "elapsedDays": 720,
+        "availTradingDays": 448,
+        "basePrice": 188100.0,
+        "cumReturn": 33.4,
+        "d5": 0.9,
+        "d20": 6.0,
+        "d60": -7.6,
+        "maxRunup": 15.1,
+        "mdd": -15.5,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000341",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "011300",
+    "primary_ticker": "011300",
+    "related_securities": [
+      {
+        "ticker": "011300",
+        "company_name": "우성머티리얼스",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000341",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "우성머티리얼스",
+        "name": "우성머티리얼스"
+      }
+    ],
+    "company": "우성머티리얼스",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "우성머티리얼스 주식등의대량보유상황보고서(약식) (대표보고자: 상상인저축은행)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -5,
+    "alpha_score": -5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: 기보유 전환사채 상환",
+        "points": -2
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-1,370,570주) 및 지분율(-8.21%p) 감소",
+        "points": -3
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "보고사유: 기보유 전환사채 상환 · 직전 보고 대비 보유주식수(-1,370,570주) 및 지분율(-8.21%p) 감소",
+      "score": -5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000341",
+    "est_avg_price": 1682,
+    "current_price": 1615.0,
+    "price_gap_pct": -4.0,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 8.02,
+    "stk_rt_var": -8.21,
+    "stk_cnt_var": "-1,370,570",
+    "first_entry_dt": "2025-03-11",
+    "reporter": "상상인저축은행",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 1615.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-03-11",
+        "marketBaseDate": "2025-03-11",
+        "elapsedDays": 639,
+        "availTradingDays": 428,
+        "basePrice": 5210.0,
+        "cumReturn": -69.0,
+        "d5": -0.8,
+        "d20": 10.0,
+        "d60": -6.3,
+        "maxRunup": 29.2,
+        "mdd": -17.1,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000329",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "177350",
+    "primary_ticker": "177350",
+    "related_securities": [
+      {
+        "ticker": "177350",
+        "company_name": "베셀",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000329",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "베셀",
+        "name": "베셀"
+      }
+    ],
+    "company": "베셀",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "베셀 주식등의대량보유상황보고서(약식) (대표보고자: 상상인저축은행)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -3,
+    "alpha_score": -3,
+    "score_breakdown": [
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: 기보유 전환사채 전환가액 조정 및 상환",
+        "points": -2
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-2,006,689주) 및 지분율(3.82%p) 감소",
+        "points": -1
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "보고사유: 기보유 전환사채 전환가액 조정 및 상환 · 직전 보고 대비 보유주식수(-2,006,689주) 및 지분율(3.82%p) 감소",
+      "score": -3
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000329",
+    "est_avg_price": 867,
+    "current_price": 832.0,
+    "price_gap_pct": -4.0,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 25.22,
+    "stk_rt_var": 3.82,
+    "stk_cnt_var": "-2,006,689",
+    "first_entry_dt": "2025-11-06",
+    "reporter": "상상인저축은행",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 832.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-11-06",
+        "marketBaseDate": "2025-11-06",
+        "elapsedDays": 399,
+        "availTradingDays": 268,
+        "basePrice": 2480.0,
+        "cumReturn": -66.5,
+        "d5": -2.8,
+        "d20": 5.2,
+        "d60": -5.7,
+        "maxRunup": 31.9,
+        "mdd": -13.7,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000327",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "051980",
+    "primary_ticker": "051980",
+    "related_securities": [
+      {
+        "ticker": "051980",
+        "company_name": "중앙첨단소재",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000327",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "중앙첨단소재",
+        "name": "중앙첨단소재"
+      }
+    ],
+    "company": "중앙첨단소재",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "중앙첨단소재 주식등의대량보유상황보고서(약식) (대표보고자: 코어라인인베스트)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 8,
+    "alpha_score": 8,
+    "score_breakdown": [
+      {
+        "strategy": "전략 4 (신규 5% 돌파)",
+        "reason": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (14.39%)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+1,599,200) 및 지분율 +14.39%p 확대",
+        "points": 3
+      },
+      {
+        "strategy": "전략 5 (임계 구간 돌파)",
+        "reason": "실제 주식 매집으로 지분율 10% 돌파 (단기매매차익 반환 의무 감수)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 6 (세력 평단 하회)",
+        "reason": "세력 매집단가 대비 현재가 -7.6% 할인 구간 [VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP]",
+        "points": 1
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": null,
+    "purpose_current": "단순투자",
+    "accumulation_count": 1,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (14.39%) · 실제 보유주식수 증가(+1,599,200) 및 지분율 +14.39%p 확대 · 실제 주식 매집으로 지분율 10% 돌파 (단기매매차익 반환 의무 감수) · 세력 매집단가 대비 현재가 -7.6% 할인 구간 [VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP]",
+      "score": 8
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000327",
+    "est_avg_price": 3949,
+    "current_price": 3650.0,
+    "price_gap_pct": -7.6,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 14.39,
+    "stk_rt_var": 14.39,
+    "stk_cnt_var": "+1,599,200",
+    "first_entry_dt": "2026-12-10",
+    "reporter": "코어라인인베스트",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 3650.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 3650.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0,
+        "isSameAsLatest": true
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000324",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "220180",
+    "primary_ticker": "220180",
+    "related_securities": [
+      {
+        "ticker": "220180",
+        "company_name": "폴라리스AI핸디",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000324",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "폴라리스AI핸디",
+        "name": "폴라리스AI핸디"
+      },
+      {
+        "ticker": "039980",
+        "company_name": "폴라리스AI",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 폴라리스AI",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000324",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "폴라리스AI",
+        "name": "폴라리스AI"
+      }
+    ],
+    "company": "폴라리스AI핸디",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "폴라리스AI핸디 주식등의대량보유상황보고서(일반) (대표보고자: 폴라리스AI)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 5,
+    "alpha_score": 5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      },
+      {
+        "strategy": "전략 6 (세력 평단 안전마진)",
+        "reason": "세력 매집단가(1,556) 대비 현재가(1,349)가 -13.3% 할인 구간 [VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP]",
+        "points": 2
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 세력 매집단가(1,556) 대비 현재가(1,349)가 -13.3% 할인 구간 [VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP]",
+      "score": 5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000324",
+    "est_avg_price": 1556,
+    "current_price": 1349.0,
+    "price_gap_pct": -13.3,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 49.06,
+    "stk_rt_var": 0.31,
+    "stk_cnt_var": "+75,000",
+    "first_entry_dt": "2025-07-21",
+    "reporter": "폴라리스AI",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 1349.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-07-21",
+        "marketBaseDate": "2025-07-21",
+        "elapsedDays": 507,
+        "availTradingDays": 339,
+        "basePrice": 3705.0,
+        "cumReturn": -63.6,
+        "d5": -24.8,
+        "d20": -24.4,
+        "d60": -35.8,
+        "maxRunup": 6.3,
+        "mdd": -37.9,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000299",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "437730",
+    "primary_ticker": "437730",
+    "related_securities": [
+      {
+        "ticker": "437730",
+        "company_name": "삼현",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000299",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "삼현",
+        "name": "삼현"
+      }
+    ],
+    "company": "삼현",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "삼현 주식등의대량보유상황보고서(약식) (대표보고자: 김수정)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 3,
+    "alpha_score": 3,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (김수정)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 4 (신규 5% 돌파)",
+        "reason": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (6.53%)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+1,307,438) 및 지분율 +-1.10%p 확대",
+        "points": 1
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(+1,307,438주) 및 지분율(-1.10%p) 감소",
+        "points": -2
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": null,
+    "purpose_current": "단순투자",
+    "accumulation_count": 1,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "POSITIVE",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (김수정) · 실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (6.53%) · 실제 보유주식수 증가(+1,307,438) 및 지분율 +-1.10%p 확대 · 직전 보고 대비 보유주식수(+1,307,438주) 및 지분율(-1.10%p) 감소",
+      "score": 3
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000299",
+    "est_avg_price": 71522,
+    "current_price": 83300.0,
+    "price_gap_pct": 16.5,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 6.53,
+    "stk_rt_var": -1.1,
+    "stk_cnt_var": "+1,307,438",
+    "first_entry_dt": "2026-12-10",
+    "reporter": "김수정",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 83300.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 83300.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0,
+        "isSameAsLatest": true
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000295",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "067000",
+    "primary_ticker": "067000",
+    "related_securities": [
+      {
+        "ticker": "067000",
+        "company_name": "조이시티",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000295",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "조이시티",
+        "name": "조이시티"
+      }
+    ],
+    "company": "조이시티",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "조이시티 주식등의대량보유상황보고서(일반) (대표보고자: 엔드림)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 11,
+    "alpha_score": 11,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (엔드림)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+823,329) 및 지분율 +1.18%p 확대",
+        "points": 2
+      },
+      {
+        "strategy": "전략 2 (연속 매집)",
+        "reason": "공식 이력 기준 6회 연속 실제 보유주식수 증가 확인",
+        "points": 4
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 6,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (엔드림) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 실제 보유주식수 증가(+823,329) 및 지분율 +1.18%p 확대 · 공식 이력 기준 6회 연속 실제 보유주식수 증가 확인",
+      "score": 11
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000295",
+    "est_avg_price": 1046,
+    "current_price": 1072.0,
+    "price_gap_pct": 2.5,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 37.55,
+    "stk_rt_var": 1.18,
+    "stk_cnt_var": "+823,329",
+    "first_entry_dt": "2025-02-18",
+    "reporter": "엔드림",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 1072.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-02-18",
+        "marketBaseDate": "2025-02-18",
+        "elapsedDays": 660,
+        "availTradingDays": 442,
+        "basePrice": 1557.0,
+        "cumReturn": -31.1,
+        "d5": 6.1,
+        "d20": 3.7,
+        "d60": 2.8,
+        "maxRunup": 13.0,
+        "mdd": -12.6,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000273",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "030190",
+    "primary_ticker": "030190",
+    "related_securities": [
+      {
+        "ticker": "030190",
+        "company_name": "NICE평가정보",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000273",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "NICE평가정보",
+        "name": "NICE평가정보"
+      }
+    ],
+    "company": "NICE평가정보",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "NICE평가정보 주식등의대량보유상황보고서(약식) (대표보고자: KayneAndersonRudnickInvestmentManagement,LLC)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -5,
+    "alpha_score": -5,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "PEF/투자조합 핵심 주체 (KayneAndersonRudnickInvestmentManagement,LLC)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 대비 -1.17%p (-714,101주) 지분 매도/감소",
+        "points": -3
+      },
+      {
+        "strategy": "전략 7 (5% 이탈 최우선 경보)",
+        "reason": "최신 보유비율 4.44%로 5% 미만 진입 (공시의무 소멸 및 오버행 주의)",
+        "points": -4
+      }
+    ],
+    "investor_class": "PEF/투자조합",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "PEF/투자조합 핵심 주체 (KayneAndersonRudnickInvestmentManagement,LLC) · 직전 대비 -1.17%p (-714,101주) 지분 매도/감소 · 최신 보유비율 4.44%로 5% 미만 진입 (공시의무 소멸 및 오버행 주의)",
+      "score": -5
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000273",
+    "est_avg_price": 17486,
+    "current_price": 17440.0,
+    "price_gap_pct": -0.3,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 4.44,
+    "stk_rt_var": -1.17,
+    "stk_cnt_var": "-714,101",
+    "first_entry_dt": "2024-12-26",
+    "reporter": "KayneAndersonRudnickInvestmentManagement,LLC",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 17440.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2024-12-26",
+        "marketBaseDate": "2024-12-26",
+        "elapsedDays": 714,
+        "availTradingDays": 474,
+        "basePrice": 12680.0,
+        "cumReturn": 37.5,
+        "d5": -5.7,
+        "d20": -3.2,
+        "d60": -8.0,
+        "maxRunup": 6.5,
+        "mdd": -10.4,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000261",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "191410",
+    "primary_ticker": "191410",
+    "related_securities": [
+      {
+        "ticker": "191410",
+        "company_name": "육일씨엔에쓰",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000261",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "육일씨엔에쓰",
+        "name": "육일씨엔에쓰"
+      }
+    ],
+    "company": "육일씨엔에쓰",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "육일씨엔에쓰 [기재정정]주식등의대량보유상황보고서(약식) (대표보고자: 라이저1호조합)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 8,
+    "alpha_score": 8,
+    "score_breakdown": [
+      {
+        "strategy": "전략 4 (신규 5% 돌파)",
+        "reason": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (11.46%)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+2,024,510) 및 지분율 +11.46%p 확대",
+        "points": 3
+      },
+      {
+        "strategy": "전략 5 (임계 구간 돌파)",
+        "reason": "실제 주식 매집으로 지분율 10% 돌파 (단기매매차익 반환 의무 감수)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: 주식양수도계약",
+        "points": 1
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": null,
+    "purpose_current": "단순투자",
+    "accumulation_count": 1,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (11.46%) · 실제 보유주식수 증가(+2,024,510) 및 지분율 +11.46%p 확대 · 실제 주식 매집으로 지분율 10% 돌파 (단기매매차익 반환 의무 감수) · 보고사유: 주식양수도계약",
+      "score": 8
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000261",
+    "est_avg_price": 2775,
+    "current_price": 2690.0,
+    "price_gap_pct": -3.1,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 11.46,
+    "stk_rt_var": 11.46,
+    "stk_cnt_var": "+2,024,510",
+    "first_entry_dt": "2026-12-10",
+    "reporter": "라이저1호조합",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 2690.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 2690.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0,
+        "isSameAsLatest": true
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000260",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "138360",
+    "primary_ticker": "138360",
+    "related_securities": [
+      {
+        "ticker": "138360",
+        "company_name": "앤로보틱스",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000260",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "앤로보틱스",
+        "name": "앤로보틱스"
+      },
+      {
+        "ticker": "070300",
+        "company_name": "퀀텀레일",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 퀀텀레일",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000260",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "퀀텀레일",
+        "name": "퀀텀레일"
+      }
+    ],
+    "company": "앤로보틱스",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "앤로보틱스 주식등의대량보유상황보고서(약식) (대표보고자: 퀀텀레일)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -3,
+    "alpha_score": -3,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (퀀텀레일)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: 제7회 전환사채 전환권행사 및 매각 ",
+        "points": -2
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-5,265,037주) 및 지분율(-9.79%p) 감소",
+        "points": -3
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (퀀텀레일) · 보고사유: 제7회 전환사채 전환권행사 및 매각 · 직전 보고 대비 보유주식수(-5,265,037주) 및 지분율(-9.79%p) 감소",
+      "score": -3
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000260",
+    "est_avg_price": 1501,
+    "current_price": 1323.0,
+    "price_gap_pct": -11.9,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 7.42,
+    "stk_rt_var": -9.79,
+    "stk_cnt_var": "-5,265,037",
+    "first_entry_dt": "2025-12-01",
+    "reporter": "퀀텀레일",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 1323.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-12-01",
+        "marketBaseDate": "2025-12-01",
+        "elapsedDays": 374,
+        "availTradingDays": 251,
+        "basePrice": 1115.0,
+        "cumReturn": 18.7,
+        "d5": -0.7,
+        "d20": -9.9,
+        "d60": 51.6,
+        "maxRunup": 244.4,
+        "mdd": -14.6,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000245",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "003350",
+    "primary_ticker": "003350",
+    "related_securities": [
+      {
+        "ticker": "003350",
+        "company_name": "한국화장품제조",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000245",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "한국화장품제조",
+        "name": "한국화장품제조"
+      }
+    ],
+    "company": "한국화장품제조",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "한국화장품제조 주식등의대량보유상황보고서(약식) (대표보고자: 에셋플러스자산운용)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 7,
+    "alpha_score": 7,
+    "score_breakdown": [
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+166,840) 및 지분율 +0.74%p 확대",
+        "points": 1
+      },
+      {
+        "strategy": "전략 2 (연속 매집)",
+        "reason": "공식 이력 기준 4회 연속 실제 보유주식수 증가 확인",
+        "points": 4
+      },
+      {
+        "strategy": "전략 5 (임계 구간 돌파)",
+        "reason": "실제 주식 매집으로 지분율 10% 돌파 (단기매매차익 반환 의무 감수)",
+        "points": 2
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 4,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "실제 보유주식수 증가(+166,840) 및 지분율 +0.74%p 확대 · 공식 이력 기준 4회 연속 실제 보유주식수 증가 확인 · 실제 주식 매집으로 지분율 10% 돌파 (단기매매차익 반환 의무 감수)",
+      "score": 7
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000245",
+    "est_avg_price": 13264,
+    "current_price": 13670.0,
+    "price_gap_pct": 3.1,
+    "price_source": "VWAP_ESTIMATE: 2026-11-10~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 10.19,
+    "stk_rt_var": 0.74,
+    "stk_cnt_var": "+166,840",
+    "first_entry_dt": "2026-08-28",
+    "reporter": "에셋플러스자산운용",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 13670.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-08-28",
+        "marketBaseDate": "2026-08-28",
+        "elapsedDays": 104,
+        "availTradingDays": 70,
+        "basePrice": 14440.0,
+        "cumReturn": -5.3,
+        "d5": -11.7,
+        "d20": 5.8,
+        "d60": 0.9,
+        "maxRunup": 24.0,
+        "mdd": -29.0,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000234",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "047810",
+    "primary_ticker": "047810",
+    "related_securities": [
+      {
+        "ticker": "047810",
+        "company_name": "한국항공우주",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000234",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "한국항공우주",
+        "name": "한국항공우주"
+      }
+    ],
+    "company": "한국항공우주",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "한국항공우주 주식등의대량보유상황보고서(약식) (대표보고자: 피델리티매니지먼트앤리서치컴퍼니엘엘씨)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 1,
+    "alpha_score": 1,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "가치투자/구루 핵심 주체 (피델리티매니지먼트앤리서치컴퍼니엘엘씨)",
+        "points": 3
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-1,340,142주) 및 지분율(-1.38%p) 감소",
+        "points": -2
+      }
+    ],
+    "investor_class": "가치투자/구루",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "POSITIVE",
+      "label": "지분공시",
+      "summary": "가치투자/구루 핵심 주체 (피델리티매니지먼트앤리서치컴퍼니엘엘씨) · 직전 보고 대비 보유주식수(-1,340,142주) 및 지분율(-1.38%p) 감소",
+      "score": 1
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000234",
+    "est_avg_price": 109019,
+    "current_price": 106000.0,
+    "price_gap_pct": -2.8,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 5.43,
+    "stk_rt_var": -1.38,
+    "stk_cnt_var": "-1,340,142",
+    "first_entry_dt": "2024-12-26",
+    "reporter": "피델리티매니지먼트앤리서치컴퍼니엘엘씨",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 106000.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2024-12-26",
+        "marketBaseDate": "2024-12-26",
+        "elapsedDays": 714,
+        "availTradingDays": 474,
+        "basePrice": 55700.0,
+        "cumReturn": 90.3,
+        "d5": -0.2,
+        "d20": -4.3,
+        "d60": 34.6,
+        "maxRunup": 75.9,
+        "mdd": -11.9,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000208",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "357780",
+    "primary_ticker": "357780",
+    "related_securities": [
+      {
+        "ticker": "357780",
+        "company_name": "솔브레인",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000208",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "솔브레인",
+        "name": "솔브레인"
+      }
+    ],
+    "company": "솔브레인",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "솔브레인 주식등의대량보유상황보고서 (대표보고자: 피델리티매니지먼트앤리서치컴퍼니엘엘씨)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 11,
+    "alpha_score": 11,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "가치투자/구루 핵심 주체 (피델리티매니지먼트앤리서치컴퍼니엘엘씨)",
+        "points": 3
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+82,471) 및 지분율 +1.06%p 확대",
+        "points": 2
+      },
+      {
+        "strategy": "전략 2 (연속 매집)",
+        "reason": "공식 이력 기준 3회 연속 실제 보유주식수 증가 확인",
+        "points": 4
+      },
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: 단순 주식 취득에 의한 변동 보고",
+        "points": 2
+      }
+    ],
+    "investor_class": "가치투자/구루",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 3,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "가치투자/구루 핵심 주체 (피델리티매니지먼트앤리서치컴퍼니엘엘씨) · 실제 보유주식수 증가(+82,471) 및 지분율 +1.06%p 확대 · 공식 이력 기준 3회 연속 실제 보유주식수 증가 확인 · 보고사유: 단순 주식 취득에 의한 변동 보고",
+      "score": 11
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000208",
+    "est_avg_price": 260597,
+    "current_price": 251000.0,
+    "price_gap_pct": -3.7,
+    "price_source": "VWAP_ESTIMATE: 2026-11-10~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 7.54,
+    "stk_rt_var": 1.06,
+    "stk_cnt_var": "+82,471",
+    "first_entry_dt": "2025-02-19",
+    "reporter": "피델리티매니지먼트앤리서치컴퍼니엘엘씨",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 251000.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2025-02-19",
+        "marketBaseDate": "2025-02-19",
+        "elapsedDays": 659,
+        "availTradingDays": 441,
+        "basePrice": 204000.0,
+        "cumReturn": 23.0,
+        "d5": -4.6,
+        "d20": 0.5,
+        "d60": -18.5,
+        "maxRunup": 6.1,
+        "mdd": -22.1,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
+    "event_id": "KR_DART_5PCT_20261210000204",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "083450",
+    "primary_ticker": "083450",
+    "related_securities": [
+      {
+        "ticker": "083450",
+        "company_name": "GST",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000204",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "GST",
+        "name": "GST"
+      }
+    ],
+    "company": "GST",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "GST 주식등의대량보유상황보고서(약식) (대표보고자: FILLIMITED)",
+    "event_date": "2026-12-10",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-10",
+    "window_end": "2026-12-10",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -3,
+    "alpha_score": -3,
+    "score_breakdown": [
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(-483,387주) 및 지분율(-2.62%p) 감소",
+        "points": -3
+      }
+    ],
+    "investor_class": "일반법인/기타",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "직전 보고 대비 보유주식수(-483,387주) 및 지분율(-2.62%p) 감소",
+      "score": -3
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000204",
+    "est_avg_price": 47443,
+    "current_price": 46950.0,
+    "price_gap_pct": -1.0,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
+    "hold_stock_rt": 5.5,
+    "stk_rt_var": -2.62,
+    "stk_cnt_var": "-483,387",
+    "first_entry_dt": "2026-04-29",
+    "reporter": "FILLIMITED",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-10",
+        "marketBaseDate": "2026-12-10",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "basePrice": 46950.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-04-29",
+        "marketBaseDate": "2026-04-29",
+        "elapsedDays": 225,
+        "availTradingDays": 151,
+        "basePrice": 49600.0,
+        "cumReturn": -5.3,
+        "d5": 18.3,
+        "d20": 4.6,
+        "d60": -27.5,
+        "maxRunup": 42.7,
+        "mdd": -33.4,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
     "event_id": "KR_DART_5PCT_20261210000168",
     "d_day": 0,
     "country": "KR",
@@ -165,10 +5737,10 @@
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000159",
-    "est_avg_price": 9302,
+    "est_avg_price": 10181,
     "current_price": 10030.0,
-    "price_gap_pct": 7.8,
-    "price_source": "VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(944,999주, 2026-10-19~2026-12-02, 보고서 3건)",
+    "price_gap_pct": -1.5,
+    "price_source": "VWAP_ESTIMATE: 2026-11-10~2026-12-10 매집기간 일봉 VWAP",
     "hold_stock_rt": 11.55,
     "stk_rt_var": 3.87,
     "stk_cnt_var": "+731,222",
@@ -289,10 +5861,10 @@
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000133",
-    "est_avg_price": 2426,
+    "est_avg_price": 2439,
     "current_price": 2525.0,
-    "price_gap_pct": 4.1,
-    "price_source": "DISCLOSED: 원문 제3부 세부변동내역 가중평균(83,905주)",
+    "price_gap_pct": 3.5,
+    "price_source": "VWAP_ESTIMATE: 2026-12-01~2026-12-10 매집기간 일봉 VWAP",
     "hold_stock_rt": 32.12,
     "stk_rt_var": 1.02,
     "stk_cnt_var": "+83,905",
@@ -389,10 +5961,10 @@
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000081",
-    "est_avg_price": 2455,
+    "est_avg_price": 2367,
     "current_price": 2625.0,
-    "price_gap_pct": 6.9,
-    "price_source": "VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(4,700,000주, 2026-06-02~2026-12-07, 보고서 3건)",
+    "price_gap_pct": 10.9,
+    "price_source": "VWAP_ESTIMATE: 2026-11-25~2026-12-10 매집기간 일봉 VWAP",
     "hold_stock_rt": 48.92,
     "stk_rt_var": 0.75,
     "stk_cnt_var": "0",
@@ -1497,6 +7069,111 @@
         "elapsedDays": 1,
         "availTradingDays": 0,
         "basePrice": 9.0,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0,
+        "isSameAsLatest": true
+      }
+    }
+  },
+  {
+    "event_id": "US_SEC_13DG_0001213900-26-128138",
+    "d_day": -1,
+    "country": "US",
+    "ticker": "LABT",
+    "primary_ticker": "LABT",
+    "related_securities": [
+      {
+        "ticker": "LABT",
+        "company_name": "",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "SEC_13DG",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/2079272/000121390026128138/0001213900-26-128138-index.html",
+        "relation_known_date": "2026-12-09",
+        "ingest_mode": "AUTO",
+        "from_entity": "Lakewood-Amedex Biotherapeutics Inc.",
+        "name": ""
+      }
+    ],
+    "company": "Lakewood-Amedex Biotherapeutics Inc.",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "Lakewood-Amedex Biotherapeutics Inc. SCHEDULE 13G/A (Passive Ownership) (대표보고자: NorthStrive Fund II LP)",
+    "event_date": "2026-12-09",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-09",
+    "window_end": "2026-12-09",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": -4,
+    "alpha_score": -4,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "PEF/투자조합 핵심 주체 (NorthStrive Fund II LP)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 대비 0.00%p (-주) 지분 매도/감소",
+        "points": -2
+      },
+      {
+        "strategy": "전략 7 (5% 이탈 최우선 경보)",
+        "reason": "최신 보유비율 1.80%로 5% 미만 진입 (공시의무 소멸 및 오버행 주의)",
+        "points": -4
+      }
+    ],
+    "investor_class": "PEF/투자조합",
+    "purpose_prev": "단순투자",
+    "purpose_current": "단순투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "RISK",
+      "label": "지분공시",
+      "summary": "PEF/투자조합 핵심 주체 (NorthStrive Fund II LP) · 직전 대비 0.00%p (-주) 지분 매도/감소 · 최신 보유비율 1.80%로 5% 미만 진입 (공시의무 소멸 및 오버행 주의)",
+      "score": -4
+    },
+    "status": "CONFIRMED",
+    "source_name": "SEC_13DG",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/2079272/000121390026128138/0001213900-26-128138-index.html",
+    "est_avg_price": 10.19,
+    "current_price": 3.2799999713897705,
+    "price_gap_pct": -67.8,
+    "price_source": "VWAP_ESTIMATE: 2026-09-15~2026-12-09 매집기간 일봉 VWAP",
+    "hold_stock_rt": 1.8,
+    "stk_rt_var": 0.0,
+    "stk_cnt_var": "-",
+    "first_entry_dt": "2026-12-09",
+    "reporter": "NorthStrive Fund II LP",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-09",
+        "marketBaseDate": "2026-12-09",
+        "elapsedDays": 1,
+        "availTradingDays": 0,
+        "basePrice": 3.2799999713897705,
+        "cumReturn": 0.0,
+        "d5": null,
+        "d20": null,
+        "d60": null,
+        "maxRunup": 0.0,
+        "mdd": 0.0
+      },
+      "firstEntry": {
+        "baseDate": "2026-12-09",
+        "marketBaseDate": "2026-12-09",
+        "elapsedDays": 1,
+        "availTradingDays": 0,
+        "basePrice": 3.2799999713897705,
         "cumReturn": 0.0,
         "d5": null,
         "d20": null,
@@ -4641,7 +10318,7 @@
     ],
     "company": "이렘",
     "event_type": "5PCT_OWNERSHIP",
-    "event_name": "이렘 주식등의대량보유상황보고서(약식) (대표보고자: 샘앤솔)",
+    "event_name": "이렘 주식등의대량보유상황보고서 (대표보고자: 샘앤솔)",
     "event_date": "2026-12-09",
     "date_precision": "EXACT_DATE",
     "window_start": "2026-12-09",
@@ -15201,8 +20878,8 @@
     "source_name": "SEC_13DG",
     "source_url": "https://www.sec.gov/Archives/edgar/data/1979005/000160448826000126/0001604488-26-000126-index.html",
     "est_avg_price": 12.14,
-    "current_price": 11.029999732971191,
-    "price_gap_pct": -9.1,
+    "current_price": 11.270000457763672,
+    "price_gap_pct": -7.2,
     "price_source": "VWAP_ESTIMATE: 2026-09-11~2026-12-07 매집기간 일봉 VWAP",
     "hold_stock_rt": 0.0,
     "stk_rt_var": 0,
@@ -16368,7 +22045,7 @@
     ],
     "company": "캐스텍코리아",
     "event_type": "5PCT_OWNERSHIP",
-    "event_name": "캐스텍코리아 [기재정정]주식등의대량보유상황보고서(일반) (대표보고자: 이학철)",
+    "event_name": "캐스텍코리아 주식등의대량보유상황보고서 (대표보고자: 이학철)",
     "event_date": "2026-12-07",
     "date_precision": "EXACT_DATE",
     "window_start": "2026-12-07",
@@ -16377,18 +22054,13 @@
     "relation_score": 100,
     "relation_type": "DIRECT",
     "relation_ingest_mode": "AUTO",
-    "event_score": 13,
-    "alpha_score": 13,
+    "event_score": 10,
+    "alpha_score": 10,
     "score_breakdown": [
       {
         "strategy": "전략 1 (주체 가중치)",
         "reason": "슈퍼개미/개인 핵심 주체 (이학철)",
         "points": 2
-      },
-      {
-        "strategy": "전략 3 (목적 변경)",
-        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
-        "points": 3
       },
       {
         "strategy": "전략 2 (실제 주식수 확대)",
@@ -16408,14 +22080,14 @@
     ],
     "investor_class": "슈퍼개미/개인",
     "purpose_prev": "단순투자",
-    "purpose_current": "일반투자",
+    "purpose_current": "단순투자",
     "accumulation_count": 10,
     "freshness": "CURRENT",
     "insight": {
       "tier": "HIGH",
       "label": "지분공시",
-      "summary": "슈퍼개미/개인 핵심 주체 (이학철) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 실제 보유주식수 증가(+244,132) 및 지분율 +1.01%p 확대 · 공식 이력 기준 10회 연속 실제 보유주식수 증가 확인 · 보고사유: *특수관계자 및 공동보유자 장내매수로 지분변동 신고",
-      "score": 13
+      "summary": "슈퍼개미/개인 핵심 주체 (이학철) · 실제 보유주식수 증가(+244,132) 및 지분율 +1.01%p 확대 · 공식 이력 기준 10회 연속 실제 보유주식수 증가 확인 · 보고사유: *특수관계자 및 공동보유자 장내매수로 지분변동 신고",
+      "score": 10
     },
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
@@ -16427,7 +22099,7 @@
     "hold_stock_rt": 39.02,
     "stk_rt_var": 1.01,
     "stk_cnt_var": "+244,132",
-    "first_entry_dt": "2024-12-09",
+    "first_entry_dt": "2024-12-17",
     "reporter": "이학철",
     "backtest": {
       "latest": {
@@ -16444,17 +22116,17 @@
         "mdd": -1.3
       },
       "firstEntry": {
-        "baseDate": "2024-12-09",
-        "marketBaseDate": "2024-12-09",
-        "elapsedDays": 731,
-        "availTradingDays": 486,
-        "basePrice": 1751.0,
-        "cumReturn": -28.4,
-        "d5": 19.9,
-        "d20": 7.2,
-        "d60": -11.6,
-        "maxRunup": 26.8,
-        "mdd": -14.1,
+        "baseDate": "2024-12-17",
+        "marketBaseDate": "2024-12-17",
+        "elapsedDays": 723,
+        "availTradingDays": 480,
+        "basePrice": 2165.0,
+        "cumReturn": -42.1,
+        "d5": -2.5,
+        "d20": -13.9,
+        "d60": -30.1,
+        "maxRunup": 2.5,
+        "mdd": -32.4,
         "isSameAsLatest": false
       }
     }
@@ -20736,7 +26408,7 @@
     ],
     "company": "중앙첨단소재",
     "event_type": "5PCT_OWNERSHIP",
-    "event_name": "중앙첨단소재 주식등의대량보유상황보고서(일반) (대표보고자: 엔켐)",
+    "event_name": "중앙첨단소재 주식등의대량보유상황보고서 (대표보고자: 엔켐)",
     "event_date": "2026-12-07",
     "date_precision": "EXACT_DATE",
     "window_start": "2026-12-07",
@@ -20745,18 +26417,13 @@
     "relation_score": 100,
     "relation_type": "DIRECT",
     "relation_ingest_mode": "AUTO",
-    "event_score": 4,
-    "alpha_score": 4,
+    "event_score": 1,
+    "alpha_score": 1,
     "score_breakdown": [
       {
         "strategy": "전략 1 (주체 가중치)",
         "reason": "슈퍼개미/개인 핵심 주체 (엔켐)",
         "points": 2
-      },
-      {
-        "strategy": "전략 3 (목적 변경)",
-        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
-        "points": 3
       },
       {
         "strategy": "전략 7 (지분 축소)",
@@ -20766,14 +26433,14 @@
     ],
     "investor_class": "슈퍼개미/개인",
     "purpose_prev": "단순투자",
-    "purpose_current": "일반투자",
+    "purpose_current": "단순투자",
     "accumulation_count": 0,
     "freshness": "CURRENT",
     "insight": {
       "tier": "POSITIVE",
       "label": "지분공시",
-      "summary": "슈퍼개미/개인 핵심 주체 (엔켐) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 직전 보고 대비 보유주식수(-15,000주) 및 지분율(-0.13%p) 감소",
-      "score": 4
+      "summary": "슈퍼개미/개인 핵심 주체 (엔켐) · 직전 보고 대비 보유주식수(-15,000주) 및 지분율(-0.13%p) 감소",
+      "score": 1
     },
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
@@ -29004,7 +34671,7 @@
     ],
     "company": "오스코텍",
     "event_type": "5PCT_OWNERSHIP",
-    "event_name": "오스코텍 주식등의대량보유상황보고서(약식) (대표보고자: 삼성자산운용)",
+    "event_name": "오스코텍 주식등의대량보유상황보고서 (대표보고자: 삼성자산운용)",
     "event_date": "2026-12-04",
     "date_precision": "EXACT_DATE",
     "window_start": "2026-12-04",
@@ -29941,7 +35608,7 @@
         "baseDate": "2026-12-03",
         "marketBaseDate": "2026-12-03",
         "elapsedDays": 7,
-        "availTradingDays": 3,
+        "availTradingDays": 4,
         "basePrice": 15.270000457763672,
         "cumReturn": 0.0,
         "d5": null,
@@ -29954,7 +35621,7 @@
         "baseDate": "2026-12-03",
         "marketBaseDate": "2026-12-03",
         "elapsedDays": 7,
-        "availTradingDays": 3,
+        "availTradingDays": 4,
         "basePrice": 15.270000457763672,
         "cumReturn": 0.0,
         "d5": null,
@@ -30109,7 +35776,7 @@
       },
       {
         "strategy": "전략 6 (세력 평단 안전마진)",
-        "reason": "세력 매집단가(4.83) 대비 현재가(3.24)가 -32.9% 할인 구간 [VWAP_ESTIMATE: 2026-09-09~2026-12-03 매집기간 일봉 VWAP]",
+        "reason": "세력 매집단가(4.83) 대비 현재가(3.45)가 -28.6% 할인 구간 [VWAP_ESTIMATE: 2026-09-09~2026-12-03 매집기간 일봉 VWAP]",
         "points": 2
       }
     ],
@@ -30121,15 +35788,15 @@
     "insight": {
       "tier": "HIGH",
       "label": "지분공시",
-      "summary": "경영권 영향(Schedule 13D) 목적 하 주주권 행사/보유 유지 · 세력 매집단가(4.83) 대비 현재가(3.24)가 -32.9% 할인 구간 [VWAP_ESTIMATE: 2026-09-09~2026-12-03 매집기간 일봉 VWAP]",
+      "summary": "경영권 영향(Schedule 13D) 목적 하 주주권 행사/보유 유지 · 세력 매집단가(4.83) 대비 현재가(3.45)가 -28.6% 할인 구간 [VWAP_ESTIMATE: 2026-09-09~2026-12-03 매집기간 일봉 VWAP]",
       "score": 5
     },
     "status": "CONFIRMED",
     "source_name": "SEC_13DG",
     "source_url": "https://www.sec.gov/Archives/edgar/data/1621672/000143774926038847/0001437749-26-038847-index.html",
     "est_avg_price": 4.83,
-    "current_price": 3.240000009536743,
-    "price_gap_pct": -32.9,
+    "current_price": 3.450000047683716,
+    "price_gap_pct": -28.6,
     "price_source": "VWAP_ESTIMATE: 2026-09-09~2026-12-03 매집기간 일봉 VWAP",
     "hold_stock_rt": 9.9,
     "stk_rt_var": 0,
@@ -30233,8 +35900,8 @@
     "source_name": "SEC_13DG",
     "source_url": "https://www.sec.gov/Archives/edgar/data/1621672/000143774926038807/0001437749-26-038807-index.html",
     "est_avg_price": 4.83,
-    "current_price": 3.240000009536743,
-    "price_gap_pct": -32.9,
+    "current_price": 3.450000047683716,
+    "price_gap_pct": -28.6,
     "price_source": "VWAP_ESTIMATE: 2026-09-09~2026-12-03 매집기간 일봉 VWAP",
     "hold_stock_rt": 2.2,
     "stk_rt_var": 0,
@@ -151066,7 +156733,7 @@
         "baseDate": "2026-11-09",
         "marketBaseDate": "2026-11-09",
         "elapsedDays": 31,
-        "availTradingDays": 20,
+        "availTradingDays": 21,
         "basePrice": 12.710000038146973,
         "cumReturn": 0.0,
         "d5": 0.0,
@@ -151079,7 +156746,7 @@
         "baseDate": "2026-11-09",
         "marketBaseDate": "2026-11-09",
         "elapsedDays": 31,
-        "availTradingDays": 20,
+        "availTradingDays": 21,
         "basePrice": 12.710000038146973,
         "cumReturn": 0.0,
         "d5": 0.0,
