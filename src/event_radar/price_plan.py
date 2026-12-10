@@ -795,6 +795,14 @@ def build_price_plan(
         confidence = "MEDIUM"
 
     warnings = list(dict.fromkeys(notes))
+    if as_of is not None and indicators.price_asof:
+        try:
+            price_day = date.fromisoformat(str(indicators.price_asof)[:10])
+            lag = (as_of - price_day).days
+        except ValueError:
+            lag = 0
+        if lag > 7:
+            warnings.append(f"가격 기준일 {lag}일 지연({indicators.price_asof}) — 캐시 갱신 필요")
     warnings.append("이벤트는 타이밍 근거일 뿐 가격 근거가 아님")
     warnings.append("현재가는 일봉 종가 기준(장중 시세 아님)")
     if avg_price and str(avg_price_method or "").upper() in {"VWAP_ESTIMATE", ""}:
