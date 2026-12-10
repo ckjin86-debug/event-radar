@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-10T09:58:29.840506+09:00",
-  "total_events": 1598,
-  "kr_events": 1467,
+  "generated_at": "2026-12-10T11:15:02.582524+09:00",
+  "total_events": 1605,
+  "kr_events": 1474,
   "us_events": 131,
   "historical_seed_events": 11,
   "official_historical_events": 48,
-  "events_with_d5": 1253,
-  "events_with_market_data": 1310,
-  "news_candidates": 9256,
-  "news_visible": 1391,
+  "events_with_d5": 1256,
+  "events_with_market_data": 1317,
+  "news_candidates": 9309,
+  "news_visible": 1398,
   "version": "1.0.0",
   "collector_status": {
     "HISTORICAL_SEED": "SUCCESS",
@@ -25,23 +25,23 @@
   "radar": {
     "KR": {
       "five_pct": {
-        "total": 1120,
-        "high_impact": 94,
-        "watch": 452,
+        "total": 1124,
+        "high_impact": 93,
+        "watch": 455,
         "exit": 109,
-        "noise": 465,
-        "with_avg_price": 1118
+        "noise": 467,
+        "with_avg_price": 1122
       },
       "schedule": {
-        "total": 399,
-        "actionable": 199,
+        "total": 400,
+        "actionable": 200,
         "by_catalyst": {
-          "M_AND_A": 235,
+          "M_AND_A": 236,
           "CLINICAL_RESULT": 59,
           "PRODUCT_LAUNCH": 24,
-          "TENDER": 21,
+          "TENDER": 22,
           "APPROVAL": 21,
-          "COURT_RULING": 16,
+          "COURT_RULING": 15,
           "CONTROL_DISPUTE": 11,
           "IPO_LISTING": 9,
           "CAPEX": 2,
@@ -50,35 +50,35 @@
       },
       "overlap": 31,
       "plan": {
-        "gated_rows": 546,
-        "tickers": 391,
-        "computed": 280,
-        "with_entries": 280,
+        "gated_rows": 548,
+        "tickers": 392,
+        "computed": 296,
+        "with_entries": 296,
         "actions": {
-          "WAIT": 175,
-          "BUY_ON_PULLBACK": 18,
-          "BUY_NOW": 84,
-          "BUY_ON_BREAKOUT": 3
+          "WAIT": 222,
+          "BUY_NOW": 64,
+          "BUY_ON_PULLBACK": 8,
+          "BUY_ON_BREAKOUT": 2
         },
         "skipped": {
-          "진 지지 레벨 없음(현재가 아래 근거 부족)": 13,
+          "진 지지 레벨 없음(현재가 아래 근거 부족)": 14,
           "가격 이력 부족(30봉 미만)": 42,
-          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 154,
-          "진입 후보가 Hard Stop 아래 — 행동가격 산출 불가": 38,
-          "기준 목표가 평단 대비 여력 없음 — 행동가격 산출 불가": 18,
+          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 152,
+          "진입 후보가 Hard Stop 아래 — 행동가격 산출 불가": 21,
+          "기준 목표가 평단 대비 여력 없음 — 행동가격 산출 불가": 22,
           "가격 데이터 없음": 1
         },
-        "avg_entry_score": 66.5
+        "avg_entry_score": 61.5
       }
     },
     "US": {
       "five_pct": {
-        "total": 500,
+        "total": 502,
         "high_impact": 0,
         "watch": 0,
-        "exit": 77,
-        "noise": 423,
-        "with_avg_price": 446
+        "exit": 78,
+        "noise": 424,
+        "with_avg_price": 448
       },
       "schedule": {
         "total": 10,
