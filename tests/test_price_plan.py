@@ -167,3 +167,56 @@ def test_event_day_only_touches_score():
     for key in ("entries", "avg_entry", "chase_limit", "soft_stop", "hard_stop", "targets", "rr"):
         assert without[key] == near[key]
     assert near["entry_score"] >= without["entry_score"]
+
+
+def test_hard_stop_skips_pivots_inside_one_atr():
+    """상승 3일째 되돌림 저점이 손절선을 진입가 위로 끌어올리지 않는다."""
+
+    from event_radar import price_plan as pp
+    from event_radar.indicators import compute_indicators
+    from event_radar.prices.sanity import sanitize_history
+
+    closes = [
+        100, 105, 110, 115, 120, 118, 116, 114, 112, 110,   # 120 = 저항(피벗 고점)
+        108, 106, 104, 102, 100, 98, 96, 94, 92, 90,
+        88, 86, 84, 82, 80, 78, 76, 74, 72, 70,            # 구조 저점 70
+        72, 76, 80, 84, 88, 92, 96, 100, 104, 108,
+        112, 112.5, 112.2, 113.5,                          # 112.2 = 얕은 되돌림
+    ]
+    clean, _ = sanitize_history(_synthetic(closes))
+    candles = clean.to_dict("records")
+    indicators = compute_indicators(candles)
+    config = pp.load_config()
+
+    level, basis = pp._hard_stop(candles, indicators.price, indicators.atr14, config, "KR")
+
+    assert level is not None
+    assert level < 72  # 얕은 저점(111)이 아니라 구조 저점(70) 기준
+    assert "ATR 안쪽 피벗" in basis
+
+
+def test_incomplete_intraday_bar_is_ignored():
+    """당일 미완성 봉(거래량 30% 미만)은 종가 계획에서 빠진다."""
+
+    from datetime import date as _date
+
+    frame = _fixture_frame()
+    last_date = pd.to_datetime(frame["date"]).dt.date.max()
+    partial = {
+        "date": last_date + timedelta(days=1),
+        "open": 39100, "high": 39600, "low": 38600, "close": 38950,
+        "adj_close": 38950, "volume": 500,
+    }
+    with_partial = pd.concat([frame, pd.DataFrame([partial])], ignore_index=True)
+
+    plan = build_price_plan(
+        with_partial, ticker="001450", market="KR",
+        as_of=last_date + timedelta(days=1),
+    ).plan
+    assert plan is not None
+    assert any("장중 미완성 봉" in warning for warning in plan["warnings"])
+    assert plan["price"] == 39300  # 직전 종가 기준
+
+
+def _frame_from_closes(closes: list[float]) -> pd.DataFrame:
+    return _synthetic(closes)

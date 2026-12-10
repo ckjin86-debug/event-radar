@@ -54,6 +54,8 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "soft_up_bar_pct": 3.0,
         "hard_window": 20,
         "hard_atr_mult": 0.1,
+        "pivot_confirm": 1,
+        "pivot_min_atr": 1.0,
     },
     "target": {"t1_window": 8, "base_cluster_tol_pct": 1.0},
     "holding": {"base": 10, "max": 20},
@@ -307,20 +309,33 @@ def _hard_stop(candles: list[dict], price: float, atr_value: float, config: dict
     step = level_step(config, market, price)
     window = min(window, len(candles))
     start = len(candles) - window
-    pivot: Optional[tuple[Any, float]] = None
-    for index in range(len(candles) - 2, start, -1):
+    # 피벗 저점 후보를 최근 순으로 모은 뒤, 현재가에서 노이즈(1 ATR) 안쪽에
+    # 붙은 피벗은 건너뛴다. 1봉 확인만 쓰면 상승 3일째의 되돌림 저점이
+    # '최근 스윙 저점'으로 잡혀 손절선이 진입가 위로 올라간다
+    # (2026-12-10 장중 봉: 12-09 38,100 → Hard 37,950 > 1차 진입 37,100).
+    confirm = max(1, int(config["stop"].get("pivot_confirm") or 1))
+    min_distance = float(config["stop"].get("pivot_min_atr") or 1.0) * atr_value
+    pivots: list[tuple[Any, float]] = []
+    for index in range(len(candles) - 1 - confirm, start + confirm, -1):
         low = float(candles[index]["low"])
-        prev_low = float(candles[index - 1]["low"])
-        next_low = float(candles[index + 1]["low"])
-        if low > 0 and low < prev_low and low < next_low:
-            pivot = (candles[index]["date"], low)
-            break
+        if low <= 0:
+            continue
+        before = [float(candles[index - offset]["low"]) for offset in range(1, confirm + 1)]
+        after = [float(candles[index + offset]["low"]) for offset in range(1, confirm + 1)]
+        if low < min(before) and low < min(after):
+            pivots.append((candles[index]["date"], low))
+
+    pivot = next((item for item in pivots if price - item[1] >= min_distance), None)
+    skipped = len(pivots) - 1 if pivot is not None else 0
+    if pivot is None and pivots:
+        pivot = pivots[0]
+        skipped = 0
     if pivot is not None:
         level = pivot[1] - mult * atr_value
-        return (
-            _round_step(level, step),
-            f"피벗 저점 {_fmt_date(pivot[0])} {int(round(pivot[1])):,} − {mult:g}×ATR",
-        )
+        note = f"피벗 저점 {_fmt_date(pivot[0])} {int(round(pivot[1])):,} − {mult:g}×ATR"
+        if skipped > 0:
+            note += f" (1 ATR 안쪽 피벗 {skipped}개 제외)"
+        return _round_step(level, step), note
     lows = [float(candle["low"]) for candle in candles[start:] if float(candle["low"]) > 0]
     if not lows:
         return None, "20일 저점 없음"
@@ -636,6 +651,19 @@ def build_price_plan(
         )
 
     candles = clean.to_dict("records")
+    # 장중 미완성 봉은 종가 계획의 근거가 될 수 없다 — 당일 봉의 거래량이
+    # 최근 20봉 중간값의 30% 미만이면 아직 장이 끝나지 않은 것으로 본다.
+    if len(candles) >= 21 and as_of is not None:
+        last = candles[-1]
+        last_date = last.get("date")
+        if hasattr(last_date, "isoformat") and last_date == as_of:
+            median_volume = sorted(
+                int(candle.get("volume") or 0) for candle in candles[-21:-1]
+            )[10]
+            last_volume = int(last.get("volume") or 0)
+            if median_volume > 0 and last_volume < median_volume * 0.3:
+                candles = candles[:-1]
+                notes.append("장중 미완성 봉 제외 — 직전 종가 기준")
     benchmark_candles = None
     if benchmark is not None:
         if hasattr(benchmark, "to_dict") and hasattr(benchmark, "empty"):

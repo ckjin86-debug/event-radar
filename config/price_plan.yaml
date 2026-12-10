@@ -37,6 +37,8 @@ stop:
   hard: "최근 20거래일 가장 최근 피벗 저점 - 0.1*ATR14 (피벗 없으면 20일 최저가)"
   hard_window: 20
   hard_atr_mult: 0.1
+  pivot_confirm: 1          # 피벗 저점 확인 봉 수(좌우 각각)
+  pivot_min_atr: 1.0        # 현재가 1 ATR 안쪽 피벗은 노이즈로 보고 건너뜀
   fundamental: null         # 범위 밖 — bb-invest/펀더멘털 단계로 위임
 
 target:
