@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Iterable, Optional
 
@@ -33,6 +33,7 @@ from event_radar.collectors.news_future import (
 )
 from event_radar.five_pct_signals import classify_five_pct, sort_key
 from event_radar.models import Event, EventSecurity
+from event_radar.price_plan import build_price_plan, load_config as load_plan_config
 
 # 설계 §3-4(6) 촉매 가중.
 CATALYST_WEIGHTS = {
@@ -66,6 +67,11 @@ OVERLAP_HORIZON_DAYS = 45
 UNMAPPED_LOW_SIGNAL = {
     "CAPEX", "CONTRACT", "TENDER", "PLANT_OPERATION", "CAPEX_FINANCING",
 }
+PLAN_MARKETS = {"KR": "^KS11", "US": "^GSPC"}
+PLAN_LOOKBACK_DAYS = 520
+# 계산 범위 — 신호 게이트를 통과한 행만 계획을 만든다(효율 우선).
+PLAN_SIGNAL_CLASSES = {"HIGH_IMPACT", "WATCH"}
+
 MAX_ACTIONABLE_ROWS = 140
 MAX_MONTH_ROWS = 80
 MAX_LONG_TERM_ROWS = 120
@@ -396,8 +402,144 @@ def build_overlap_rows(
             "evidence": (catalyst.get("date_binding") or {}).get("clause") or "",
             "source_url": catalyst.get("source_url") or five.get("source_url"),
         })
+        plan = _compact_plan(five.get("plan"))
+        if plan:
+            overlaps[-1]["plan"] = plan
     overlaps.sort(key=lambda row: (row["catalyst_d_day"], -int(row["impact_score"] or 0)))
     return overlaps
+
+
+def _compact_plan(plan: Optional[dict]) -> Optional[dict]:
+    """교집합 카드·상세가 쓰는 축약 계획."""
+
+    if not plan:
+        return None
+    targets = {item.get("level"): item.get("price") for item in plan.get("targets") or []}
+    rr = plan.get("rr") or {}
+    return {
+        "action": plan.get("action"),
+        "setup": plan.get("setup"),
+        "confidence": plan.get("confidence"),
+        "entry_score": plan.get("entry_score"),
+        "entries": [entry.get("price") for entry in plan.get("entries") or []],
+        "avg_entry": plan.get("avg_entry"),
+        "chase_limit": plan.get("chase_limit"),
+        "soft_stop": plan.get("soft_stop"),
+        "hard_stop": plan.get("hard_stop"),
+        "t1": targets.get("T1"),
+        "base": targets.get("BASE"),
+        "rr_at_avg": rr.get("at_avg"),
+        "rr_at_chase": rr.get("at_chase"),
+        "price_asof": plan.get("price_asof"),
+        "holding": plan.get("holding"),
+    }
+
+
+def _load_benchmark(price_provider, market: str, today: date):
+    ticker = PLAN_MARKETS.get(market)
+    if not ticker or price_provider is None:
+        return None
+    try:
+        frame = price_provider.history(ticker, today - timedelta(days=PLAN_LOOKBACK_DAYS), today)
+    except Exception:
+        return None
+    if frame is None or getattr(frame, "empty", True):
+        return None
+    return frame
+
+
+def attach_price_plans(
+    rows: list[dict],
+    market: str,
+    *,
+    price_provider=None,
+    today: date,
+    schedule_rows: Optional[list[dict]] = None,
+    config: Optional[dict] = None,
+) -> dict:
+    """Attach ``plan`` to gated 5% rows; return the funnel for meta.
+
+    Only ``HIGH_IMPACT``/``WATCH`` rows are planned — that is the whole
+    efficiency point: a NOISE/EXIT filing never touches the price math.
+    Missing or too-short price history is counted, never estimated.
+    """
+
+    stats: dict[str, Any] = {
+        "gated_rows": len(rows),
+        "tickers": 0,
+        "computed": 0,
+        "with_entries": 0,
+        "actions": {},
+        "skipped": {},
+        "avg_entry_score": None,
+    }
+    if not rows:
+        return stats
+    if price_provider is None:
+        stats["skipped"]["no_price_provider"] = len(rows)
+        return stats
+
+    config = config or load_plan_config()
+    dday_by_ticker: dict[str, int] = {}
+    for row in schedule_rows or []:
+        ticker = row.get("ticker")
+        d_day = row.get("d_day")
+        if not ticker or d_day is None:
+            continue
+        if 0 <= int(d_day) <= 60:
+            current = dday_by_ticker.get(ticker)
+            if current is None or int(d_day) < current:
+                dday_by_ticker[ticker] = int(d_day)
+
+    benchmark = _load_benchmark(price_provider, market, today)
+    start = today - timedelta(days=PLAN_LOOKBACK_DAYS)
+    cache: dict[str, tuple[Optional[dict], Optional[str]]] = {}
+    scores: list[int] = []
+
+    for row in rows:
+        ticker = (row.get("ticker") or "").strip()
+        if not ticker:
+            stats["skipped"]["no_ticker"] = stats["skipped"].get("no_ticker", 0) + 1
+            continue
+        if ticker not in cache:
+            try:
+                frame = price_provider.history(ticker, start, today)
+            except Exception:
+                frame = None
+            if frame is None or getattr(frame, "empty", True):
+                cache[ticker] = (None, "가격 데이터 없음")
+            else:
+                try:
+                    result = build_price_plan(
+                        frame,
+                        ticker=ticker,
+                        market=market,
+                        as_of=today,
+                        config=config,
+                        benchmark=benchmark,
+                        catalyst_d_day=dday_by_ticker.get(ticker),
+                        avg_price=row.get("avg_price"),
+                        avg_price_method=row.get("avg_price_method"),
+                    )
+                    cache[ticker] = (result.plan, result.reason)
+                except Exception as exc:  # 한 종목 오류가 export 전체를 멈추지 않게
+                    cache[ticker] = (None, f"계산 오류({type(exc).__name__})")
+        plan, reason = cache[ticker]
+        if plan:
+            row["plan"] = plan
+            stats["computed"] += 1
+            stats["actions"][plan["action"]] = stats["actions"].get(plan["action"], 0) + 1
+            if plan.get("entries"):
+                stats["with_entries"] += 1
+            score = plan.get("entry_score")
+            if isinstance(score, (int, float)):
+                scores.append(int(score))
+        else:
+            key = reason or "산출 불가"
+            stats["skipped"][key] = stats["skipped"].get(key, 0) + 1
+    stats["tickers"] = len(cache)
+    stats["avg_entry_score"] = round(sum(scores) / len(scores), 1) if scores else None
+    return stats
 
 
 def _write(path: Path, payload: Any) -> None:
@@ -415,6 +557,9 @@ def export_radar_data(
     today: date,
     market_snapshots: Optional[dict] = None,
     schedule_events: Optional[list[Event]] = None,
+    price_provider=None,
+    plan_config: Optional[dict] = None,
+    plan_policy: str = "gated",
 ) -> dict:
     """Write the market-split radar files and return their counts."""
     radar_dir = Path(output_dir) / "radar"
@@ -443,10 +588,25 @@ def export_radar_data(
     )
 
     meta: dict = {"generated_at": now_iso, "markets": {}}
+    plan_cfg = plan_config or load_plan_config()
     for market in ("KR", "US"):
         market_five = [row for row in five_rows if row["market"] == market]
         market_schedule_all = [row for row in schedule_rows if row["market"] == market]
         market_schedule = limit_schedule_rows(market_schedule_all)
+        plan_stats: dict = {}
+        if plan_policy != "none":
+            gated = [
+                row for row in market_five
+                if row["signal_class"] in PLAN_SIGNAL_CLASSES
+            ]
+            plan_stats = attach_price_plans(
+                gated,
+                market,
+                price_provider=price_provider,
+                today=today,
+                schedule_rows=market_schedule_all,
+                config=plan_cfg,
+            )
         overlap = build_overlap_rows(market_five, market_schedule)
         main_rows = [row for row in market_five if row["signal_class"] in {"HIGH_IMPACT", "WATCH"}]
         exit_rows = [row for row in market_five if row["signal_class"] == "EXIT"]
@@ -509,8 +669,21 @@ def export_radar_data(
                 "by_catalyst": _count_by(market_schedule, "catalyst_class"),
             },
             "overlap": len(overlap),
+            "plan": plan_stats,
         }
     meta["news_filter"] = schedule_stats
+    meta["plan_policy"] = {
+        "policy": plan_policy,
+        "scope": sorted(PLAN_SIGNAL_CLASSES),
+        "atr": f"ATR{plan_cfg['atr'].get('period')} {plan_cfg['atr'].get('method')}",
+        "chase_min_rr": plan_cfg["chase_limit"].get("min_rr"),
+        "holding": plan_cfg.get("holding"),
+        "note": (
+            "진입 2분할·Chase Limit·Soft/Hard Stop·T1/Base는 고정 수식이고, "
+            "이벤트는 타이밍 근거일 뿐 가격 근거가 아닙니다. 관찰·계획 초안이며 "
+            "펀덴멘털 판단은 bb-invest 단계의 몫입니다."
+        ),
+    }
     meta["disclaimer"] = (
         "관찰 우선순위 도구입니다. 매수·매도 추천이 아니며, 평단은 공시 원문 근거와 "
         "추정(VWAP)을 구분해 표시합니다."

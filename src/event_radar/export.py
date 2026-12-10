@@ -296,8 +296,14 @@ def export_site_data(
     now: datetime | None = None,
     market_snapshots: dict | None = None,
     anchor_status: dict[str, str] | None = None,
+    price_provider=None,
 ) -> None:
-    """Generate public JSON files for static GitHub Pages."""
+    """Generate public JSON files for static GitHub Pages.
+
+    ``price_provider`` is optional and only feeds the price-plan calculator
+    (``radar/*_five_pct.json`` 의 ``plan``). Without it the radar files are
+    written exactly as before, with no ``plan`` key and no price network use.
+    """
     if now is None:
         now = datetime.now(ZoneInfo('Asia/Seoul')).replace(tzinfo=None)
     today = now.date()
@@ -738,6 +744,7 @@ def export_site_data(
         now_iso=now.replace(tzinfo=ZoneInfo('Asia/Seoul')).isoformat(),
         today=today,
         market_snapshots=market_snapshots,
+        price_provider=price_provider,
     )
     metadata["radar"] = radar_meta.get("markets", {})
 

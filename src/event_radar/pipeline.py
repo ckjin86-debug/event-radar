@@ -22,6 +22,7 @@ from event_radar.entity_resolver import ListedCompanyRegistry, is_market_proxy
 from event_radar.ipo_enrichment import IpoRelationEnricher
 from event_radar.manual.google_sheet import load_manual_rows, apply_manual_overrides, apply_manual_relations
 from event_radar.prices.base import PriceProvider, CachedPriceProvider
+from event_radar.prices.repair import RepairingPriceProvider
 from event_radar.prices.yahoo import YahooPriceProvider
 from event_radar.prices.calendar import get_trading_calendar
 from event_radar.backtest.align import resolve_event_session
@@ -222,6 +223,21 @@ def save_canonical_revisions(revisions: list[EventRevision], path: Path) -> None
                 "source_url": r.source_url,
                 "change_reason": r.change_reason,
             })
+
+
+def _resolve_plan_provider(config: PipelineConfig) -> PriceProvider:
+    """가격 계획용 프로바이더 — 캐시 꼬리를 원천에서 다시 받아 위생을 맞춘다.
+
+    지표(ATR·이동평균)는 캐시에 남은 0원 행·장중 캡처 값에 민감하다
+    (001450 ATR 3,711 vs 실제 1,514). 그래서 계획 계산에만 복구형
+    프로바이더를 쓴다. 테스트가 주입한 프로바이더는 그대로 쓴다.
+    """
+    if config.price_provider is not None:
+        return config.price_provider
+    return RepairingPriceProvider(
+        YahooPriceProvider(),
+        cache_dir=config.data_dir / "cache" / "prices",
+    )
 
 
 def _resolve_price_provider(config: PipelineConfig) -> PriceProvider:
@@ -667,6 +683,7 @@ def run_pipeline(
         write_price_cache(current_events, derived_dir / "five_pct_prices.csv")
 
     # 9. Export Site Data
+    plan_provider = None if skip_price_fetch else _resolve_plan_provider(config)
     export_site_data(
         events=current_events,
         revisions=all_revisions,
@@ -680,6 +697,7 @@ def run_pipeline(
         collector_status=collector_status,
         now=now,
         anchor_status=anchor_status,
+        price_provider=plan_provider,
     )
 
     duration = time.time() - start_time

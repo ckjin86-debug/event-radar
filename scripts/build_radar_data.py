@@ -25,6 +25,8 @@ from event_radar.five_pct_pricing import enrich_five_pct_prices, write_price_cac
 from event_radar.models import EventSecurity  # noqa: E402
 from event_radar.pipeline import load_canonical_events  # noqa: E402
 from event_radar.prices.base import PriceProvider  # noqa: E402
+from event_radar.prices.repair import RepairingPriceProvider  # noqa: E402
+from event_radar.prices.yahoo import YahooPriceProvider  # noqa: E402
 from event_radar.radar_export import export_radar_data  # noqa: E402
 
 
@@ -73,6 +75,12 @@ def _load_securities() -> dict[str, list[EventSecurity]]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--as-of", default=None)
+    parser.add_argument(
+        "--no-refresh", action="store_true",
+        help="가격 캐시 꼬리 복구 없이 로컬 값만 사용(네트워크 없음)",
+    )
+    parser.add_argument("--max-fetches", type=int, default=None,
+                        help="한 실행에서 원천에 요청할 최대 종목 수")
     args = parser.parse_args()
 
     now = (
@@ -85,7 +93,13 @@ def main() -> int:
     events = load_canonical_events(ROOT / "data" / "canonical" / "events.csv")
     print(f"canonical events: {len(events)}")
 
-    provider = CacheOnlyPriceProvider(ROOT / "data" / "cache" / "prices")
+    cache_dir = ROOT / "data" / "cache" / "prices"
+    if args.no_refresh:
+        provider = CacheOnlyPriceProvider(cache_dir)
+    else:
+        provider = RepairingPriceProvider(
+            YahooPriceProvider(), cache_dir=cache_dir, max_fetches=args.max_fetches
+        )
     events = enrich_five_pct_prices(events, price_provider=provider, as_of=today)
     priced = sum(1 for ev in events if (ev.five_pct_analysis or {}).get("est_avg_price"))
     print(f"5% rows with an average price: {priced}")
@@ -99,9 +113,12 @@ def main() -> int:
         now_iso=now.isoformat(),
         today=today,
         schedule_events=events,
+        price_provider=provider,
     )
     for market, counts in meta["markets"].items():
         print(market, counts)
+    if hasattr(provider, "stats"):
+        print("price cache:", provider.stats())
     print("news filter:", meta.get("news_filter"))
     return 0
 
