@@ -19,8 +19,13 @@ from event_radar.collectors.news_future import DEFAULT_QUERIES, NewsFutureCollec
 from event_radar.collectors.fda import FdaCollector
 from event_radar.collectors.kind_ipo import KindIpoCollector
 from event_radar.collectors.fomc import FomcCollector
-from event_radar.collectors.entertainment import EntertainmentCollector
+from event_radar.collectors.clinical_trials import ClinicalTrialsCollector
+from event_radar.collectors.entertainment_news import EntertainmentNewsCollector
 from event_radar.collectors.games_scrapling import GamesScraplingCollector
+from event_radar.collectors.us_earnings import NasdaqEarningsCollector
+from event_radar.collectors.us_macro import UsMacroCalendarCollector
+from event_radar.collectors.biotech_conferences import BiotechConferenceCollector
+from event_radar.collectors.mega_events import MegaEventCollector
 from event_radar.collectors.index_changes import IndexChangesCollector
 from event_radar.collectors.historical_seed import HistoricalSeedCollector
 
@@ -91,6 +96,28 @@ def build_collectors(root: Path, fast_refresh: bool = False):
         FdaCollector(config_path=root / "config" / "site_registry.yaml"),
         KindIpoCollector(),
         FomcCollector(history_start=date(2021, 1, 1)),
+        # ── 2026-12-13 일정 보강 ──────────────────────────────────────────
+        # 임상: 결과 뉴스가 아니라 등록된 '1차 완료 예정일'(ClinicalTrials.gov v2).
+        ClinicalTrialsCollector(
+            config_path=root / "config" / "clinical_sponsors.yaml"
+        ),
+        # 미국: 실적발표(Nasdaq 공개 캘린더)·거시지표(BLS 공식 일정표)·
+        # 바이오 학회·글로벌 대형 행사(CES/MWC/GTC 등).
+        NasdaqEarningsCollector(),
+        UsMacroCalendarCollector(
+            calendar_path=root / "config" / "us_macro_calendar.csv"
+        ),
+        BiotechConferenceCollector(
+            config_path=root / "config" / "biotech_conferences.yaml"
+        ),
+        MegaEventCollector(
+            config_path=root / "config" / "mega_events.yaml"
+        ),
+        # 엔터: Weverse 공지가 SPA 가 되면서 멈춘 ENTER_KR 을 공개 뉴스 RSS
+        # 기반 ENTER_NEWS 로 교체(컴백·앨범·투어 '확정' 보도의 실제 날짜만).
+        EntertainmentNewsCollector(
+            config_path=root / "config" / "artist_agencies.yaml"
+        ),
         # GAMES_RELEASE runs on the Scrapling collector (adopted 2026-11-07):
         # adaptive relocation survives Inven markup changes, with element
         # fingerprints persisted under data/fingerprints/ (committed by the
@@ -102,7 +129,9 @@ def build_collectors(root: Path, fast_refresh: bool = False):
             storage_file=str(root / "data" / "fingerprints" / "games_scrapling.db"),
         ),
         # Deregistered 2026-11-07 after live diagnosis (classes kept in
-        # src/event_radar/collectors/ so they can be revived):
+        # src/event_radar/collectors/ so they can be revived). ENTER_KR was
+        # replaced on 2026-12-13 by ENTER_NEWS (Google News RSS), registered
+        # above:
         # - ENTER_KR (EntertainmentCollector): weverse.io/notice is now a
         #   JavaScript SPA shell; the static page carries no notice items,
         #   so every run parsed 0 events. Revive only against a stable

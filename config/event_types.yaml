@@ -49,3 +49,23 @@ event_types:
     category: "게임"
     country: ["KR", "US"]
     description: "대형 신작 게임 글로벌 출시, 정식 론칭, 대형 확장팩"
+  CLINICAL_MILESTONE:
+    name: "임상 일정(1차 완료 예정)"
+    category: "임상"
+    country: ["KR", "US"]
+    description: "ClinicalTrials.gov 에 등록된 1차 완료 예정일(후원사 기재값, 추정)"
+  MACRO_INDICATOR:
+    name: "미국 거시지표"
+    category: "거시"
+    country: ["US"]
+    description: "CPI·고용보고서·PPI 등 공식 발표 일정"
+  BIOTECH_CONFERENCE:
+    name: "바이오 학회"
+    category: "학회"
+    country: ["US"]
+    description: "JPM 헬스케어·AACR·ASCO·ESMO 등 임상 결과가 몰리는 학회 일정"
+  MEGA_EVENT:
+    name: "글로벌 대형 행사"
+    category: "행사"
+    country: ["KR", "US"]
+    description: "CES·MWC·GTC·올림픽 등 개막일이 확정된 대형 행사"

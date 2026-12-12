@@ -29,11 +29,12 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from event_radar.five_pct_pricing import enrich_five_pct_prices, write_price_cache  # noqa: E402
 from event_radar.models import EventSecurity  # noqa: E402
-from event_radar.pipeline import load_canonical_events  # noqa: E402
+from event_radar.pipeline import load_canonical_events, promote_primary_from_relations  # noqa: E402
 from event_radar.prices.base import PriceProvider  # noqa: E402
 from event_radar.prices.repair import RepairingPriceProvider  # noqa: E402
 from event_radar.prices.yahoo import YahooPriceProvider  # noqa: E402
 from event_radar.radar_export import export_radar_data  # noqa: E402
+from event_radar.relations import load_relations_csv, resolve_related_securities  # noqa: E402
 
 
 class CacheOnlyPriceProvider(PriceProvider):
@@ -78,6 +79,41 @@ def _load_securities() -> dict[str, list[EventSecurity]]:
     return result
 
 
+def anchor_primary_from_relations(events: list, today: date) -> int:
+    """파이프라인 7단계의 대표종목 승격을 canonical 만으로 재현한다.
+
+    파이프라인은 수집한 이벤트의 대표종목을 관계표로 보강해 메모리에서 화면에
+    쓰는데, canonical 저장은 그 전에 끝나므로 오프라인 재생성에서는 그 보강이
+    빠져 일정 행이 줄어든다. 관계 CSV 는 모두 디스크에 남아 있으므로 같은
+    계산을 다시 해 준다(비어 있는 대표종목만 채우고, 덮어쓰지 않음).
+    """
+    relations_paths = [
+        ROOT / "data" / "canonical" / "relations.csv",
+        ROOT / "config" / "economic_relations.csv",
+        ROOT / "data" / "derived" / "discovered_relations.csv",
+    ]
+    relations = []
+    for path in relations_paths:
+        if path.exists():
+            relations.extend(load_relations_csv(path))
+    if not relations:
+        return 0
+
+    anchored_count = 0
+    for index, event in enumerate(events):
+        if event.primary_ticker or event.needs_review or event.status == "CANCELLED":
+            continue
+        try:
+            rows = resolve_related_securities(event, relations, knowledge_asof=today)
+        except Exception:
+            continue
+        anchored, status = promote_primary_from_relations(event, rows)
+        if anchored is not event and status == "anchored_from_relation":
+            events[index] = anchored
+            anchored_count += 1
+    return anchored_count
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--as-of", default=None)
@@ -98,6 +134,8 @@ def main() -> int:
 
     events = load_canonical_events(ROOT / "data" / "canonical" / "events.csv")
     print(f"canonical events: {len(events)}")
+    anchored = anchor_primary_from_relations(events, today)
+    print(f"primary anchored from relations: {anchored}")
 
     cache_dir = ROOT / "data" / "cache" / "prices"
     if args.no_refresh:

@@ -1,0 +1,56 @@
+# 엔터테인먼트 일정 수집기 — 아티스트 → 기획사(상장사) 매핑
+#
+# `entertainment_news` 는 Google News RSS(공개 피드)에서 컴백·앨범·투어
+# 기사를 읽고, 제목에 적힌 **실제 날짜**(예: "2027년 1월 4일", "내년 1월 4일",
+# "12월 15일", "2027년 상반기")만 일정으로 남깁니다. 날짜가 없는 기사는 버립니다.
+#
+#   artists[].names : 제목에서 찾을 이름들(한글은 부분일치, 라틴 문자는
+#                     대소문자를 구분하는 단어일치 — "IVE"가 "LIVE"에 걸리지 않게)
+#   ticker/company  : 기획사 상장 종목(국내 6자리)
+#
+# 종목 코드는 data/cache/listed_companies_kr.csv 에서 확인된 값만 적습니다.
+
+sources:
+  entertainment_news:
+    name: "ENTER_NEWS"
+    country: "KR"
+    event_type: "ENTERTAINMENT"
+    queries:
+      - "컴백 확정"
+      - "앨범 발매"
+      - "월드투어 확정"
+      - "신곡 발표"
+    lookback_days: 45
+    max_total: 18
+    artists:
+      - {names: ["방탄소년단", "BTS"], ticker: "352820", company: "하이브"}
+      - {names: ["뉴진스", "NewJeans"], ticker: "352820", company: "하이브"}
+      - {names: ["세븐틴", "SEVENTEEN"], ticker: "352820", company: "하이브"}
+      - {names: ["투모로우바이투게더", "TOMORROW X TOGETHER", "TXT"], ticker: "352820", company: "하이브"}
+      - {names: ["엔하이픈", "ENHYPEN"], ticker: "352820", company: "하이브"}
+      - {names: ["르세라핌", "LE SSERAFIM"], ticker: "352820", company: "하이브"}
+      - {names: ["아일릿", "ILLIT"], ticker: "352820", company: "하이브"}
+      - {names: ["보이넥스트도어", "BOYNEXTDOOR"], ticker: "352820", company: "하이브"}
+      - {names: ["지코", "ZICO"], ticker: "352820", company: "하이브"}
+      - {names: ["에스파", "aespa"], ticker: "041510", company: "에스엠"}
+      - {names: ["엑소", "EXO"], ticker: "041510", company: "에스엠"}
+      - {names: ["NCT"], ticker: "041510", company: "에스엠"}
+      - {names: ["레드벨벳", "Red Velvet"], ticker: "041510", company: "에스엠"}
+      - {names: ["샤이니", "SHINee"], ticker: "041510", company: "에스엠"}
+      - {names: ["라이즈", "RIIZE"], ticker: "041510", company: "에스엠"}
+      - {names: ["슈퍼주니어", "SUPER JUNIOR"], ticker: "041510", company: "에스엠"}
+      - {names: ["소녀시대"], ticker: "041510", company: "에스엠"}
+      - {names: ["하츠투하츠", "Hearts2Hearts"], ticker: "041510", company: "에스엠"}
+      - {names: ["트와이스", "TWICE"], ticker: "035900", company: "JYP Ent."}
+      - {names: ["스트레이 키즈", "Stray Kids"], ticker: "035900", company: "JYP Ent."}
+      - {names: ["있지", "ITZY"], ticker: "035900", company: "JYP Ent."}
+      - {names: ["엔믹스", "NMIXX"], ticker: "035900", company: "JYP Ent."}
+      - {names: ["데이식스", "DAY6"], ticker: "035900", company: "JYP Ent."}
+      - {names: ["블랙핑크", "BLACKPINK"], ticker: "122870", company: "와이지엔터테인먼트"}
+      - {names: ["베이비몬스터", "BABYMONSTER"], ticker: "122870", company: "와이지엔터테인먼트"}
+      - {names: ["트레저", "TREASURE"], ticker: "122870", company: "와이지엔터테인먼트"}
+      - {names: ["악뮤", "AKMU"], ticker: "122870", company: "와이지엔터테인먼트"}
+      - {names: ["지드래곤", "G-DRAGON"], ticker: "122870", company: "와이지엔터테인먼트"}
+      # 스타쉽은 비상장 — 지배주주 카카오로 연결(기존 파이프라인과 같은 기준)
+      - {names: ["아이브", "IVE"], ticker: "035720", company: "카카오"}
+      - {names: ["여자아이들", "(여자)아이들", "(G)I-DLE", "G-IDLE"], ticker: "182360", company: "큐브엔터"}

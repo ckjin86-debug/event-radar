@@ -1,0 +1,48 @@
+# ClinicalTrials.gov 임상 일정 수집기 — 후원사(sponsor) → 상장 종목 매핑
+#
+# `clinical_trials` 는 ClinicalTrials.gov API v2에서 아래 후원사들의
+# **1차 완료 예정일(primary completion date)** 을 가져옵니다. 날짜는 후원사가
+# 등록 문서에 직접 기재한 값(대부분 ESTIMATED)만 쓰고, 추정·보정하지 않습니다.
+#
+#   query     : AREA[LeadSponsorName] 에 넣는 검색어(부분 일치)
+#   ticker    : 상장 종목코드(국내 6자리 / 미국 심볼)
+#   company   : 표시 이름
+#   market    : KR / US
+#   phases    : 허용 임상 단계(비우면 PHASE3)
+#   max_items : 이 후원사에서 가져올 최대 건수(기본 4)
+#
+# 종목 코드는 리포지토리의 상장사 캐시(data/cache/listed_companies_kr.csv)와
+# 미국 대형주 유니버스(config/sec_large_cap_universe.json)에서 확인된 값만 적습니다.
+
+sources:
+  clinical_trials:
+    name: "CT_GOV"
+    country: "US"
+    event_type: "CLINICAL_MILESTONE"
+    horizon_days: 190
+    page_size: 40
+    max_total: 70
+    sponsors:
+      - {query: "Eli Lilly", ticker: "LLY", company: "일라이 릴리", market: "US", phases: ["PHASE3"], max_items: 3}
+      - {query: "Novo Nordisk", ticker: "NVO", company: "노보 노디스크", market: "US", phases: ["PHASE3"], max_items: 3}
+      - {query: "Pfizer", ticker: "PFE", company: "화이자", market: "US", phases: ["PHASE3"], max_items: 2}
+      - {query: "Merck Sharp", ticker: "MRK", company: "머크", market: "US", phases: ["PHASE3"], max_items: 2}
+      - {query: "Johnson & Johnson", ticker: "JNJ", company: "존슨앤드존슨", market: "US", phases: ["PHASE3"], max_items: 2}
+      - {query: "AstraZeneca", ticker: "AZN", company: "아스트라제네카", market: "US", phases: ["PHASE3"], max_items: 2}
+      - {query: "Novartis", ticker: "NVS", company: "노바티스", market: "US", phases: ["PHASE3"], max_items: 2}
+      - {query: "Amgen", ticker: "AMGN", company: "암젠", market: "US", phases: ["PHASE3"], max_items: 2}
+      - {query: "Gilead", ticker: "GILD", company: "길리어드", market: "US", phases: ["PHASE3"], max_items: 2}
+      - {query: "Moderna", ticker: "MRNA", company: "모더나", market: "US", phases: ["PHASE3"], max_items: 2}
+      - {query: "Vertex Pharmaceuticals", ticker: "VRTX", company: "버텍스", market: "US", phases: ["PHASE3"], max_items: 2}
+      - {query: "Regeneron", ticker: "REGN", company: "리제네론", market: "US", phases: ["PHASE3"], max_items: 2}
+      - {query: "Biogen", ticker: "BIIB", company: "바이오젠", market: "US", phases: ["PHASE3"], max_items: 2}
+      - {query: "AbbVie", ticker: "ABBV", company: "애브비", market: "US", phases: ["PHASE3"], max_items: 2}
+      - {query: "Bristol-Myers", ticker: "BMY", company: "브리스톨마이어스", market: "US", phases: ["PHASE3"], max_items: 2}
+      - {query: "Sanofi", ticker: "SNY", company: "사노피", market: "US", phases: ["PHASE3"], max_items: 2}
+      - {query: "GSK", ticker: "GSK", company: "GSK", market: "US", phases: ["PHASE3"], max_items: 2}
+      # 국내 제약·바이오 — CT.gov 등록 임상이 있는 곳만, 2·3상 허용
+      - {query: "Yuhan", ticker: "000100", company: "유한양행", market: "KR", phases: ["PHASE3", "PHASE2_PHASE3", "PHASE2"], max_items: 3}
+      - {query: "Hanmi", ticker: "128940", company: "한미약품", market: "KR", phases: ["PHASE3", "PHASE2_PHASE3", "PHASE2"], max_items: 3}
+      - {query: "Celltrion", ticker: "068270", company: "셀트리온", market: "KR", phases: ["PHASE3"], max_items: 3}
+      - {query: "Samsung Bioepis", ticker: "207940", company: "삼성바이오로직스", market: "KR", phases: ["PHASE3", "PHASE2_PHASE3", "PHASE2"], max_items: 2}
+      - {query: "SK Life Science", ticker: "326030", company: "에스케이바이오팜", market: "KR", phases: ["PHASE3"], max_items: 2}

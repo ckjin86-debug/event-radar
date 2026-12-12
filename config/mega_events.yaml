@@ -1,0 +1,49 @@
+# 글로벌 대형 행사(테크 컨퍼런스·스포츠) 확정 일정
+#
+# 증시 전체에 영향을 주는 대형 행사입니다. 날짜는 주최 측 공식 페이지에서
+# 확인한 값만 적고 verified_at 에 확인일을 남깁니다.
+#
+#   market   : 행사가 시장에 닿는 쪽(US/KR). 기본 US.
+#   tickers  : 대표 종목. 비우면 종목 없이 '시장 전체 일정'으로 표시됩니다.
+#              (예: CES 는 특정 한 종목의 이벤트가 아니므로 비워 둡니다.)
+#
+# 주최 측이 다음 회차 날짜를 공지하면 이 파일에 추가하고 verified_at 을 갱신합니다.
+
+sources:
+  mega_events:
+    name: "MEGA_EVENT"
+    event_type: "MEGA_EVENT"
+    events:
+      - slug: ces-2027
+        name: "CES 2027 (라스베이거스)"
+        start: 2027-01-06
+        end: 2027-01-09
+        market: "US"
+        source_url: "https://www.ces.tech/"
+        verified_at: 2026-12-13
+        tickers: []
+      - slug: mwc-2027
+        name: "MWC Barcelona 2027 (통신·모바일)"
+        start: 2027-03-01
+        end: 2027-03-04
+        market: "US"
+        source_url: "https://www.mwcbarcelona.com/"
+        verified_at: 2026-12-13
+        tickers: []
+      - slug: gtc-2027
+        name: "NVIDIA GTC 2027 (산호세)"
+        start: 2027-03-15
+        end: 2027-03-18
+        market: "US"
+        source_url: "https://www.nvidia.com/gtc/"
+        verified_at: 2026-12-13
+        tickers:
+          - {ticker: "NVDA", company: "엔비디아"}
+      - slug: la28-olympics
+        name: "LA28 올림픽 (개막)"
+        start: 2028-07-14
+        end: 2028-07-30
+        market: "US"
+        source_url: "https://la28.org/"
+        verified_at: 2026-12-13
+        tickers: []

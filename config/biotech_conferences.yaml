@@ -1,0 +1,45 @@
+# 주요 바이오·의학 학회 확정 일정
+#
+# 임상 결과(readout)가 몰리는 학회 일정입니다. 날짜는 각 학회 공식 페이지에서
+# 확인한 값만 적고, 확인한 날짜를 verified_at 에 남깁니다. 학회 발표 자체는
+# 단일 종목 이벤트가 아니므로 바이오 섹터 프록시 XBI 에 연결합니다
+# (FDA 자문위 수집기와 같은 기준).
+#
+# 새 학회 일정이 공지되면 이 파일에 추가하고 verified_at 을 갱신합니다.
+
+sources:
+  biotech_conferences:
+    name: "BIOTECH_CONF"
+    country: "US"
+    event_type: "BIOTECH_CONFERENCE"
+    ticker: "XBI"
+    company: "바이오 섹터(XBI)"
+    conferences:
+      - slug: jpm-2027
+        name: "J.P. Morgan Healthcare Conference 2027 (45th)"
+        start: 2027-01-11
+        end: 2027-01-14
+        city: "San Francisco"
+        source_url: "https://www.jpmorgan.com/about-us/events-conferences/health-care-conference"
+        verified_at: 2026-12-13
+      - slug: aacr-2027
+        name: "AACR Annual Meeting 2027"
+        start: 2027-04-02
+        end: 2027-04-07
+        city: "Orlando"
+        source_url: "https://www.aacr.org/meeting/aacr-annual-meeting-2027/"
+        verified_at: 2026-12-13
+      - slug: asco-2027
+        name: "ASCO Annual Meeting 2027"
+        start: 2027-06-04
+        end: 2027-06-08
+        city: "Chicago"
+        source_url: "https://www.asco.org/annual-meeting/"
+        verified_at: 2026-12-13
+      - slug: esmo-2027
+        name: "ESMO Congress 2027"
+        start: 2027-09-17
+        end: 2027-09-21
+        city: "Barcelona"
+        source_url: "https://www.esmo.org/meeting-calendar/esmo-congress-2027"
+        verified_at: 2026-12-13

@@ -18,6 +18,14 @@ Event Radar는 한국과 미국의 공식 일정·공시와 미래 시점을 명
 - **SEC EDGAR**: 미국 전체 발행사의 최근 8-K / 8-K/A를 자동 발견합니다. 별도 CIK watchlist는 필요하지 않습니다.
 - **FDA Advisory Committee**: FDA 공식 자문위원회 일정. 직접 종목을 식별할 수 없으면 바이오 섹터 프록시 `XBI`에 연결합니다.
 - **FOMC**: Federal Reserve 공식 회의 캘린더에서 정책결정일(회의 마지막 날)을 `FOMC_DECISION`으로 수집합니다.
+- **임상 일정(CT_GOV)**: ClinicalTrials.gov API v2(공개·키 불필요)에서 주요 후원사가 등록한 **1차 완료 예정일**을 수집합니다. 결과 뉴스가 아니라 미리 잡히는 일정이며, 후원사 기재값이므로 `EXPECTED` 입니다. 후원사→종목 매핑은 `config/clinical_sponsors.yaml`(국내 제약·바이오 포함).
+- **실적발표(NASDAQ_EARNINGS)**: Nasdaq 공개 캘린더 API에서 향후 45일 시총 상위 기업의 발표 예정일만 수집합니다(시총 500억 달러 미만 제외, 기업 확정 전 일정이므로 `EXPECTED`).
+- **거시지표(US_MACRO)**: CPI·고용보고서·PPI. BLS는 자동 수집을 차단(HTTP 403)하므로 공식 발표 일정표에서 확인한 날짜를 `config/us_macro_calendar.csv`에 두고(출처 URL·확인일 포함) 읽습니다.
+- **바이오 학회(BIOTECH_CONF)**: JPM 헬스케어·AACR·ASCO·ESMO 등 임상 결과가 몰리는 학회 확정 일정(`config/biotech_conferences.yaml`, `XBI` 연결).
+- **글로벌 대형 행사(MEGA_EVENT)**: CES·MWC·GTC·올림픽 등 개최일이 공식 페이지로 확정된 행사(`config/mega_events.yaml`). 종목이 특정되지 않는 행사는 '시장 전체 일정'으로 표시합니다.
+
+### 엔터테인먼트
+- **ENTER_NEWS**: Weverse 공지(자바스크립트 앱으로 전환되어 0건) 대신 Google News 공개 RSS에서 컴백·앨범·투어 기사를 읽고, 제목에 적힌 실제 날짜("2027년 1월 4일", "내년 1월 4일", "12월 15일", "2027년 상반기")만 일정으로 남깁니다. 아티스트→기획사 종목 매핑은 `config/artist_agencies.yaml`.
 
 ---
 
@@ -117,9 +125,12 @@ site/js/                      # 목록/상세 렌더링
 이번 Event Sources v2에는 아래 항목을 아직 포함하지 않습니다.
 
 - 모든 기업의 PDUFA 목표일 완전 자동 재구성
-- CPI / 고용 / PPI 등 FOMC 이외의 매크로 일정
 - 뉴스 회사명을 전체 상장사 종목코드로 자동 매핑하는 완전한 엔티티 사전
 - 과거 동일 유형 이벤트의 대규모 백필
+
+참고: CPI·고용·PPI 일정은 `US_MACRO`로 포함했지만, BLS 웹사이트가 자동 수집을
+차단(HTTP 403)하므로 실시간 스크래핑 대신 **공식 일정표를 확인해 표로 관리**합니다
+(`config/us_macro_calendar.csv`, 연 1회 갱신 필요). FOMC는 실시간 수집입니다.
 
 이 항목들은 이후 단계에서 확장할 수 있습니다.
 

@@ -38,6 +38,7 @@ from event_radar.price_plan import build_price_plan, load_config as load_plan_co
 # 설계 §3-4(6) 촉매 가중.
 CATALYST_WEIGHTS = {
     "CLINICAL_RESULT": 5.0,
+    "CLINICAL_MILESTONE": 5.0,
     "APPROVAL": 5.0,
     "M_AND_A": 5.0,
     "CONTROL_DISPUTE": 5.0,
@@ -56,11 +57,20 @@ CATALYST_WEIGHTS = {
     "CONTRACT": 1.5,
     "PLANT_OPERATION": 1.5,
     "IPO_LISTING": 2.0,
+    "BIOTECH_CONFERENCE": 3.0,
+    "MEGA_EVENT": 3.0,
+    "MACRO_INDICATOR": 2.0,
+    "ENTERTAINMENT": 2.5,
+    "GAME_RELEASE": 2.0,
 }
 NEGATIVE_CATALYSTS = {"RIGHTS_ISSUE", "CONVERTIBLE_LISTING", "LOCKUP_EXPIRY"}
 
 RELATION_MULTIPLIER = {"A": 1.0, "B": 0.9, "THEME": 0.7, "PROXY": 0.7}
-OFFICIAL_SOURCES = {"FED_FOMC", "FDA_ADVISORY", "KIND_IPO", "DART", "GAMES_CALENDAR", "SEC_8K"}
+OFFICIAL_SOURCES = {
+    "FED_FOMC", "FDA_ADVISORY", "KIND_IPO", "DART", "GAMES_CALENDAR", "SEC_8K",
+    # 2026-12-13: 개최일이 공식 페이지로 확정된 일정
+    "US_MACRO", "BIOTECH_CONF", "MEGA_EVENT",
+}
 OVERLAP_HORIZON_DAYS = 45
 # 관계등급이 없는 뉴스의 건설·수주·입찰성 일정은 일정매매 목록에서 뺀다
 # (설계 §3-4(3): CONSTRUCTION_ORDER는 impact 0.3배, 목록 제외).
