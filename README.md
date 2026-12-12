@@ -18,7 +18,7 @@ Event Radar는 한국과 미국의 공식 일정·공시와 미래 시점을 명
 - **SEC EDGAR**: 미국 전체 발행사의 최근 8-K / 8-K/A를 자동 발견합니다. 별도 CIK watchlist는 필요하지 않습니다.
 - **FDA Advisory Committee**: FDA 공식 자문위원회 일정. 직접 종목을 식별할 수 없으면 바이오 섹터 프록시 `XBI`에 연결합니다.
 - **FOMC**: Federal Reserve 공식 회의 캘린더에서 정책결정일(회의 마지막 날)을 `FOMC_DECISION`으로 수집합니다.
-- **임상 일정(CT_GOV)**: ClinicalTrials.gov API v2(공개·키 불필요)에서 주요 후원사가 등록한 **1차 완료 예정일**을 수집합니다. 결과 뉴스가 아니라 미리 잡히는 일정이며, 후원사 기재값이므로 `EXPECTED` 입니다. 후원사→종목 매핑은 `config/clinical_sponsors.yaml`(국내 제약·바이오 포함).
+- **임상 일정(CT_GOV)**: ClinicalTrials.gov API v2(공개·키 불필요)에서 주요 후원사가 등록한 **1차 완료 예정일**을 수집합니다. 결과 뉴스가 아니라 미리 잡히는 일정이며, 후원사 기재값이므로 `EXPECTED` 입니다. 후원사→종목 매핑은 `config/clinical_sponsors.yaml`(국내 제약·바이오 포함). Continued Access·Roll-over·Long-term extension·Registry·BE/PK 유사성처럼 새 결과가 나오지 않는 연구는 제외합니다.
 - **실적발표(NASDAQ_EARNINGS)**: Nasdaq 공개 캘린더 API에서 향후 45일 시총 상위 기업의 발표 예정일만 수집합니다(시총 500억 달러 미만 제외, 기업 확정 전 일정이므로 `EXPECTED`).
 - **거시지표(US_MACRO)**: CPI·고용보고서·PPI. BLS는 자동 수집을 차단(HTTP 403)하므로 공식 발표 일정표에서 확인한 날짜를 `config/us_macro_calendar.csv`에 두고(출처 URL·확인일 포함) 읽습니다.
 - **바이오 학회(BIOTECH_CONF)**: JPM 헬스케어·AACR·ASCO·ESMO 등 임상 결과가 몰리는 학회 확정 일정(`config/biotech_conferences.yaml`, `XBI` 연결).

@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import calendar
+import re
 import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -49,6 +50,23 @@ PHASE_ORDER = {
     "PHASE4": 4,
 }
 DEFAULT_PHASES = ("PHASE3",)
+
+# 상용화 후 접근·연장·관찰 연구는 새 결과가 나오는 일정이 아니므로 뺀다.
+# (예: Continued Access, Roll Over, Long-term Extension, Registry, BE/PK 유사성)
+NON_CATALYST_TITLE = re.compile(
+    r"continued access|expanded access|compassionate use|roll[\s-]?over|"
+    r"open[\s-]?label|long[\s-]?term (?:safety|efficacy|extension|follow|treatment)|"
+    r"extension study|registry|observational|real[\s-]?world|"
+    r"bioequivalence|bio-equivalence|pharmacokinetic similarity|"
+    r"drug[\s-]drug interaction|food[\s-]effect|first[\s-]in[\s-]human|"
+    r"\bBA/BE\b",
+    re.IGNORECASE,
+)
+
+
+def is_catalyst_study(title: str) -> bool:
+    """결과(readout)가 새로 나올 수 있는 임상인지 — 연장·접근·관찰 연구는 제외."""
+    return not NON_CATALYST_TITLE.search(title or "")
 
 
 def parse_precision_window(text: str) -> Optional[tuple[date, date, date, str]]:
@@ -176,6 +194,8 @@ class ClinicalTrialsCollector:
 
         phases = _phases_of(protocol)
         title = str((protocol.get("identificationModule") or {}).get("briefTitle") or "").strip()
+        if not is_catalyst_study(title):
+            return None
         lead = str((protocol.get("sponsorCollaboratorsModule") or {}).get("leadSponsor", {}).get("name") or sponsor.get("query"))
         conditions = (protocol.get("conditionsModule") or {}).get("conditions") or []
         condition = str(conditions[0]) if conditions else ""

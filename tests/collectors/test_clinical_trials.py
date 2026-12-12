@@ -130,3 +130,30 @@ def test_collector_returns_empty_without_raising_on_http_error():
         since=datetime(2026, 12, 13)
     )
     assert events == []
+
+
+def test_non_catalyst_studies_are_skipped():
+    from event_radar.collectors.clinical_trials import is_catalyst_study
+
+    assert is_catalyst_study("A Study of Orforglipron in Participants With Type 2 Diabetes")
+    assert not is_catalyst_study("Continued Access Study for Participants")
+    assert not is_catalyst_study("Roll Over StudY for Patients Who Have Completed")
+    assert not is_catalyst_study("Long-term Safety and Efficacy of Efanesoctocog Alfa")
+    assert not is_catalyst_study("Pharmacokinetic Similarity Between ABP 234 and EU-sourced")
+    assert is_catalyst_study("A Study to Compare Efficacy, Pharmacokinetics, Phase 3 of CT-P51")
+
+
+def test_collector_drops_extension_study_rows():
+    session = FakeSession([
+        study("NCT00000011", ["PHASE3"], "2027-04-15",
+              sponsor="Pfizer"),
+        study("NCT00000012", ["PHASE3"], "2027-04-20", sponsor="Pfizer"),
+    ])
+    # 제목만 바꿔서 하나는 연장 연구로 만든다
+    session.studies[0]["protocolSection"]["identificationModule"]["briefTitle"] = (
+        "Continued Access Study for Participants Deriving Benefit"
+    )
+    events = ClinicalTrialsCollector(sponsors=[SPONSOR], session=session).collect(
+        since=datetime(2026, 12, 13)
+    )
+    assert [event.source_event_uid for event in events] == ["NCT00000012"]
