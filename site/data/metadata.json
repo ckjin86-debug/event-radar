@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-12T11:05:20.329044+09:00",
-  "total_events": 1689,
+  "generated_at": "2026-12-12T19:54:56.419851+09:00",
+  "total_events": 1690,
   "kr_events": 1553,
-  "us_events": 136,
+  "us_events": 137,
   "historical_seed_events": 11,
   "official_historical_events": 48,
-  "events_with_d5": 1377,
+  "events_with_d5": 1380,
   "events_with_market_data": 1386,
-  "news_candidates": 9870,
+  "news_candidates": 9895,
   "news_visible": 1473,
   "version": "1.0.0",
   "collector_status": {
@@ -26,8 +26,8 @@
     "KR": {
       "five_pct": {
         "total": 1229,
-        "high_impact": 115,
-        "watch": 469,
+        "high_impact": 119,
+        "watch": 465,
         "exit": 130,
         "noise": 515,
         "with_avg_price": 1227
@@ -36,7 +36,7 @@
         "total": 410,
         "actionable": 210,
         "by_catalyst": {
-          "M_AND_A": 248,
+          "M_AND_A": 249,
           "CLINICAL_RESULT": 59,
           "APPROVAL": 22,
           "TENDER": 20,
@@ -44,7 +44,7 @@
           "COURT_RULING": 17,
           "CONTROL_DISPUTE": 13,
           "IPO_LISTING": 8,
-          "CAPEX": 3,
+          "CAPEX": 2,
           "ELECTION": 1
         }
       },
@@ -72,12 +72,12 @@
     },
     "US": {
       "five_pct": {
-        "total": 537,
+        "total": 538,
         "high_impact": 0,
         "watch": 0,
         "exit": 82,
-        "noise": 455,
-        "with_avg_price": 480
+        "noise": 456,
+        "with_avg_price": 481
       },
       "schedule": {
         "total": 10,
