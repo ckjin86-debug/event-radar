@@ -2022,7 +2022,7 @@
       },
       {
         "strategy": "전략 6 (세력 평단 안전마진)",
-        "reason": "세력 매집단가(4,185) 대비 현재가(3,670)가 -12.3% 할인 구간 [VWAP_ESTIMATE: 2026-11-27~2026-12-11 매집기간 일봉 VWAP]",
+        "reason": "세력 매집단가(4,336) 대비 현재가(3,670)가 -15.4% 할인 구간 [VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(40,889주, 2026-10-15~2026-12-11, 보고서 5건)]",
         "points": 2
       }
     ],
@@ -2034,16 +2034,16 @@
     "insight": {
       "tier": "HIGH",
       "label": "지분공시",
-      "summary": "슈퍼개미/개인 핵심 주체 (송성근) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 실제 보유주식수 증가(+13,495) 및 지분율 +-0.22%p 확대 · 공식 이력 기준 3회 연속 실제 보유주식수 증가 확인 · 보고사유: - 장내매수에 따른 보유주식수 변동\n- 발행주식총수 변동 · 세력 매집단가(4,185) 대비 현재가(3,670)가 -12.3% 할인 구간 [VWAP_ESTIMATE: 2026-11-27~2026-12-11 매집기간 일봉 VWAP]",
+      "summary": "슈퍼개미/개인 핵심 주체 (송성근) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 실제 보유주식수 증가(+13,495) 및 지분율 +-0.22%p 확대 · 공식 이력 기준 3회 연속 실제 보유주식수 증가 확인 · 보고사유: - 장내매수에 따른 보유주식수 변동\n- 발행주식총수 변동 · 세력 매집단가(4,336) 대비 현재가(3,670)가 -15.4% 할인 구간 [VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(40,889주, 2026-10-15~2026-12-11, 보고서 5건)]",
       "score": 14
     },
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000689",
-    "est_avg_price": 4185,
+    "est_avg_price": 4336,
     "current_price": 3670.0,
-    "price_gap_pct": -12.3,
-    "price_source": "VWAP_ESTIMATE: 2026-11-27~2026-12-11 매집기간 일봉 VWAP",
+    "price_gap_pct": -15.4,
+    "price_source": "VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(40,889주, 2026-10-15~2026-12-11, 보고서 5건)",
     "hold_stock_rt": 20.02,
     "stk_rt_var": -0.22,
     "stk_cnt_var": "+13,495",
@@ -2573,10 +2573,10 @@
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000654",
-    "est_avg_price": 4888,
+    "est_avg_price": 11181,
     "current_price": 4480.0,
-    "price_gap_pct": -8.3,
-    "price_source": "VWAP_ESTIMATE: 2026-11-06~2026-12-11 매집기간 일봉 VWAP",
+    "price_gap_pct": -59.9,
+    "price_source": "DISCLOSED: 원문 제3부 세부변동내역 가중평균(431,437주)",
     "hold_stock_rt": 13.79,
     "stk_rt_var": -27.07,
     "stk_cnt_var": "-3,892,875",
@@ -2785,7 +2785,7 @@
     "hold_stock_rt": 76.59,
     "stk_rt_var": 0.0,
     "stk_cnt_var": "0",
-    "first_entry_dt": "2024-12-13",
+    "first_entry_dt": "2024-12-23",
     "reporter": "대명화학",
     "backtest": {
       "latest": {
@@ -2802,17 +2802,17 @@
         "mdd": 0.0
       },
       "firstEntry": {
-        "baseDate": "2024-12-13",
-        "marketBaseDate": "2024-12-13",
-        "elapsedDays": 730,
-        "availTradingDays": 483,
+        "baseDate": "2024-12-23",
+        "marketBaseDate": "2024-12-23",
+        "elapsedDays": 720,
+        "availTradingDays": 477,
         "basePrice": 2949.148193359375,
         "cumReturn": 20.4,
-        "d5": -1.9,
-        "d20": 5.5,
-        "d60": 11.0,
+        "d5": -1.0,
+        "d20": 3.2,
+        "d60": 12.0,
         "maxRunup": 33.7,
-        "mdd": -3.4,
+        "mdd": -3.0,
         "isSameAsLatest": false
       }
     }
@@ -3009,7 +3009,7 @@
     "hold_stock_rt": 38.31,
     "stk_rt_var": 0.0,
     "stk_cnt_var": "0",
-    "first_entry_dt": "2024-12-13",
+    "first_entry_dt": "2025-02-07",
     "reporter": "조용준",
     "backtest": {
       "latest": {
@@ -3026,17 +3026,17 @@
         "mdd": 0.0
       },
       "firstEntry": {
-        "baseDate": "2024-12-13",
-        "marketBaseDate": "2024-12-13",
-        "elapsedDays": 730,
-        "availTradingDays": 483,
-        "basePrice": 4915.0,
-        "cumReturn": -28.0,
-        "d5": -1.8,
-        "d20": 4.8,
-        "d60": 2.1,
-        "maxRunup": 23.1,
-        "mdd": -5.2,
+        "baseDate": "2025-02-07",
+        "marketBaseDate": "2025-02-07",
+        "elapsedDays": 674,
+        "availTradingDays": 450,
+        "basePrice": 4965.0,
+        "cumReturn": -28.7,
+        "d5": -0.9,
+        "d20": -1.6,
+        "d60": 9.6,
+        "maxRunup": 17.6,
+        "mdd": -4.9,
         "isSameAsLatest": false
       }
     }
@@ -3965,19 +3965,19 @@
       },
       {
         "strategy": "전략 2 (연속 매집)",
-        "reason": "공식 이력 기준 18회 연속 실제 보유주식수 증가 확인",
+        "reason": "공식 이력 기준 17회 연속 실제 보유주식수 증가 확인",
         "points": 4
       }
     ],
     "investor_class": "슈퍼개미/개인",
     "purpose_prev": "단순투자",
     "purpose_current": "일반투자",
-    "accumulation_count": 18,
+    "accumulation_count": 17,
     "freshness": "CURRENT",
     "insight": {
       "tier": "HIGH",
       "label": "지분공시",
-      "summary": "슈퍼개미/개인 핵심 주체 (스페코) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 실제 보유주식수 증가(+85,001) 및 지분율 +0.10%p 확대 · 공식 이력 기준 18회 연속 실제 보유주식수 증가 확인",
+      "summary": "슈퍼개미/개인 핵심 주체 (스페코) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 실제 보유주식수 증가(+85,001) 및 지분율 +0.10%p 확대 · 공식 이력 기준 17회 연속 실제 보유주식수 증가 확인",
       "score": 10
     },
     "status": "CONFIRMED",
@@ -3990,7 +3990,7 @@
     "hold_stock_rt": 51.44,
     "stk_rt_var": 0.1,
     "stk_cnt_var": "+85,001",
-    "first_entry_dt": "2024-12-13",
+    "first_entry_dt": "2024-12-26",
     "reporter": "스페코",
     "backtest": {
       "latest": {
@@ -4007,17 +4007,17 @@
         "mdd": 0.0
       },
       "firstEntry": {
-        "baseDate": "2024-12-13",
-        "marketBaseDate": "2024-12-13",
-        "elapsedDays": 730,
-        "availTradingDays": 483,
-        "basePrice": 1216.0,
-        "cumReturn": -16.9,
-        "d5": -2.7,
-        "d20": -3.5,
-        "d60": -3.0,
-        "maxRunup": 32.6,
-        "mdd": -9.5,
+        "baseDate": "2024-12-26",
+        "marketBaseDate": "2024-12-26",
+        "elapsedDays": 717,
+        "availTradingDays": 475,
+        "basePrice": 1208.0,
+        "cumReturn": -16.4,
+        "d5": -3.3,
+        "d20": 14.8,
+        "d60": -6.6,
+        "maxRunup": 33.4,
+        "mdd": -8.9,
         "isSameAsLatest": false
       }
     }
@@ -4415,7 +4415,7 @@
     "hold_stock_rt": 37.12,
     "stk_rt_var": 0.0,
     "stk_cnt_var": "+410",
-    "first_entry_dt": "2024-12-13",
+    "first_entry_dt": "2025-03-14",
     "reporter": "정몽준",
     "backtest": {
       "latest": {
@@ -4432,17 +4432,17 @@
         "mdd": 0.0
       },
       "firstEntry": {
-        "baseDate": "2024-12-13",
-        "marketBaseDate": "2024-12-13",
-        "elapsedDays": 730,
-        "availTradingDays": 483,
-        "basePrice": 78500.0,
-        "cumReturn": 96.7,
-        "d5": 0.6,
-        "d20": 7.1,
-        "d60": -2.8,
-        "maxRunup": 12.4,
-        "mdd": -7.8,
+        "baseDate": "2025-03-14",
+        "marketBaseDate": "2025-03-14",
+        "elapsedDays": 639,
+        "availTradingDays": 426,
+        "basePrice": 74700.0,
+        "cumReturn": 106.7,
+        "d5": 2.0,
+        "d20": -4.3,
+        "d60": 63.2,
+        "maxRunup": 70.0,
+        "mdd": -11.2,
         "isSameAsLatest": false
       }
     }
@@ -5598,7 +5598,7 @@
     "hold_stock_rt": 18.8,
     "stk_rt_var": -3.03,
     "stk_cnt_var": "0",
-    "first_entry_dt": "2024-12-13",
+    "first_entry_dt": "2025-06-27",
     "reporter": "빌리언스",
     "backtest": {
       "latest": {
@@ -5615,17 +5615,17 @@
         "mdd": 0.0
       },
       "firstEntry": {
-        "baseDate": "2024-12-13",
-        "marketBaseDate": "2025-05-12",
-        "elapsedDays": 730,
-        "availTradingDays": 388,
-        "basePrice": 3305.0,
-        "cumReturn": -54.0,
-        "d5": -3.3,
-        "d20": 2.6,
-        "d60": -3.8,
-        "maxRunup": 8.9,
-        "mdd": -5.6,
+        "baseDate": "2025-06-27",
+        "marketBaseDate": "2025-06-27",
+        "elapsedDays": 534,
+        "availTradingDays": 356,
+        "basePrice": 3160.0,
+        "cumReturn": -51.9,
+        "d5": 4.0,
+        "d20": 0.9,
+        "d60": -3.6,
+        "maxRunup": 9.0,
+        "mdd": -4.3,
         "isSameAsLatest": false
       }
     }
@@ -139808,8 +139808,8 @@
     "relation_score": 100,
     "relation_type": "DIRECT",
     "relation_ingest_mode": "AUTO",
-    "event_score": 7,
-    "alpha_score": 7,
+    "event_score": 5,
+    "alpha_score": 5,
     "score_breakdown": [
       {
         "strategy": "전략 4 (신규 5% 돌파)",
@@ -139820,11 +139820,6 @@
         "strategy": "전략 2 (실제 주식수 확대)",
         "reason": "실제 보유주식수 증가(+309,382) 및 지분율 +5.18%p 확대",
         "points": 3
-      },
-      {
-        "strategy": "전략 6 (세력 평단 안전마진)",
-        "reason": "세력 매집단가(26,250) 대비 현재가(11,533.33)가 -56.1% 할인 구간 [VWAP_ESTIMATE: 2026-11-04~2026-11-13 매집기간 일봉 VWAP]",
-        "points": 2
       }
     ],
     "investor_class": "일반법인/기타",
@@ -139835,15 +139830,15 @@
     "insight": {
       "tier": "HIGH",
       "label": "지분공시",
-      "summary": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (5.18%) · 실제 보유주식수 증가(+309,382) 및 지분율 +5.18%p 확대 · 세력 매집단가(26,250) 대비 현재가(11,533.33)가 -56.1% 할인 구간 [VWAP_ESTIMATE: 2026-11-04~2026-11-13 매집기간 일봉 VWAP]",
-      "score": 7
+      "summary": "실제 주식 취득을 통한 최초 5% 이상 대량보유 진입 (5.18%) · 실제 보유주식수 증가(+309,382) 및 지분율 +5.18%p 확대",
+      "score": 5
     },
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001574",
-    "est_avg_price": 26250,
+    "est_avg_price": 8750,
     "current_price": 11533.3330078125,
-    "price_gap_pct": -56.1,
+    "price_gap_pct": 31.8,
     "price_source": "VWAP_ESTIMATE: 2026-11-04~2026-11-13 매집기간 일봉 VWAP",
     "hold_stock_rt": 5.18,
     "stk_rt_var": 5.18,
@@ -139856,26 +139851,26 @@
         "marketBaseDate": "2026-11-13",
         "elapsedDays": 30,
         "availTradingDays": 20,
-        "basePrice": 26800.0,
-        "cumReturn": -57.0,
+        "basePrice": 8933.3330078125,
+        "cumReturn": 29.1,
         "d5": 11.4,
-        "d20": -57.0,
+        "d20": 29.1,
         "d60": null,
         "maxRunup": 45.1,
-        "mdd": -58.8
+        "mdd": -2.8
       },
       "firstEntry": {
         "baseDate": "2026-11-13",
         "marketBaseDate": "2026-11-13",
         "elapsedDays": 30,
         "availTradingDays": 20,
-        "basePrice": 26800.0,
-        "cumReturn": -57.0,
+        "basePrice": 8933.3330078125,
+        "cumReturn": 29.1,
         "d5": 11.4,
-        "d20": -57.0,
+        "d20": 29.1,
         "d60": null,
         "maxRunup": 45.1,
-        "mdd": -58.8,
+        "mdd": -2.8,
         "isSameAsLatest": true
       }
     }

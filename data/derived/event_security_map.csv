@@ -4,7 +4,7 @@ KR_KIND_IPO_7a94ec521b66d5a584d72ad5cf9304a8fca23281,420610,B,76,IPO_INVESTOR,�
 KR_KIND_IPO_81bfec927fc30451d4700230ccffeb3194e205e4,452280,B,64,IPO_BUSINESS_RELATION,"한선엔지니어링: 국내 기업 가운데 블룸에너지향 '반복 공급' 단계에 올라 실적 기여도가 뚜렷한 주력 벤더로는 비나텍(126340), 코세스(089890), 서진시스템(178320), 티앤이코리아 (0053F0), 한선엔지니어링(452280) 등이 꼽힌다 | http://www.newsprime.co.kr/news/article.html?no=757177"
 KR_KIND_IPO_22b1edbb2ea1b2abd5cabf9e7c2316a8b6b2f247,005940,B,76,IPO_INVESTOR,"NH투자증권: 한화투자증권은 올해 페스카로 상장에 NH투자증권과 공동주관사로 참여했고, 한화플러스제6호스팩 의 코스닥 상장을 위한 예비심사를 지난달 청구했다 | https://www.etoday.co.kr/news/view/2535555"
 KR_KIND_IPO_832784cc1f6eb61b3b81a0e156cf38dcfca1b75e,054950,B,76,IPO_INVESTOR,제이브이엠: 참가 △ 인텔리빅스 - 오후 2시 회사에서 투자자 이해 증진과 기업가치 제고를 위한 IR 진행 △트리니티항공 - 오후 3시 서울에서 2026년 3분기 경영실적과 사업현황 설명 ■ 12월 8일(화) — 9건 △제이브이엠 | http://www.kjdaily.com/article.php?aid=1796519044694546276
-KR_KIND_IPO_5a3452ed7550c9d112a70cb1ad2e8756a6e4b71f,359410,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 영광
+KR_KIND_IPO_5a3452ed7550c9d112a70cb1ad2e8756a6e4b71f,005070,B,64,IPO_BUSINESS_RELATION,"코스모신소재: 허건우 대학원생은 ""지난해에 이어 2년 연속 장관상을 받게 돼 영광 스럽다""며 ""지도해 주신 교수님과 팀원들, 코스모신소재 관계자, 산학협력을 지원해 준 충청북도와 충주시에 감사드린다""고 말했다 | https://www.inews365.com/news/article.html?no=947739"
 KR_KIND_IPO_c36644468a48de410093c57ca68cf92dc10cdd85,000660,B,64,IPO_BUSINESS_RELATION,"SK하이닉스: 한국은 리벨리온·퓨리오사AI 등 팹리스 기업부터 삼성전자·SK하이닉스, 연결 기술 전문 기업인 파네시아·망고부스트, AI 소프트웨어 기업인 프렌들리AI· 래블업 까지 두루 갖췄지만 이를 고객이 바로 쓸 제품으로 묶는 | https://www.sedaily.com/article/20124559?ref=naver"
 KR_KIND_IPO_561e48a87092e0fc9bbbb7ded749dfef7c92f18b,0231Y0,B,76,IPO_INVESTOR,"신영스팩12호: 이 가운데 신영스팩12호, 우리투자제1호스팩, 아이엠스팩1호 등 스팩 3곳을 제외하면 일반기업의 신규상장 예비심사 청구는 20곳이다 | http://www.thevaluenews.co.kr/news/view.php?idx=201221"
 KR_KIND_IPO_6c60d4cd8f1e8f43bb8d389d838e1d66c0f4f357,323350,B,64,IPO_BUSINESS_RELATION,"다원넥스뷰: 다원넥스뷰는 반도체 패키징과 마이크로 접합 관련 장비를 공급하며, 아 이에스티 이는 반도체 장비와 관련 | https://www.pinpointnews.co.kr/news/articleView.html?idxno=509944"
@@ -2043,6 +2043,7 @@ KR_NEWS_FUTURE_a7dda88f211def3e9f8c6613ae10bbfb2795ab68,099430,A,100,DIRECT_MENT
 KR_NEWS_FUTURE_e4fa952f904a8fe104456571be4f8c0e80d4c97a,000830,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 삼성물산
 KR_NEWS_FUTURE_7939a2a6673eaaac057715a01aa59ac3a0b5157d,010130,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 고려아연
 KR_NEWS_FUTURE_cd7d8c593ed96c80875cd3001c33b6349816f78c,207940,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 삼성바이오로직스
+KR_NEWS_FUTURE_59397b3dbeceacac8c3c5a204906246667cb0a6b,000660,B,75,INDUSTRY_PEER,메모리 반도체 대표 경쟁/동조주
 KR_NEWS_FUTURE_9ae021b4588f95ca98f2f8c91eaf95947a465336,119830,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 아이텍
 KR_NEWS_FUTURE_a161cc892ea63ba344d5043f14b63d8a95e7b245,0004V0,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 엔비알모션
 KR_NEWS_FUTURE_fd1b060374d79eb6a34c2b45fd685c62e7e6cbc2,051600,THEME,50,NUCLEAR_MARKET_THEME,한전KPS: 공식 원전 프로젝트 시운전 유지보수 참여 이력이 있는 원전 테마 후보
@@ -2210,3 +2211,11 @@ KR_NEWS_FUTURE_91ab6ed78c2399f1d21178c1b9d518cdbdff808f,226950,THEME,35,CONTEXT_
 KR_NEWS_FUTURE_a3f4a67b8e827c55f46dfec41a280d0b15fe0b0f,047040,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 대우건설
 KR_NEWS_FUTURE_ea7f462ddb8da9ee2d2805604c09fa776db9f889,285130,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: SK케미칼
 KR_NEWS_FUTURE_6728c2dc7369e9b09e0d1b16ce0d95bad35376f1,020560,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 아시아나항공
+KR_NEWS_FUTURE_36648ac096863f2029b02dd07d7694188174519f,000500,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 가온전선
+KR_NEWS_FUTURE_b1ae8aa97e8fb8a6d6464c0db63208a013577bfc,000500,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 가온전선
+KR_NEWS_FUTURE_786e01f1a7be1cc2bffc4981e91d98a26b3dfd3e,062580,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 인산가
+KR_NEWS_FUTURE_db22887db3a390ba72e883cb9f75dfcb9b62e27b,402340,B,82,OWNERSHIP_LINK,SK하이닉스 공식 IR 주주구조에서 SK스퀘어 최대주주 관계 확인(현재 확인일 기준; 과거 백테스트에 소급하지 않음)
+KR_NEWS_FUTURE_1ad04f1e7d0ea89aea44e1361cf375a07fffaa28,034020,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 두산에너빌리티
+KR_NEWS_FUTURE_41a85ca5c43f6d5bb970129c2e6848947b2242ff,023960,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 에쓰씨엔지니어링
+KR_NEWS_FUTURE_276dcc002e37e0f0c17f38e6519c7357e37f1e7f,192820,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 코스맥스
+KR_NEWS_FUTURE_a1872757230bf199ce2032aeb38cca55293e4599,000660,B,75,INDUSTRY_PEER,메모리 반도체 대표 경쟁/동조주
