@@ -129,3 +129,35 @@
   }
 }
 ```
+
+### 3.4 일정 행의 선행 재료 (`leading`) — 2026-12-15
+
+`radar/{kr,us}_schedule.json`의 각 행에는 수급·임박도 근거가 붙습니다
+(`src/event_radar/leading_catalyst.py`). 자료가 없으면 `null`/`points: 0`이고
+추정값을 만들지 않습니다.
+
+```json
+"leading": {
+  "points": 17,
+  "signals": ["거래대금 2.5배(5일/60일) +7", "52주 하단 18% +3", "D-30 이내 촉매(D-17) +4"],
+  "turnover_ratio": 2.5,
+  "price_position": 0.18,
+  "ret20": 6.4,
+  "available": true
+}
+```
+
+| 가점 | 조건 |
+|---|---|
+| 거래대금 급증 | 5일 평균 ÷ 직전 60일 평균 3.0배 +10 / 2.0배 +7 / 1.5배 +4 (기준선 1억원 미만은 신호 없음) |
+| 바닥권 수급 | 52주 범위 위치 25% 이내 + 거래대금 1.2배 +6 (단독 +3) |
+| 촉매 임박 | D-7 이내 +6, D-30 이내 +4 |
+| 최근 30일 공시 | 수주·자사주 소각 +4~5, 취득·CB 콜옵션·실적·승인 +2~3 (최대 6) |
+
+합계 상한 +20이며 `impact_score`에 더해지고 `impact_breakdown`에 근거가 남습니다.
+부가 필드: `window_state`(`UPCOMING`/`IN_PROGRESS` — 시작일이 지난 '12월 중' 일정의
+D-Day를 0으로 두기 위해), `ticker_verified`(회사명↔티커 확인 결과, `false`면
+수급 신호를 붙이지 않음).
+
+날짜 정밀도 배수(`PRECISION_MULTIPLIER`): EXACT/WEEK 1.0, MONTH 0.95, QUARTER 0.8,
+HALF_YEAR 0.7, YEAR 0.6 — '연내·내년 상반기' 추정 일정을 고영향 목록 뒤로 보냅니다.
