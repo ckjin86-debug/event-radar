@@ -22,7 +22,19 @@ DART_EVENT_MAP = [
     ("의무보유", "LOCKUP_EXPIRY"),
     ("잠정실적", "EARNINGS"),
     ("영업실적", "EARNINGS"),
+    # 2026-12-15: 주가를 움직이는 선행 재료로 쓰이는 주요사항보고(공시)
+    # 단일판매·공급계약은 매출 대비 규모가 큰 수주를, 자기주식 취득·소각은
+    # 주주환원을, 콜옵션 행사는 전환 유도를 알리는 신호다.
+    ("단일판매", "CONTRACT"),
+    ("공급계약", "CONTRACT"),
+    ("자기주식취득", "SHARE_BUYBACK"),
+    ("자사주취득", "SHARE_BUYBACK"),
+    ("자기주식소각", "SHARE_CANCELLATION"),
+    ("주식소각", "SHARE_CANCELLATION"),
+    ("콜옵션", "CB_CALL_OPTION"),
 ]
+# 자기주식 처분은 물량 부담(오버행)이라 선행 재료로 쓰지 않는다.
+DART_NEGATIVE_KEYWORDS = ("자기주식처분", "자사주처분")
 
 DART_RIGHTS_ISSUE_DETAIL_URL = "https://opendart.fss.or.kr/api/piicDecsn.json"
 
@@ -60,6 +72,9 @@ class DartCollector:
     def _classify_event_type(self, title: str, details: str = "") -> Optional[str]:
         if self._is_convertible_listing(title, details):
             return "CONVERTIBLE_LISTING"
+        combined = f"{title} {details}"
+        if any(keyword in combined for keyword in DART_NEGATIVE_KEYWORDS):
+            return None
         for kw, ev_type in DART_EVENT_MAP:
             if kw in title:
                 return ev_type

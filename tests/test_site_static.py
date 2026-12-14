@@ -33,8 +33,23 @@ def test_no_secrets_in_site_directory():
     site_dir = Path("site")
     forbidden = ["api_key", "client_secret", "refresh_token", "password", "private_key"]
 
+    # site/data/event_details.json(약 70MB)처럼 큰 파일도 있다. 파일을 통째로
+    # 읽어 lower()를 또 만들면 메모리가 두 배로 들어 테스트가 MemoryError로
+    # 죽는다(2026-12-15 로컬 실측). 1MB씩 잘라 읽어 검사해도 결과는 같다.
+    chunk_size = 1 << 20
+    overlap = max(len(word) for word in forbidden) - 1
     for file_path in site_dir.rglob("*"):
-        if file_path.is_file():
-            content = file_path.read_text(encoding="utf-8", errors="ignore").lower()
-            for secret_word in forbidden:
-                assert secret_word not in content, f"Found secret word '{secret_word}' in public site file: {file_path}"
+        if not file_path.is_file():
+            continue
+        tail = ""
+        with file_path.open("r", encoding="utf-8", errors="ignore") as handle:
+            while True:
+                chunk = handle.read(chunk_size)
+                if not chunk:
+                    break
+                content = (tail + chunk).lower()
+                for secret_word in forbidden:
+                    assert secret_word not in content, (
+                        f"Found secret word '{secret_word}' in public site file: {file_path}"
+                    )
+                tail = chunk[-overlap:] if overlap > 0 else ""

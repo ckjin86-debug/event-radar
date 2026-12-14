@@ -29,6 +29,26 @@ event_types:
     category: "실적"
     country: ["KR", "US"]
     description: "분기/반기/연간 실적 공식 발표일"
+  CONTRACT:
+    name: "단일판매·공급계약(수주)"
+    category: "수주"
+    country: ["KR", "US"]
+    description: "DART 주요사항보고 단일판매·공급계약 체결 — 매출 대비 큰 수주는 주가 선행 재료"
+  SHARE_BUYBACK:
+    name: "자사주 취득 결정"
+    category: "주주환원"
+    country: ["KR"]
+    description: "DART 자기주식취득 결정 — 수급 유입·주주환원 신호"
+  SHARE_CANCELLATION:
+    name: "자사주 소각 결정"
+    category: "주주환원"
+    country: ["KR"]
+    description: "DART 자기주식 소각 결정 — 발행주식 감소로 주당가치 상승"
+  CB_CALL_OPTION:
+    name: "CB 콜옵션 행사"
+    category: "전환"
+    country: ["KR"]
+    description: "DART 전환사채 콜옵션 행사 — 전환 유도·오버행 해소 신호"
   FDA_APPROVAL:
     name: "FDA/PDUFA/주요임상"
     category: "FDA"

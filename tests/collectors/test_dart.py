@@ -184,3 +184,32 @@ def test_dart_collector_graceful_on_api_error(monkeypatch):
     # Should not raise exception, return empty list gracefully and log failure
     events = collector.collect(since=datetime(2026, 11, 1))
     assert events == []
+
+
+def test_dart_collector_maps_leading_material_disclosures(tmp_path):
+    """수주·자사주 취득/소각·CB 콜옵션을 선행 재료 유형으로 잡는다."""
+
+    fixture = tmp_path / "leading.json"
+    fixture.write_text(
+        '''{
+          "status": "000",
+          "list": [
+            {"corp_code":"00000001","corp_name":"가사","stock_code":"111111","report_nm":"[기재정정]주요사항보고서(단일판매ㆍ공급계약체결)","rcept_no":"11","rcept_dt":"20261215","details":"계약금액 500억"},
+            {"corp_code":"00000002","corp_name":"나사","stock_code":"222222","report_nm":"주요사항보고서(자기주식취득결정)","rcept_no":"12","rcept_dt":"20261215","details":""},
+            {"corp_code":"00000003","corp_name":"다사","stock_code":"333333","report_nm":"주요사항보고서(자기주식소각결정)","rcept_no":"13","rcept_dt":"20261215","details":""},
+            {"corp_code":"00000004","corp_name":"라사","stock_code":"444444","report_nm":"주요사항보고서(전환사채콜옵션행사)","rcept_no":"14","rcept_dt":"20261215","details":""},
+            {"corp_code":"00000005","corp_name":"마사","stock_code":"555555","report_nm":"주요사항보고서(자기주식처분결정)","rcept_no":"15","rcept_dt":"20261215","details":""}
+          ]
+        }''',
+        encoding="utf-8",
+    )
+
+    events = DartCollector(fixture_path=fixture).collect(since=datetime(2026, 12, 1))
+    kinds = {event.primary_ticker: event.event_type for event in events}
+
+    assert kinds["111111"] == "CONTRACT"
+    assert kinds["222222"] == "SHARE_BUYBACK"
+    assert kinds["333333"] == "SHARE_CANCELLATION"
+    assert kinds["444444"] == "CB_CALL_OPTION"
+    # 자기주식 처분은 물량 부담이라 선행 재료로 쓰지 않는다.
+    assert "555555" not in kinds

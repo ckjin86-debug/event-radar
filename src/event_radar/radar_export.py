@@ -32,8 +32,10 @@ from event_radar.collectors.news_future import (
     precision_policy,
 )
 from event_radar.five_pct_signals import classify_five_pct, sort_key
+from event_radar.leading_catalyst import LeadingMaterial, leading_material, recent_disclosures
 from event_radar.models import Event, EventSecurity
 from event_radar.price_plan import build_price_plan, load_config as load_plan_config
+from event_radar.prices.sanity import sanitize_history
 
 # 설계 §3-4(6) 촉매 가중.
 CATALYST_WEIGHTS = {
@@ -55,6 +57,9 @@ CATALYST_WEIGHTS = {
     "CAPEX": 1.5,
     "CAPEX_FINANCING": 1.5,
     "CONTRACT": 1.5,
+    "SHARE_BUYBACK": 4.0,
+    "SHARE_CANCELLATION": 4.5,
+    "CB_CALL_OPTION": 2.0,
     "PLANT_OPERATION": 1.5,
     "IPO_LISTING": 2.0,
     "BIOTECH_CONFERENCE": 3.0,
@@ -66,6 +71,19 @@ CATALYST_WEIGHTS = {
 NEGATIVE_CATALYSTS = {"RIGHTS_ISSUE", "CONVERTIBLE_LISTING", "LOCKUP_EXPIRY"}
 
 RELATION_MULTIPLIER = {"A": 1.0, "B": 0.9, "THEME": 0.7, "PROXY": 0.7}
+# 날짜 정밀도 — "연내", "내년 상반기" 같은 추정 일정은 고영향 목록에서 뒤로 밀린다
+# (2026-12-14: 국내 일정 410건 중 253건이 M&A 뉴스, 그 상당수가 분기·연간 추정일).
+PRECISION_MULTIPLIER = {
+    "EXACT_DATE": 1.0,
+    "WEEK": 1.0,
+    "MONTH": 0.95,
+    "QUARTER": 0.8,
+    "HALF_YEAR": 0.7,
+    "YEAR": 0.6,
+}
+# 선행 재료(수급) 조회 범위 — 네트워크/캐시 부담을 제한한다.
+LEADING_DDAY_WINDOW = 45
+LEADING_MAX_TICKERS = 80
 OFFICIAL_SOURCES = {
     "FED_FOMC", "FDA_ADVISORY", "KIND_IPO", "DART", "GAMES_CALENDAR", "SEC_8K",
     # 2026-12-13: 개최일이 공식 페이지로 확정된 일정
@@ -220,14 +238,18 @@ def _catalyst_impact(
     relation_grade: str,
     announced_at: date,
     today: date,
+    precision: Optional[str] = None,
 ) -> tuple[int, list[dict]]:
     weight = CATALYST_WEIGHTS.get(event_type, 1.0)
     confidence_multiplier = 1.0 if confidence == "CONFIRMED" else 0.85
     relation_multiplier = RELATION_MULTIPLIER.get(relation_grade, 0.6)
+    precision_multiplier = PRECISION_MULTIPLIER.get(str(precision or "").upper(), 1.0)
     age = max(0, (today - announced_at).days)
     freshness = 1.0 if age <= 3 else 0.9 if age <= 14 else 0.8 if age <= 30 else 0.7
     base = weight * 20
-    score = round(base * confidence_multiplier * relation_multiplier * freshness)
+    score = round(
+        base * confidence_multiplier * relation_multiplier * freshness * precision_multiplier
+    )
     breakdown = [
         {"factor": "촉매 가중", "points": round(base, 1), "note": event_type},
         {"factor": "확정도", "points": round(base * (confidence_multiplier - 1), 1),
@@ -237,6 +259,15 @@ def _catalyst_impact(
         {"factor": "신선도", "points": round(base * confidence_multiplier * relation_multiplier * (freshness - 1), 1),
          "note": f"발표 {age}일 전"},
     ]
+    if precision_multiplier != 1.0:
+        breakdown.append({
+            "factor": "날짜 정밀도",
+            "points": round(
+                base * confidence_multiplier * relation_multiplier * freshness
+                * (precision_multiplier - 1), 1
+            ),
+            "note": f"{precision} ×{precision_multiplier:g}",
+        })
     if event_type in NEGATIVE_CATALYSTS:
         breakdown.append({"factor": "방향성", "points": -10, "note": "물량 부담(오버행)"})
         score -= 10
@@ -249,10 +280,37 @@ def build_schedule_rows(
     today: date,
     known_companies: Optional[set[str]] = None,
     stats: Optional[dict] = None,
+    leading_provider: Optional[Any] = None,
 ) -> list[dict]:
-    """High-impact schedule rows for both markets (binding rules applied)."""
+    """High-impact schedule rows for both markets (binding rules applied).
+
+    ``leading_provider``(티커 → ``{"candles": [...], "recent": [...]}``)가
+    있으면 수급·임박도·최근 공시 가점을 ``impact_score``에 더한다. 자료가 없는
+    종목은 가점 없이 그대로 남긴다 — 추정값을 만들지 않는다.
+    """
     rows: list[dict] = []
     stats = stats if stats is not None else {}
+    leading_cache: dict[str, Optional[dict]] = {}
+
+    def _leading(ticker: str, d_day: int, company: str = "") -> Optional[LeadingMaterial]:
+        if not ticker or leading_provider is None:
+            return None
+        # 회사명↔티커 결속이 확인되지 않은 행은 수급 신호를 붙이지 않는다 —
+        # 다른 종목의 거래대금을 이 종목 근거로 쓰는 것이 더 나쁘다.
+        if ticker_matches_company(ticker, company) is False:
+            stats["leading_skipped_ticker"] = stats.get("leading_skipped_ticker", 0) + 1
+            return None
+        if ticker not in leading_cache:
+            try:
+                leading_cache[ticker] = leading_provider(ticker)
+            except Exception:  # 수급 조회 실패가 일정 목록을 멈추지 않게
+                leading_cache[ticker] = None
+        payload = leading_cache[ticker]
+        if not payload:
+            return None
+        return leading_material(
+            payload.get("candles"), d_day=d_day, recent_catalysts=payload.get("recent") or []
+        )
     for ev in events:
         if ev.event_type == "5PCT_OWNERSHIP" or ev.source_name in {"DART_5PCT", "SEC_13DG"}:
             continue
@@ -277,6 +335,12 @@ def build_schedule_rows(
         d_day = (window_start - today).days
         if window_end < today:
             continue
+        # 시작일이 지났어도 창이 살아 있으면(예: '12월 중') 지난 일정이 아니라
+        # 진행 중 일정이다. 표시 D-Day가 -14일처럼 뒤로 가면 정렬·필터가 깨진다.
+        window_state = "UPCOMING"
+        if d_day < 0:
+            d_day = 0
+            window_state = "IN_PROGRESS"
 
         if ev.source_name == "NEWS_FUTURE":
             if relation_grade not in {"A", "B"}:
@@ -326,19 +390,31 @@ def build_schedule_rows(
 
         policy = precision_policy(precision)
         impact, impact_breakdown = _catalyst_impact(
-            event_type, confidence, relation_grade, ev.announced_at.date(), today
+            event_type, confidence, relation_grade, ev.announced_at.date(), today,
+            precision=precision,
         )
+        leading = _leading(ticker, d_day, ev.primary_company or "")
+        if leading is not None and leading.points > 0:
+            impact = max(0, min(100, impact + leading.points))
+            impact_breakdown = list(impact_breakdown) + [{
+                "factor": "선행 재료(수급·임박도)",
+                "points": leading.points,
+                "note": " · ".join(leading.signals[:3]) or "수급 신호",
+            }]
+            stats["leading_boosted"] = stats.get("leading_boosted", 0) + 1
         rows.append({
             "event_id": ev.event_id,
             "market": ev.country,
             "ticker": ticker,
             "company": ev.primary_company,
+            "ticker_verified": ticker_matches_company(ticker, ev.primary_company or ""),
             "catalyst_class": event_type,
             "event_name": ev.event_name[:160],
             "event_date": ev.event_date.isoformat(),
             "window_start": window_start.isoformat(),
             "window_end": window_end.isoformat(),
             "d_day": d_day,
+            "window_state": window_state,
             "precision": precision,
             "actionable": policy["actionable"],
             "display_mode": policy["display_mode"],
@@ -350,6 +426,7 @@ def build_schedule_rows(
             "subject_binding": subject,
             "source_name": ev.source_name,
             "source_url": ev.source_url,
+            "leading": leading.as_dict() if leading is not None else None,
         })
     rows.sort(key=lambda row: (not row["actionable"], row["d_day"], -row["impact_score"]))
     return rows
@@ -406,6 +483,7 @@ def build_overlap_rows(
             "catalyst_date": catalyst.get("window_start"),
             "catalyst_d_day": catalyst["d_day"],
             "catalyst_impact": catalyst["impact_score"],
+            "catalyst_leading": catalyst.get("leading"),
             "catalyst_actionable": catalyst["actionable"],
             "catalyst_display_mode": catalyst["display_mode"],
             "confidence": catalyst["confidence"],
@@ -440,9 +518,63 @@ def _compact_plan(plan: Optional[dict]) -> Optional[dict]:
         "base": targets.get("BASE"),
         "rr_at_avg": rr.get("at_avg"),
         "rr_at_chase": rr.get("at_chase"),
+        "pullback_limit": (plan.get("pullback") or {}).get("limit"),
+        "pullback_gap_pct": (plan.get("pullback") or {}).get("gap_pct"),
+        "pullback_rr": (plan.get("pullback") or {}).get("rr"),
+        "pullback_basis": (plan.get("pullback") or {}).get("basis"),
+        "hard_basis": plan.get("hard_basis"),
         "price_asof": plan.get("price_asof"),
         "holding": plan.get("holding"),
     }
+
+
+def _build_leading_provider(events: list[Event], price_provider, today: date):
+    """티커 → {"candles", "recent"} 조회 함수. 상한을 넘으면 조회하지 않는다.
+
+    선행 재료(수급)는 네트워크/캐시 비용이 있으므로 가까운 일정(0~45일)이 있는
+    티커만, 최대 ``LEADING_MAX_TICKERS``개까지 본다. 나머지는 가점 없음.
+    """
+
+    if price_provider is None:
+        return None
+    recent = recent_disclosures(events, today)
+    near_tickers: list[str] = []
+    seen: set[str] = set()
+    for event in events:
+        if event.event_type == "5PCT_OWNERSHIP" or event.source_name in {"DART_5PCT", "SEC_13DG"}:
+            continue
+        if event.needs_review or event.status == "CANCELLED":
+            continue
+        window_start = event.window_start or event.event_date
+        if window_start is None:
+            continue
+        d_day = (window_start - today).days
+        if not (0 <= d_day <= LEADING_DDAY_WINDOW):
+            continue
+        ticker = (event.primary_ticker or "").strip()
+        if not ticker or ticker in seen or ticker.startswith("^"):
+            continue
+        seen.add(ticker)
+        near_tickers.append(ticker)
+    near_tickers = near_tickers[:LEADING_MAX_TICKERS]
+    start = today - timedelta(days=420)
+    cache: dict[str, Optional[dict]] = {}
+
+    def lookup(ticker: str) -> Optional[dict]:
+        if ticker not in cache:
+            candles: list[dict] = []
+            try:
+                frame = price_provider.history(ticker, start, today)
+            except Exception:
+                frame = None
+            if frame is not None and not getattr(frame, "empty", True):
+                clean, _ = sanitize_history(frame)
+                if not clean.empty:
+                    candles = clean.to_dict("records")
+            cache[ticker] = {"candles": candles, "recent": recent.get(ticker, [])}
+        return cache[ticker]
+
+    return lookup
 
 
 def _load_benchmark(price_provider, market: str, today: date):
@@ -570,6 +702,7 @@ def export_radar_data(
     price_provider=None,
     plan_config: Optional[dict] = None,
     plan_policy: str = "gated",
+    leading_enabled: bool = True,
 ) -> dict:
     """Write the market-split radar files and return their counts."""
     radar_dir = Path(output_dir) / "radar"
@@ -591,10 +724,12 @@ def export_radar_data(
     five_rows.sort(key=sort_key)
 
     schedule_stats: dict = {}
+    leading_provider = _build_leading_provider(events, price_provider, today) if leading_enabled else None
     schedule_rows = build_schedule_rows(
         schedule_events if schedule_events is not None else events,
         event_securities, today, known_companies=known_companies,
         stats=schedule_stats,
+        leading_provider=leading_provider,
     )
 
     meta: dict = {"generated_at": now_iso, "markets": {}}
@@ -757,6 +892,57 @@ def load_company_ticker_map(path: Optional[Path | str] = None) -> dict[str, str]
     if path is None:
         _COMPANY_TICKER_CACHE = mapping
     return mapping
+
+
+def ticker_matches_company(ticker: str, company: str) -> Optional[bool]:
+    """뉴스 회사명과 티커가 같은 회사를 가리키는지 확인.
+
+    뉴스 제목에서 뽑은 주체명이 다른 종목 티커에 붙는 경우가 있다(2026-12-15
+    실측: 'SK바이오팜' 일정 2건이 코오롱티슈진(950160)으로 결속되어 수급 신호가
+    엉뚱한 종목 데이터를 썼다). 상장사 목록에 티커가 없으면 ``None``(판단 불가),
+    있으면 이름 포함 관계로 본다.
+    """
+
+    ticker = (ticker or "").strip()
+    company = (company or "").strip()
+    if not ticker or not company:
+        return None
+    names = _company_names_by_ticker().get(ticker)
+    if not names:
+        return None
+    return any(name in company or company in name for name in names)
+
+
+_COMPANY_NAMES_CACHE: dict[str, list[str]] = {}
+
+
+def _company_names_by_ticker() -> dict[str, list[str]]:
+    """티커 → 상장사명 목록 (한 파일에서 한 번만 읽는다)."""
+
+    if _COMPANY_NAMES_CACHE:
+        return _COMPANY_NAMES_CACHE
+    candidates = [
+        Path("data/cache/listed_companies_kr.csv"),
+        Path(__file__).resolve().parents[2] / "data/cache/listed_companies_kr.csv",
+    ]
+    mapping: dict[str, list[str]] = {}
+    for candidate in candidates:
+        if not candidate.exists():
+            continue
+        try:
+            import csv
+            with candidate.open(encoding="utf-8") as handle:
+                for row in csv.DictReader(handle):
+                    ticker = (row.get("ticker") or "").strip()
+                    name = (row.get("company") or "").strip()
+                    if ticker and name:
+                        mapping.setdefault(ticker, []).append(name)
+        except OSError:
+            continue
+        if mapping:
+            break
+    _COMPANY_NAMES_CACHE.update(mapping)
+    return _COMPANY_NAMES_CACHE
 
 
 def limit_schedule_rows(rows: list[dict]) -> list[dict]:

@@ -56,6 +56,18 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "hard_atr_mult": 0.1,
         "pivot_confirm": 1,
         "pivot_min_atr": 1.0,
+        # 2026-12-14 백테스트: 구조 손절(피벗 − 0.1 ATR)은 한국 중소형주
+        # 일봉 변동성(ATR 5~9%)에서 하루 꼬리에 닿아 8건 중 7건 조기 청산.
+        # 평단 대비 최소 여유를 두고, 상한으로 폭락을 막는다(scripts/backtest_price_plan.py).
+        "hard_min_atr_mult": 2.0,
+        "hard_min_pct": 6.0,
+        "hard_max_pct": 15.0,
+    },
+    "pullback": {
+        "max_gap_pct": 7.0,
+        "min_rr": 2.0,
+        "require_above_ma20": True,
+        "price_tolerance_pct": 0.5,
     },
     "target": {"t1_window": 8, "base_cluster_tol_pct": 1.0},
     "holding": {"base": 10, "max": 20},
@@ -302,7 +314,24 @@ def _soft_stop(candles: list[dict], price: float, config: dict, market: str = "K
     return _round_step(min(lows), step), f"최근 {window}거래일 최저가"
 
 
-def _hard_stop(candles: list[dict], price: float, atr_value: float, config: dict, market: str = "KR") -> tuple[Optional[float], str]:
+def _hard_stop(
+    candles: list[dict],
+    price: float,
+    atr_value: float,
+    config: dict,
+    market: str = "KR",
+    reference: Optional[float] = None,
+) -> tuple[Optional[float], str]:
+    """구조 손절 + 변동성 하한/상한.
+
+    구조 손절은 그대로 "최근 피벗 저점 − 0.1×ATR"이다(bb-invest §59~72). 다만
+    한국 중소형주 일봉은 ATR이 5~9%라 피벗 바로 아래 손절선이 하루 꼬리에 닿는다
+    (2026-12-14 실측: 계획 8건 중 7건 손절 터치, 승률 12.5%). 그래서 평단
+    기준으로 ① 최소 여유(2×ATR 또는 6% 중 큰 값)를 확보하고 ② 최대 15%까지만
+    허용한다 — 얇은 노이즈에는 안 털리고 -30%대 폭락은 진입 전에 잘라낸다.
+    두 값은 `scripts/backtest_price_plan.py`의 손절 폭 스윕으로 정했다.
+    """
+
     stop_cfg = config["stop"]
     window = int(stop_cfg.get("hard_window") or 20)
     mult = float(stop_cfg.get("hard_atr_mult") or 0.1)
@@ -335,12 +364,65 @@ def _hard_stop(candles: list[dict], price: float, atr_value: float, config: dict
         note = f"피벗 저점 {_fmt_date(pivot[0])} {int(round(pivot[1])):,} − {mult:g}×ATR"
         if skipped > 0:
             note += f" (1 ATR 안쪽 피벗 {skipped}개 제외)"
+        level, note = _clamp_stop(level, note, price, atr_value, reference, config)
         return _round_step(level, step), note
     lows = [float(candle["low"]) for candle in candles[start:] if float(candle["low"]) > 0]
     if not lows:
         return None, "20일 저점 없음"
     level = min(lows) - mult * atr_value
-    return _round_step(level, step), f"최근 {window}거래일 최저가 − {mult:g}×ATR (피벗 미확인)"
+    level, note = _clamp_stop(
+        level, f"최근 {window}거래일 최저가 − {mult:g}×ATR (피벗 미확인)",
+        price, atr_value, reference, config,
+    )
+    return _round_step(level, step), note
+
+
+def _clamp_stop(
+    level: float,
+    note: str,
+    price: float,
+    atr_value: float,
+    reference: Optional[float],
+    config: dict,
+) -> tuple[float, str]:
+    """구조 손절을 평단 기준 하한/상한 안으로 당긴다.
+
+    * 하한: ``max(hard_min_atr_mult × ATR, 평단 × hard_min_pct%)`` — 노이즈에
+      닿지 않을 만큼 떨어뜨린다.
+    * 상한: ``평단 × hard_max_pct%`` — -30%대 손실을 구조적으로 막는다.
+
+    두 값이 0이면(테스트·패리티 모드) 구조 손절을 그대로 둔다.
+    """
+
+    stop_cfg = config.get("stop") or {}
+    ref = float(reference or price or 0)
+    if ref <= 0:
+        return level, note
+    min_atr = float(stop_cfg.get("hard_min_atr_mult") or 0)
+    min_pct = float(stop_cfg.get("hard_min_pct") or 0)
+    max_pct = float(stop_cfg.get("hard_max_pct") or 0)
+    floor_gap = 0.0
+    if min_atr > 0 and atr_value:
+        floor_gap = min_atr * atr_value
+    floor_gap = max(floor_gap, ref * min_pct / 100)
+    cap_gap = ref * max_pct / 100 if max_pct > 0 else None
+
+    distance = ref - level
+    if distance <= 0:
+        distance = 0.0
+    adjusted = distance
+    reasons: list[str] = []
+    if floor_gap > 0 and adjusted < floor_gap:
+        adjusted = floor_gap
+        reasons.append(f"최소 여유 {min_atr:g}×ATR·{min_pct:g}% 적용")
+    if cap_gap is not None and adjusted > cap_gap:
+        adjusted = cap_gap
+        reasons.append(f"최대 -{max_pct:g}% 상한 적용")
+    if not reasons:
+        return level, note
+    new_level = ref - adjusted
+    suffix = " · ".join(reasons)
+    return new_level, f"{note} → 평단 {int(round(ref)):,} 기준 {suffix}"
 
 
 def _resistance_candidates(
@@ -593,6 +675,67 @@ def _rr(base: Optional[float], level: Optional[float], stop: Optional[float]) ->
     return round((base - level) / risk, 2)
 
 
+def _pullback_plan(
+    *,
+    price: float,
+    chase_limit: float,
+    hard_stop: float,
+    base_price: float,
+    first_entry: float,
+    atr_value: Optional[float],
+    ma20: Optional[float],
+    config: dict,
+) -> Optional[dict]:
+    """눌림 지정가 후보 — "지금 살 수 없다면 어느 가격까지 기다릴 것인가".
+
+    지지 기반 1차 진입가가 현재가와 사실상 같으면(0.3 ATR 이내라 1차 분할을
+    생략한 경우) 되돌림 목표가 없다. 그때는 **추격 상한**(R/R = k가 되는 최고
+    가격)을 눌림 지정가로 준다 — 지금 사면 R/R이 무너지는 자리에서도 "이 가격
+    까지 오면 사라"가 성립한다. 지정가 매수는 실행가가 추격 상한 이하이므로
+    bb-invest의 Chase Limit 원칙과 충돌하지 않는다.
+    """
+
+    cfg = config.get("pullback") or {}
+    tol = float(cfg.get("price_tolerance_pct") or 0.5)
+    # 실행가는 R/R = k 이상이되는 가장 높은 가격(추격 상한)을 넘지 못한다.
+    # 지지 기반 1차 진입가가 그보다 위라면(손익비 미달) 지정가는 추격 상한로 내린다.
+    if chase_limit <= first_entry:
+        limit, kind = chase_limit, "chase"
+    else:
+        limit, kind = first_entry, "entry"
+    if limit < price * (1 - tol / 100):
+        pass
+    else:
+        # 현재가가 이미 지정가 수준이다 → 지금 매수 게이트가 맡는다.
+        return None
+    if limit <= 0 or limit >= price:
+        return None
+    gap_pct = round((price / limit - 1) * 100, 2)
+    rr_limit = _rr(base_price, limit, hard_stop)
+    above_ma20 = (ma20 is None) or (price >= ma20)
+    if ma20 is not None and bool(cfg.get("require_above_ma20", True)) and not above_ma20:
+        trend_note = "MA20 아래 — 하락 추세에선 눌림 대기 보류"
+    else:
+        trend_note = None
+    atr_gap = (
+        round((price - limit) / atr_value, 2)
+        if atr_value and atr_value > 0 else None
+    )
+    where = "1차 진입가" if kind == "entry" else "추격 상한"
+    return {
+        "limit": limit,
+        "kind": kind,
+        "gap_pct": gap_pct,
+        "atr_gap": atr_gap,
+        "rr": rr_limit,
+        "basis": f"{where} {limit:,.0f}까지 {gap_pct:.1f}% 눌림 지정가",
+        "max_gap_pct": float(cfg.get("max_gap_pct") or 7.0),
+        "min_rr": float(cfg.get("min_rr") or 2.0),
+        "trend_ok": above_ma20,
+        "trend_note": trend_note,
+    }
+
+
 # ──────────────────────────────────────────────────────────────
 # 메인
 # ──────────────────────────────────────────────────────────────
@@ -605,22 +748,61 @@ def decide_action(
     support_count: int,
     first_entry: float,
     t1: Optional[float] = None,
+    pullback: Optional[dict] = None,
 ) -> tuple[str, str]:
-    """행동 판정 게이트(설계 §7-2 gate) — 순서가 곧 우선순위다."""
+    """행동 판정 게이트(설계 §7-2 gate) — 순서가 곧 우선순위다.
+
+    ``pullback``은 ``build_price_plan``이 넘기는 눌림 지정가 정보
+    (``limit``·``gap_pct``·``rr``·``max_gap_pct``·``min_rr``·``kind``)다.
+    현재가가 추격 상한을 넘어 R/R이 무너지는 자리에서는 "지금 매수" 대신
+    **눌림 지정가 대기**를 고른다 — 상한까지 되돌림이 현실적(기본 7%)이고 그
+    가격의 R/R이 2 이상일 때만 행동으로 인정한다(2026-12-15 백테스트: 계획 81건
+    중 지정가 체결 78건, 되돌림 폭 7% 이내에서 기대값이 가장 좋았다).
+    """
 
     if price < hard_stop:
         return "PASS", "현재가가 Hard Stop 아래 — 구조 붕괴"
     if support_count < 2:
         return "WAIT", "지지 근거 1개뿐 — 2근거 중첩 원칙"
-    if price > chase_limit:
+    if price <= chase_limit:
+        if rr_at_avg is not None and rr_at_avg < 1:
+            return "PASS", f"R/R {rr_at_avg:.2f} < 1"
+        if price <= first_entry * 1.005:
+            return "BUY_NOW", "현재가가 1차 진입가 이내"
+        if t1 is not None and price > t1:
+            return "BUY_ON_BREAKOUT", "1차 목표 돌파 후 추격 한도 이내"
+        info = pullback or {}
+        max_gap = float(info.get("max_gap_pct") or 7.0)
+        gap = round((price / first_entry - 1) * 100, 2) if first_entry > 0 else None
+        if gap is None or gap <= max_gap:
+            return "BUY_ON_PULLBACK", f"1차 진입 {first_entry:,.0f} 되돌림 대기"
+        return "WAIT", (
+            f"1차 진입가가 {gap:.1f}% 아래 — 눌림 대기 폭({max_gap:g}%) 초과"
+        )
+
+    info = pullback or {}
+    limit = info.get("limit")
+    gap_pct = info.get("gap_pct")
+    rr_limit = info.get("rr")
+    max_gap = float(info.get("max_gap_pct") or 7.0)
+    min_rr = float(info.get("min_rr") or 2.0)
+    if limit and gap_pct is not None and gap_pct <= max_gap and info.get("trend_ok", True):
+        if rr_limit is not None and rr_limit >= min_rr:
+            where = "추격 상한" if info.get("kind") == "chase" else "1차 진입"
+            return (
+                "BUY_ON_PULLBACK",
+                f"현재가 {price:,.0f} > Chase {chase_limit:,.0f} — "
+                f"{where} {limit:,.0f}까지 {gap_pct:.1f}% 눌림 지정가 대기(R/R {rr_limit:.2f})",
+            )
+        return "WAIT", (
+            f"눌림가 {limit:,.0f} R/R {rr_limit:.2f} < {min_rr:g} — 손익비 부족"
+            if rr_limit is not None else f"눌림가 {limit:,.0f} R/R 미산출"
+        )
+    if gap_pct is None:
         return "WAIT", f"현재가 {price:,.0f} > Chase {chase_limit:,.0f}"
-    if rr_at_avg is not None and rr_at_avg < 1:
-        return "PASS", f"R/R {rr_at_avg:.2f} < 1"
-    if price <= first_entry * 1.005:
-        return "BUY_NOW", "현재가가 1차 진입가 이내"
-    if t1 is not None and price > t1:
-        return "BUY_ON_BREAKOUT", "1차 목표 돌파 후 추격 한도 이내"
-    return "BUY_ON_PULLBACK", f"1차 진입 {first_entry:,.0f} 되돌림 대기"
+    if info.get("trend_ok") is False:
+        return "WAIT", str(info.get("trend_note") or "추세 미확인 — 눌림 대기 보류")
+    return "WAIT", f"추격 상한보다 {gap_pct:.1f}% 위 — 눌림 대기 폭({max_gap:g}%) 초과"
 
 
 def build_price_plan(
@@ -731,20 +913,31 @@ def build_price_plan(
         )
 
     soft_stop, soft_basis = _soft_stop(candles, price, config, market)
-    hard_stop, hard_basis = _hard_stop(candles, price, atr_value, config, market)
     t1, base, target_warnings = _targets(candles, indicators, config, market)
     notes.extend([warning for warning in target_warnings if warning not in notes])
 
-    if hard_stop is None:
-        return PlanResult(plan=None, reason="Hard Stop 산출 불가(저점 데이터 없음)",
-                          indicators=indicators, data_notes=notes)
-    if soft_stop is not None and soft_stop <= hard_stop:
-        notes.append("Soft Stop이 Hard Stop 아래 — Soft 미설정")
-        soft_stop = None
-
-    # 손절선 아래에서 추가 진입하는 계획은 계획이 아니다.
-    below_stop = [entry for entry in entries if entry["price"] <= hard_stop]
-    if below_stop:
+    # 손절선 아래에서 추가 진입하는 계획은 아니다. Hard Stop은 평단 기준으로
+    # 하한/상한이 걸리므로, 평단 → 손절 → 진입 필터 → 평단 순으로 한두 번만
+    # 맞춰 수렴시킨다(수렴하지 않는 입력은 없다: 필터는 '손절 위'만 남긴다).
+    hard_stop: Optional[float] = None
+    hard_basis: str = ""
+    avg_entry = 0.0
+    for _ in range(3):
+        if len(entries) == 1:
+            entries[0]["weight"] = 1.0
+        weight_sum = sum(entry["weight"] for entry in entries) or 1.0
+        avg_entry = round(
+            sum(entry["price"] * entry["weight"] for entry in entries) / weight_sum, 2
+        )
+        hard_stop, hard_basis = _hard_stop(
+            candles, price, atr_value, config, market, reference=avg_entry
+        )
+        if hard_stop is None:
+            return PlanResult(plan=None, reason="Hard Stop 산출 불가(저점 데이터 없음)",
+                              indicators=indicators, data_notes=notes)
+        below_stop = [entry for entry in entries if entry["price"] <= hard_stop]
+        if not below_stop:
+            break
         entries = [entry for entry in entries if entry["price"] > hard_stop]
         notes.append(f"Hard Stop 아래 진입 후보 {len(below_stop)}개 제외")
         if not entries:
@@ -754,10 +947,9 @@ def build_price_plan(
                 indicators=indicators,
                 data_notes=notes,
             )
-    if len(entries) == 1:
-        entries[0]["weight"] = 1.0
-    weight_sum = sum(entry["weight"] for entry in entries) or 1.0
-    avg_entry = round(sum(entry["price"] * entry["weight"] for entry in entries) / weight_sum, 2)
+    if soft_stop is not None and soft_stop <= hard_stop:
+        notes.append("Soft Stop이 Hard Stop 아래 — Soft 미설정")
+        soft_stop = None
 
     if base is None:
         return PlanResult(
@@ -797,6 +989,17 @@ def build_price_plan(
         config=config,
     )
 
+    pullback = _pullback_plan(
+        price=price,
+        chase_limit=chase_limit,
+        hard_stop=hard_stop,
+        base_price=base["price"],
+        first_entry=entries[0]["price"],
+        atr_value=atr_value,
+        ma20=indicators.ma.get("20"),
+        config=config,
+    )
+
     action, action_basis = decide_action(
         price=price,
         chase_limit=chase_limit,
@@ -805,6 +1008,7 @@ def build_price_plan(
         support_count=support_count,
         first_entry=entries[0]["price"],
         t1=t1["price"] if t1 else None,
+        pullback=pullback,
     )
 
     if t1 and price > t1["price"]:
@@ -860,6 +1064,7 @@ def build_price_plan(
         "avg_entry": avg_entry,
         "chase_limit": chase_limit,
         "chase_basis": f"R/R ≥ {k:g} 해 (Base {base['price']:,.0f}, Hard {hard_stop:,.0f})",
+        "pullback": pullback,
         "soft_stop": soft_stop,
         "soft_basis": soft_basis,
         "hard_stop": hard_stop,

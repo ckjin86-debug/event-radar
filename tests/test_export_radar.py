@@ -185,3 +185,62 @@ def test_radar_payload_has_disclaimer_and_counts(tmp_path):
     meta = data["meta.json"]
     assert "추천이 아니" in meta["disclaimer"]
     assert meta["markets"]["KR"]["five_pct"]["high_impact"] == 1
+
+
+def _schedule_event(event_id, *, ticker="123456", days_ahead=5, event_type="CLINICAL_RESULT",
+                    source="CT_GOV", precision="EXACT_DATE"):
+    when = date(2026, 12, 10) + timedelta(days=days_ahead)
+    return _event(
+        event_id, event_type, source=source, event_date=when,
+        company="테스트바이오", ticker=ticker, date_precision=precision,
+        evidence="임상 3상 결과 발표",
+    )
+
+
+def _schedule_rows(events, *, provider=None, today=date(2026, 12, 10)):
+    from event_radar.radar_export import build_schedule_rows
+
+    securities = {ev.event_id: [EventSecurity(
+        event_id=ev.event_id, ticker=ev.primary_ticker, relation_grade="A",
+        relation_score=90, relation_type="DIRECT", evidence_text="공식 일정",
+    )] for ev in events}
+    return build_schedule_rows(
+        events, securities, today, stats={}, leading_provider=provider
+    )
+
+
+def test_schedule_row_carries_leading_material_bonus():
+    """수급이 확인된 종목은 impact_score에 선행 재료 가점이 더해진다."""
+    from event_radar.leading_catalyst import leading_material
+
+    base_rows = _schedule_rows([_schedule_event("e1")])
+    boosted = _schedule_rows([_schedule_event("e1")], provider=lambda ticker: {
+        "candles": None,
+        "recent": [
+            {"event_type": "SHARE_CANCELLATION", "label": "자기주식소각결정", "days_ago": 2},
+            {"event_type": "CONTRACT", "label": "단일판매·공급계약", "days_ago": 4},
+        ],
+    })
+    assert base_rows[0]["leading"] is None
+    assert boosted[0]["leading"]["points"] > 0
+    assert boosted[0]["impact_score"] > base_rows[0]["impact_score"]
+    factors = [item["factor"] for item in boosted[0]["impact_breakdown"]]
+    assert "선행 재료(수급·임박도)" in factors
+    # 구체 근거가 같이 남는다
+    assert any("최근 30일 공시" in signal for signal in boosted[0]["leading"]["signals"])
+
+
+def test_schedule_row_leading_provider_failure_is_graceful():
+    def boom(ticker):
+        raise RuntimeError("price down")
+
+    rows = _schedule_rows([_schedule_event("e1")], provider=boom)
+    assert rows and rows[0]["leading"] is None
+
+
+def test_vague_precision_lowers_impact_score():
+    """'내년 상반기' 같은 추정 일정은 같은 촉매라도 점수가 낮다."""
+    exact = _schedule_rows([_schedule_event("e1", precision="EXACT_DATE")])[0]
+    half = _schedule_rows([_schedule_event("e1", precision="HALF_YEAR")])[0]
+    assert exact["impact_score"] > half["impact_score"]
+    assert any(item["factor"] == "날짜 정밀도" for item in half["impact_breakdown"])
