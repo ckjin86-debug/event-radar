@@ -355,6 +355,39 @@ def test_collect_never_raises_and_logs_failure(tmp_path, monkeypatch):
     assert "boom" in calls[-1].error_message
 
 
+def test_rcept_dt_is_normalized_to_iso_including_legacy_rows(tmp_path):
+    derived = tmp_path / "derived"
+    derived.mkdir(parents=True)
+    (derived / "dart_insider_trades.csv").write_text(
+        "rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,"
+        "main_shareholder,shares_after,shares_delta,rate_after,rate_delta,direction,"
+        "report_nm,source_url\n"
+        "20261101000001,20261101,00999999,옛기업,111111,김옛,,\"\",\\\\,0,0,\"\",UNKNOWN,,\n",
+        encoding="utf-8",
+    )
+    session = FakeSession(
+        list_payloads={
+            "D002": {
+                "status": "000",
+                "list": [
+                    _list_row("00100001", "임원ㆍ주요주주특정증권등소유상황보고서", "20261212000011", "20261212"),
+                ],
+            }
+        },
+        elestock_payloads={"00100001": _elestock("00100001", [
+            ("20261212000011", "2026-12-12", "홍길동", "등기임원", "대표이사", "+12,000", "+0.31"),
+        ])},
+    )
+
+    _collector(tmp_path, session).collect(since=NOW.replace(day=8))
+
+    rows = _read_csv(tmp_path / "derived" / "dart_insider_trades.csv")
+    assert {row["rcept_no"]: row["rcept_dt"] for row in rows} == {
+        "20261212000011": "2026-12-12",
+        "20261101000001": "2026-11-01",
+    }
+
+
 def test_fixture_mode_runs_without_network(tmp_path):
     fixture = tmp_path / "insider_fixture.json"
     fixture.write_text(

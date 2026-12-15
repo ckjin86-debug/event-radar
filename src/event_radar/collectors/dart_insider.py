@@ -118,6 +118,14 @@ def _parse_rcept_dt(value: Any, fallback: datetime) -> datetime:
         return fallback
 
 
+def _iso_date(value: Any) -> str:
+    """접수일자를 ``YYYY-MM-DD`` 로 통일 (elestock 은 ISO, list 는 YYYYMMDD)."""
+    parsed = _parse_rcept_dt(value, datetime.min)
+    if parsed == datetime.min:
+        return _text(value)
+    return parsed.date().isoformat()
+
+
 def classify_treasury_action(report_nm: str) -> str:
     """자기주식 공시 제목 → 취득/신탁/소각/처분 구분 (추정 없이 제목만 본다)."""
     title = str(report_nm or "").replace(" ", "")
@@ -286,8 +294,8 @@ class DartInsiderCollector:
         return {
             "rcept_no": rcept_no,
             # elestock 상세의 접수일자가 그 보고서의 사실값이다(발견 행의 날짜는
-            # 그 회사의 최근 공시일 수 있다).
-            "rcept_dt": _text(detail.get("rcept_dt")) or _text(list_row.get("rcept_dt")),
+            # 그 회사의 최근 공시일 수 있다). 형식은 YYYY-MM-DD 로 통일.
+            "rcept_dt": _iso_date(_text(detail.get("rcept_dt")) or _text(list_row.get("rcept_dt"))),
             "corp_code": _text(list_row.get("corp_code")) or _text(detail.get("corp_code")),
             "corp_name": _text(list_row.get("corp_name")) or _text(detail.get("corp_name")),
             "stock_code": _text(list_row.get("stock_code")),
@@ -310,7 +318,7 @@ class DartInsiderCollector:
         rcept_no = _text(list_row.get("rcept_no"))
         return {
             "rcept_no": rcept_no,
-            "rcept_dt": _text(list_row.get("rcept_dt")),
+            "rcept_dt": _iso_date(_text(list_row.get("rcept_dt"))),
             "corp_code": _text(list_row.get("corp_code")),
             "corp_name": _text(list_row.get("corp_name")),
             "stock_code": _text(list_row.get("stock_code")),
@@ -350,7 +358,14 @@ class DartInsiderCollector:
                 continue
             merged = dict(existing.get(key) or {})
             merged.update({field: row.get(field, "") for field in fields})
+            if "rcept_dt" in fields:
+                merged["rcept_dt"] = _iso_date(merged.get("rcept_dt"))
             existing[key] = merged
+
+        # 파일 전체의 접수일자 형식을 통일 (이전 실행이 YYYYMMDD 로 남겼어도).
+        if "rcept_dt" in fields:
+            for row in existing.values():
+                row["rcept_dt"] = _iso_date(row.get("rcept_dt"))
 
         ordered = sorted(
             existing.values(),
