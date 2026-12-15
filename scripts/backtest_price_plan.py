@@ -160,15 +160,18 @@ def _exit_price(candle: dict, stop: float) -> float:
     return min(stop, open_price) if open_price > 0 else stop
 
 
-def _action_trade(plan: dict, forward: list[dict], base_close: float, horizon: int, limit_days: int) -> dict:
+def _action_trade(plan: dict, forward: list[dict], base_close: float, horizon: int, limit_days: int,
+                  *, policy: Optional[dict] = None) -> dict:
     """계획이 권한 행동을 그대로 실행했을 때의 손익.
 
     BUY_NOW → 종가 진입 / BUY_ON_PULLBACK → 추천 지정가 대기 / 그 외 → 거래 없음.
     """
 
+
     action = plan.get("action")
     if action == "BUY_NOW":
-        trade = _hold_trade(forward, base_close, plan.get("hard_stop"), horizon)
+        trade = _hold_trade(forward, base_close, plan.get("hard_stop"), horizon,
+                            policy=policy, atr=plan.get("atr14"))
         trade["entry"] = base_close
         return trade
     if action == "BUY_ON_PULLBACK":
@@ -176,7 +179,8 @@ def _action_trade(plan: dict, forward: list[dict], base_close: float, horizon: i
         limit = info.get("limit")
         if not limit:
             return {"return_pct": None, "exit": "NO_LIMIT", "days": 0}
-        trade = _limit_trade(forward, float(limit), plan.get("hard_stop"), horizon, limit_days)
+        trade = _limit_trade(forward, float(limit), plan.get("hard_stop"), horizon, limit_days,
+                             policy=policy, atr=plan.get("atr14"))
         trade["entry"] = float(limit)
         return trade
     return {"return_pct": None, "exit": "NO_TRADE", "days": 0}
@@ -187,18 +191,56 @@ def _hold_trade(
     entry: float,
     stop: Optional[float],
     horizon: int,
+    *,
+    policy: Optional[dict] = None,
+    atr: Optional[float] = None,
 ) -> dict:
-    """진입가 → D+20 종가, 도중 저가가 손절가에 닿으면 청산."""
+    """진입가 → D+20 종가, 도중 손절선에 닿으면 청산.
 
+    ``policy``는 손절 판정 방식이다(config ``stop.judge``·``stop.close_tail_atr``).
+    * ``intrabar`` — 장중 저가가 손절선에 닿으면 그 가격에 청산(기존 규칙).
+    * ``close`` — 종가가 손절선 아래로 **마감**해야 청산. 장중 꼬리만 닿은 날은
+      팔지 않고, 저가가 ``손절선 - tail_atr×ATR`` 아래로 더 빠지면 그때는 장중
+      청산한다(갭하락·폭락 꼬리 보호). 2026-12-15 비교: 승률 48.8%→53.6%,
+      중간값 -0.69%→+0.53%, 손절률 38%→27%, 최악 -24.1% 유지.
+    """
+
+    policy = policy or {}
+    mode = str(policy.get("mode") or "intrabar").lower()
+    tail_atr = float(policy.get("tail_atr") or 0)
+    tail = stop - tail_atr * atr if (stop is not None and mode == "close"
+                                     and tail_atr and atr) else None
     path = forward[:horizon]
+    touched = False
+    close_broke = False
     for offset, candle in enumerate(path, start=1):
-        kicker = float(candle["low"])
-        if stop is not None and kicker <= stop:
-            price = _exit_price(candle, stop)
+        low = float(candle["low"])
+        if stop is None:
+            continue
+        if low <= stop:
+            touched = True
+        if mode != "close":
+            if low <= stop:
+                price = _exit_price(candle, stop)
+                return {
+                    "return_pct": round((price / entry - 1) * 100, 2),
+                    "exit": "STOP", "days": offset, "judge": "intrabar",
+                    "touched": True, "close_broke": float(candle["close"]) <= stop,
+                }
+            continue
+        if tail is not None and low <= tail:
+            price = _exit_price(candle, tail)
             return {
                 "return_pct": round((price / entry - 1) * 100, 2),
-                "exit": "STOP",
-                "days": offset,
+                "exit": "STOP", "days": offset, "judge": "tail",
+                "touched": True, "close_broke": float(candle["close"]) <= stop,
+            }
+        if float(candle["close"]) <= stop:
+            close_broke = True
+            return {
+                "return_pct": round((float(candle["close"]) / entry - 1) * 100, 2),
+                "exit": "STOP", "days": offset, "judge": "close",
+                "touched": True, "close_broke": True,
             }
     if not path:
         return {"return_pct": None, "exit": "NO_DATA", "days": 0}
@@ -207,6 +249,8 @@ def _hold_trade(
         "return_pct": round((close / entry - 1) * 100, 2),
         "exit": "TIME",
         "days": len(path),
+        "touched": touched,
+        "close_broke": close_broke,
     }
 
 
@@ -216,6 +260,9 @@ def _limit_trade(
     stop: Optional[float],
     horizon: int,
     limit_days: int,
+    *,
+    policy: Optional[dict] = None,
+    atr: Optional[float] = None,
 ) -> dict:
     """1차 진입가 지정가 체결 후 관리. 체결 없으면 NO_FILL."""
 
@@ -234,7 +281,8 @@ def _limit_trade(
     remaining = horizon - fill_index
     if remaining <= 0:
         return {"return_pct": None, "exit": "NO_DATA", "days": 0}
-    trade = _hold_trade(forward[fill_index:], fill_price, stop, remaining)
+    trade = _hold_trade(forward[fill_index:], fill_price, stop, remaining,
+                        policy=policy, atr=atr)
     trade["fill_day"] = fill_index
     return trade
 
@@ -295,7 +343,9 @@ def evaluate(
     label: str,
     horizon: int = 20,
     limit_days: int = 10,
+    stop_policy: Optional[dict] = None,
 ) -> Evaluation:
+    policy = stop_policy or stop_policy_from_config(config)
     hold_returns: list[float] = []
     limit_returns: list[float] = []
     action_returns: list[float] = []
@@ -332,12 +382,15 @@ def evaluate(
         stop = plan.get("hard_stop")
         first_entry = float(plan["entries"][0]["price"])
 
-        hold = _hold_trade(forward, base_close, stop, horizon)
-        limit = _limit_trade(forward, first_entry, stop, horizon, limit_days)
-        acted = _action_trade(plan, forward, base_close, horizon, limit_days)
+        hold = _hold_trade(forward, base_close, stop, horizon, policy=policy,
+                           atr=plan.get("atr14"))
+        limit = _limit_trade(forward, first_entry, stop, horizon, limit_days,
+                             policy=policy, atr=plan.get("atr14"))
+        acted = _action_trade(plan, forward, base_close, horizon, limit_days, policy=policy)
         chase_price = float(plan.get("chase_limit") or 0)
         chase_trade = (
-            _limit_trade(forward, chase_price, stop, horizon, limit_days)
+            _limit_trade(forward, chase_price, stop, horizon, limit_days,
+                         policy=policy, atr=plan.get("atr14"))
             if 0 < chase_price < base_close else
             {"return_pct": None, "exit": "NO_LEVEL", "days": 0}
         )
@@ -374,6 +427,7 @@ def evaluate(
             "pullback_limit": (plan.get("pullback") or {}).get("limit"),
             "pullback_gap": (plan.get("pullback") or {}).get("gap_pct"),
             "pullback_kind": (plan.get("pullback") or {}).get("kind"),
+            "chase_guard": plan.get("chase_guard"),
             "chase_gap_pct": round((plan["price"] / chase_price - 1) * 100, 2) if chase_price else None,
             "chase_trade": chase_trade,
             "hold": hold,
@@ -397,6 +451,12 @@ def evaluate(
     hold_stats = _metrics(hold_returns)
     hold_stops = sum(1 for p in plans if (p.get("hold") or {}).get("exit") == "STOP")
     hold_stats["stop_hits"] = hold_stops
+    hold_stats["stop_rate"] = round(hold_stops / len(hold_returns) * 100, 1) if hold_returns else None
+    hold_stats["touch_only"] = sum(
+        1 for p in plans
+        if (p.get("hold") or {}).get("touched") and (p.get("hold") or {}).get("exit") != "STOP"
+    )
+    hold_stats["close_broke"] = sum(1 for p in plans if (p.get("hold") or {}).get("close_broke"))
     limit_stats = _metrics(limit_returns)
     limit_stats["no_fill"] = sum(
         1 for p in plans if (p.get("limit") or {}).get("exit") == "NO_FILL"
@@ -484,7 +544,8 @@ def sweep(
                 distance = max(mult * atr_value, entry * floor_pct / 100)
                 distance = min(distance, entry * cap_pct / 100)
                 stop = entry - distance
-            trade = _hold_trade(forward, entry, stop, horizon)
+            trade = _hold_trade(forward, entry, stop, horizon,
+                                policy=stop_policy_from_config(config))
             if trade["return_pct"] is None:
                 continue
             returns.append(trade["return_pct"])
@@ -496,6 +557,87 @@ def sweep(
         stats["stop_rate"] = round(stops / len(returns) * 100, 1) if returns else None
         rows.append(stats)
     return rows
+
+
+def _merge(base: dict, override: dict) -> dict:
+    out = dict(base)
+    for key, value in (override or {}).items():
+        if isinstance(value, dict) and isinstance(out.get(key), dict):
+            out[key] = _merge(out[key], value)
+        else:
+            out[key] = value
+    return out
+
+
+def stop_policy_from_config(config: dict) -> dict:
+    """`stop.judge`·`stop.close_tail_atr` → 청산 판정 정책."""
+
+    stop_cfg = config.get("stop") or {}
+    return {
+        "mode": str(stop_cfg.get("judge") or "intrabar").lower(),
+        "tail_atr": float(stop_cfg.get("close_tail_atr") or 0),
+    }
+
+
+# 2026-12-15 개선 전후 비교 시나리오 — 하나로 쌓아 올린다.
+COMPARE_VARIANTS: tuple[tuple[str, dict], ...] = (
+    ("① 수정 전(12-15 문서)", {
+        "pullback": {"require_above_ma20": True},
+        "chase_guard": {"enabled": False},
+        "stop": {"judge": "intrabar"},
+    }),
+    ("② ＋눌림 게이트 수정", {
+        "pullback": {"require_above_ma20": False},
+        "chase_guard": {"enabled": False},
+        "stop": {"judge": "intrabar"},
+    }),
+    ("③ ＋추격 차단", {
+        "pullback": {"require_above_ma20": False},
+        "chase_guard": {"enabled": True},
+        "stop": {"judge": "intrabar"},
+    }),
+    ("④ ＋종가 손절", {
+        "pullback": {"require_above_ma20": False},
+        "chase_guard": {"enabled": False},
+        "stop": {"judge": "close"},
+    }),
+    ("⑤ 최종(②+③+④)", {
+        "pullback": {"require_above_ma20": False},
+        "chase_guard": {"enabled": True},
+        "stop": {"judge": "close"},
+    }),
+)
+
+
+def compare(
+    samples: list[Sample],
+    config: dict,
+    *,
+    horizon: int = 20,
+    limit_days: int = 10,
+) -> list[dict]:
+    """시나리오별로 같은 표본을 돌려 지표를 한 줄씩 모은다."""
+
+    out: list[dict] = []
+    for label, override in COMPARE_VARIANTS:
+        variant = _merge(config, override)
+        evaluation = evaluate(samples, variant, label=label,
+                              horizon=horizon, limit_days=limit_days)
+        row = {
+            "label": label,
+            "plans": len(evaluation.plans),
+            "no_plan": evaluation.no_plan,
+            "actions": evaluation.actions,
+        }
+        for key in ("hold", "limit", "action"):
+            stat = getattr(evaluation, key)
+            for field in ("n", "avg", "median", "win_rate", "worst"):
+                row[f"{key}_{field}"] = stat.get(field)
+        row["hold_stop_rate"] = evaluation.hold.get("stop_rate")
+        row["hold_touch_only"] = evaluation.hold.get("touch_only")
+        row["hold_close_broke"] = evaluation.hold.get("close_broke")
+        out.append(row)
+    return out
 
 
 def _table(rows: list[dict], columns: list[str]) -> str:
@@ -519,11 +661,17 @@ def main() -> int:
     parser.add_argument("--horizon", type=int, default=20)
     parser.add_argument("--limit-days", type=int, default=10)
     parser.add_argument("--sweep", action="store_true")
+    parser.add_argument("--compare", action="store_true",
+                        help="개선 전후 시나리오 비교표(2026-12-15)")
+    parser.add_argument("--stop-mode", default=None, choices=["intrabar", "close"],
+                        help="손절 판정 방식 오버라이드(기본: config stop.judge)")
     parser.add_argument("--label", default="current")
     parser.add_argument("--json", default=None)
     args = parser.parse_args()
 
     config = load_config(args.config)
+    if args.stop_mode:
+        config = _merge(config, {"stop": {"judge": args.stop_mode}})
     classes = tuple(part.strip() for part in args.classes.split(",") if part.strip())
     samples = load_samples(
         market=args.market, classes=classes,
@@ -534,6 +682,17 @@ def main() -> int:
           f"classes={classes} horizon=D+{args.horizon}")
 
     payload: dict[str, Any] = {"samples": len(samples)}
+
+    if args.compare:
+        rows = compare(samples, config, horizon=args.horizon, limit_days=args.limit_days)
+        print("\n[개선 전후 비교 — 같은 표본, 다른 규칙]")
+        print(_table(rows, ["label", "plans", "hold_n", "hold_avg", "hold_median",
+                            "hold_win_rate", "hold_worst", "hold_stop_rate",
+                            "hold_touch_only", "limit_n", "limit_avg", "limit_win_rate",
+                            "action_n", "action_avg", "action_win_rate"]))
+        for row in rows:
+            print(f"  {row['label']:18s} 행동분포 {row['actions']}")
+        payload["compare"] = rows
 
     if args.sweep:
         rows = sweep(samples, config, horizon=args.horizon)

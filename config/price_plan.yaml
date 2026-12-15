@@ -43,6 +43,23 @@ stop:
   pivot_confirm: 1          # 피벗 저점 확인 봉 수(좌우 각각)
   pivot_min_atr: 1.0        # 현재가 1 ATR 안쪽 피벗은 노이즈로 보고 건너뜀
   fundamental: null         # 범위 밖 — bb-invest/펀더멘털 단계로 위임
+  # 손절 판정 방식 — 2026-12-15 백테스트(계획 84건, D+20)
+  #   장중 저가 터치: 평균 -1.03% · 중간값 -0.69% · 승률 48.8% · 손절률 38%
+  #   종가 확인    : 평균 -0.58% · 중간값 +0.53% · 승률 53.6% · 손절률 27%
+  #                    (장중 저가가 손절선 -1ATR 아래면 그때는 장중 청산 — 꼬리 보호)
+  judge: "close"            # close = 종가 확인 후 청산 / intrabar = 장중 터치 즉시
+  close_tail_atr: 1.0       # 종가 확인 모드에서 장중 청산하는 여유(ATR 배수)
+
+chase_guard:                # 추격 차단 — 2026-12-15 백테스트로 확정
+  enabled: true
+  runup_5d_pct: 5.0         # 공시 전 5일 +5% 이상이면 이미 오른 자리
+  runup_20d_pct: 0.0        # 20일 수익률 양수면 재료 선반영 구간
+  ma20_gap_pct: 5.0         # MA20 대비 +5% 이상이면 이격 과다
+  exempt_with_catalyst: true  # 수급+일정 교집합(일정 촉매 동반)은 추격으로 보지 않음
+  exempt_turnover_min: 1.2  # 선행 수급 동반 눌림 예외 — 거래대금 5일/60일 배수
+  exempt_pullback_min_pct: 2.0   # 10일 고점 대비 눌림 2%
+  exempt_pullback_max_pct: 6.0   # ~6% (고점 바로 아래는 추격, -6% 아래는 낙폭 과대)
+  demote_actions: [BUY_NOW, BUY_ON_BREAKOUT]  # 내릴 행동 (눌림 지정가는 유지)
 
 pullback:                   # 눌림 지정가 — 2026-12-15 백테스트로 확정
   max_gap_pct: 8.0          # 현재가 → 눌림가 되돌림 폭 상한(넘으면 관찰)

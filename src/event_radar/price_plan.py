@@ -33,6 +33,7 @@ from typing import Any, Optional
 import yaml
 
 from event_radar.indicators import Indicators, compute_indicators
+from event_radar.leading_catalyst import trailing_return, turnover_ratio
 from event_radar.prices.sanity import sanitize_history
 
 DEFAULT_CONFIG: dict[str, Any] = {
@@ -62,6 +63,25 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "hard_min_atr_mult": 2.0,
         "hard_min_pct": 6.0,
         "hard_max_pct": 15.0,
+        # 손절 판정 — 2026-12-15 백테스트: 장중 저가 터치로 자르면 승률 48.8%,
+        # 종가 확인으로 바꾸면 53.6%·중간값 +0.53%이고 꼬리는 그대로다.
+        "judge": "close",
+        "close_tail_atr": 1.0,
+    },
+    "chase_guard": {
+        # 추격 차단 — 2026-12-15 백테스트(계획 84건). '지금 매수' 11건은 D+20
+        # 승률 36.4%·평균 -5.29%였고, 공시 전에 이미 오른 구간이 특히 나빴다.
+        "enabled": True,
+        "runup_5d_pct": 5.0,
+        "runup_20d_pct": 0.0,
+        "ma20_gap_pct": 5.0,
+        # 예외 1: 수급+일정 교집합(catalyst_d_day 존재)
+        # 예외 2: 수급(거래대금 5/60) 동반 + 10일 고점 대비 2~6% 눌림
+        "exempt_with_catalyst": True,
+        "exempt_turnover_min": 1.2,
+        "exempt_pullback_min_pct": 2.0,
+        "exempt_pullback_max_pct": 6.0,
+        "demote_actions": ["BUY_NOW", "BUY_ON_BREAKOUT"],
     },
     "pullback": {
         "max_gap_pct": 7.0,
@@ -697,6 +717,7 @@ def _pullback_plan(
 
     cfg = config.get("pullback") or {}
     tol = float(cfg.get("price_tolerance_pct") or 0.5)
+    require_trend = bool(cfg.get("require_above_ma20", True))
     # 실행가는 R/R = k 이상이되는 가장 높은 가격(추격 상한)을 넘지 못한다.
     # 지지 기반 1차 진입가가 그보다 위라면(손익비 미달) 지정가는 추격 상한로 내린다.
     if chase_limit <= first_entry:
@@ -713,10 +734,14 @@ def _pullback_plan(
     gap_pct = round((price / limit - 1) * 100, 2)
     rr_limit = _rr(base_price, limit, hard_stop)
     above_ma20 = (ma20 is None) or (price >= ma20)
-    if ma20 is not None and bool(cfg.get("require_above_ma20", True)) and not above_ma20:
+    # 추세 조건은 설정이 켤 때만 행동을 막는다. `require_above_ma20: false`면
+    # MA20 아래 눌림도 지정가 대기로 인정한다(2026-12-15 백테스트: MA20 아래
+    # 지정가 성과가 더 좋았다). 설정을 껐는데 게이트가 계속 막던 버그를 고쳤다.
+    if ma20 is not None and require_trend and not above_ma20:
         trend_note = "MA20 아래 — 하락 추세에선 눌림 대기 보류"
     else:
         trend_note = None
+    trend_ok = above_ma20 or not require_trend
     atr_gap = (
         round((price - limit) / atr_value, 2)
         if atr_value and atr_value > 0 else None
@@ -731,8 +756,92 @@ def _pullback_plan(
         "basis": f"{where} {limit:,.0f}까지 {gap_pct:.1f}% 눌림 지정가",
         "max_gap_pct": float(cfg.get("max_gap_pct") or 7.0),
         "min_rr": float(cfg.get("min_rr") or 2.0),
-        "trend_ok": above_ma20,
+        "trend_ok": trend_ok,
         "trend_note": trend_note,
+    }
+
+
+# ──────────────────────────────────────────────────────────────
+# 추격 차단
+# ──────────────────────────────────────────────────────────────
+def _chase_guard(
+    candles: list[dict],
+    indicators: Indicators,
+    config: dict,
+    *,
+    catalyst_d_day: Optional[int] = None,
+) -> dict:
+    """이미 오른 종목의 '지금 매수'를 막는 게이트.
+
+    5% 지분 공시는 대개 바닥권에서 나온다. 그런데 공시 전에 이미 5일 +5%
+    또는 20일 양수 수익률로 올라 있으면 재료가 가격에 미리 반영된 자리이고,
+    D+20 성과가 나빴다(2026-12-15 백테스트 계획 84건: 공시 전 20일 수익률
+    0~10% 구간 D+20 평균 -6.83%·+10% 이상 -9.89%(승률 0%), 반면 -20~-10%
+    구간 +3.04%·승률 61.8%). 그래서 이런 자리의 `지금 매수`를 `WAIT`으로 내린다.
+
+    예외 두 가지 — 이때는 추격으로 보지 않는다:
+    * 수급+일정 교집합: 45~60일 안에 일정 촉매가 있는 종목(``catalyst_d_day``).
+    * 선행 수급 동반 눌림: 거래대금 5/60 배수가 기준 이상이면서 10일 고점
+      대비 2~6% 눌린 자리(고점 바로 아래·과도한 낙폭은 제외).
+
+    모든 값은 당일까지의 일봉에서만 계산한다(미래 데이터 누출 없음).
+    """
+
+    cfg = config.get("chase_guard") or {}
+    price = indicators.price
+    runup_5d = trailing_return(candles, 5)
+    runup_20d = trailing_return(candles, 20)
+    ma20 = indicators.ma.get("20")
+    ma20_gap = round((price / ma20 - 1) * 100, 2) if ma20 else None
+    highs = [float(c["high"]) for c in candles[-10:] if float(c["high"]) > 0]
+    off_high = round((price / max(highs) - 1) * 100, 2) if highs else None
+    turnover = turnover_ratio(candles)
+
+    profile = {
+        "runup_5d_pct": runup_5d,
+        "runup_20d_pct": runup_20d,
+        "ma20_gap_pct": ma20_gap,
+        "off_high10_pct": off_high,
+        "turnover_ratio": turnover,
+        "catalyst_d_day": catalyst_d_day,
+    }
+
+    limits = []
+    if runup_5d is not None and runup_5d >= float(cfg.get("runup_5d_pct") or 5.0):
+        limits.append(f"5일 {runup_5d:+.1f}%")
+    if runup_20d is not None and runup_20d >= float(cfg.get("runup_20d_pct") or 0.0):
+        limits.append(f"20일 {runup_20d:+.1f}%")
+    ma20_limit = cfg.get("ma20_gap_pct")
+    if ma20_limit is not None and ma20_gap is not None and ma20_gap >= float(ma20_limit):
+        limits.append(f"MA20 {ma20_gap:+.1f}%")
+
+    exempt: Optional[str] = None
+    if bool(cfg.get("exempt_with_catalyst", True)) and catalyst_d_day is not None:
+        exempt = f"일정 촉매 D-{catalyst_d_day} 동반"
+    elif (
+        turnover is not None and turnover >= float(cfg.get("exempt_turnover_min") or 1.2)
+        and off_high is not None
+        and -float(cfg.get("exempt_pullback_max_pct") or 6.0)
+        <= off_high
+        <= -float(cfg.get("exempt_pullback_min_pct") or 2.0)
+    ):
+        exempt = f"수급 {turnover:.1f}배 + 고점 대비 {off_high:.1f}% 눌림"
+
+    hot = bool(limits)
+    blocked = hot and exempt is None and bool(cfg.get("enabled", True))
+    basis = None
+    if blocked:
+        basis = (
+            f"단기 과열({', '.join(limits)}) — 추격 금지. "
+            f"눌림/교집합 확인 후 재검토"
+        )
+    return {
+        **profile,
+        "hot": hot,
+        "blocked": blocked,
+        "exempt": exempt,
+        "limits": limits,
+        "basis": basis,
     }
 
 
@@ -1011,6 +1120,13 @@ def build_price_plan(
         pullback=pullback,
     )
 
+    # 추격 차단 — 게이트를 통과한 "지금 매수"·"돌파 추격"도 이미 오른 자리면 내린다.
+    chase_guard = _chase_guard(candles, indicators, config, catalyst_d_day=catalyst_d_day)
+    demote = {str(action).upper() for action in (config.get("chase_guard") or {}).get("demote_actions") or []}
+    demoted = chase_guard["blocked"] and action in demote
+    if demoted:
+        action, action_basis = "WAIT", chase_guard["basis"]
+
     if t1 and price > t1["price"]:
         setup = "BREAKOUT"
     elif catalyst_d_day is not None and catalyst_d_day <= 20:
@@ -1036,6 +1152,15 @@ def build_price_plan(
         if lag > 7:
             warnings.append(f"가격 기준일 {lag}일 지연({indicators.price_asof}) — 캐시 갱신 필요")
     warnings.append("이벤트는 타이밍 근거일 뿐 가격 근거가 아님")
+    if chase_guard["hot"]:
+        if demoted:
+            warnings.append(f"단기 과열 추격 차단({', '.join(chase_guard['limits'])}) — 관망")
+        elif chase_guard["exempt"]:
+            warnings.append(f"단기 과열이나 {chase_guard['exempt']} — 매수 허용")
+        elif chase_guard["blocked"]:
+            warnings.append(
+                f"단기 과열({', '.join(chase_guard['limits'])}) — 즉시 매수 금지, 눌림 지정가만"
+            )
     warnings.append("현재가는 일봉 종가 기준(장중 시세 아님)")
     if avg_price and str(avg_price_method or "").upper() in {"VWAP_ESTIMATE", ""}:
         warnings.append("세력 평단은 VWAP 추정 — 지지 근거로 쓰지 않음")
@@ -1065,6 +1190,7 @@ def build_price_plan(
         "chase_limit": chase_limit,
         "chase_basis": f"R/R ≥ {k:g} 해 (Base {base['price']:,.0f}, Hard {hard_stop:,.0f})",
         "pullback": pullback,
+        "chase_guard": chase_guard,
         "soft_stop": soft_stop,
         "soft_basis": soft_basis,
         "hard_stop": hard_stop,
