@@ -161,3 +161,27 @@ D-Day를 0으로 두기 위해), `ticker_verified`(회사명↔티커 확인 결
 
 날짜 정밀도 배수(`PRECISION_MULTIPLIER`): EXACT/WEEK 1.0, MONTH 0.95, QUARTER 0.8,
 HALF_YEAR 0.7, YEAR 0.6 — '연내·내년 상반기' 추정 일정을 고영향 목록 뒤로 보냅니다.
+
+### 3.5 5% 공시 등급의 PIT 계약 — 2026-12-15
+
+`radar/{kr,us}_five_pct.json`의 `impact_score`·`signal_class`는 **공시일 시점에
+알 수 있던 값만** 씁니다(`src/event_radar/five_pct_pricing.py`,
+`src/event_radar/five_pct_signals.py`). 2026-12-15 조합 백테스트가 찾은 미래 누수
+두 가지를 없앤 결과입니다.
+
+| 필드 | 의미 | 점수 사용 |
+|---|---|---|
+| `disclosure_close` / `disclosure_close_date` | 공시일 종가(휴장이면 직전 가용 종가)와 그 날짜 | O (평단 괴리 기준가) |
+| `price_gap_pit_pct` | 원문·추정 평단 대비 공시일 종가 괴리(%) | O (`평단 괴리` 항목) |
+| `current_price` / `price_gap_pct` | 파이프라인 실행일 최신 종가와 그 대비 괴리(%) | X (화면 표시 전용) |
+| `prior_track_record` | 같은 (종목, 보고자)의 **공시일 이전에 D+20이 실현된** 직전 공시 성과 `{n, avg_d20}` | O (`과거 성과` 항목) |
+| `backtest` | 이 공시 자신의 D+20/D+60 사후 성과 | X (표시 전용) |
+
+- 직전 공시의 D+20 실현일은 `five_pct_backtest`의 `latest.d20Date`(거래일)입니다.
+  이 날짜가 현재 공시 접수일보다 앞서야만 그 성과를 쓸 수 있습니다.
+- 이력이 없으면 `과거 성과`는 0점(`직전 공시 실적 없음`)입니다. 이 공시 자신의
+  사후 수익(예: D+20 +40%)은 절대 점수에 들어가지 않습니다.
+- 공시일 종가를 못 구하면(가격 프레임 없음) 가격 항목은 0점이고 등급은
+  `WATCH`로 제한됩니다(추정값으로 채우지 않음).
+- 매집기간 VWAP으로 평단을 추정한 행은 구조상 공시일 종가와 괴리가 0%에
+  가까우므로, "평단 대비 할인" 가점은 원문 단가가 있을 때만 실질적으로 붙습니다.

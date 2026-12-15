@@ -13,11 +13,27 @@ implements the design's §3-2 contract:
 
 Pure and price-agnostic beyond the fields the analysis already carries —
 it never fetches anything and never estimates a missing value.
+
+Point-in-time (PIT) contract — every scored input must be knowable on the
+disclosure date:
+
+- the 평단 괴리 factor reads ``price_gap_pit_pct`` (average price vs the
+  *filing-day* close, built by ``five_pct_pricing``). The display-only
+  ``price_gap_pct`` (average vs the run-day close) is **never** scored:
+  using it let a stock that fell after the filing earn a higher grade
+  after the fact (2026-12-15 combo backtest: the leak flipped the
+  HIGH_IMPACT/WATCH rank).
+- the 과거 성과 factor reads ``prior_filings`` — the same reporter's
+  (or same ticker+reporter's) *earlier* filings whose D+20 outcome was
+  already realized **before** this filing date. The filing's own
+  post-hoc ``backtest`` is never scored (it is still exported for
+  display). No prior history → 0 points.
 """
 
 from __future__ import annotations
 
 import re
+from datetime import date, datetime
 from typing import Any, Optional
 
 from event_radar.five_pct_rules import (
@@ -62,6 +78,53 @@ def _num(value: Any) -> Optional[float]:
     if isinstance(value, (int, float)):
         return None if value != value else float(value)
     return parse_numeric_share_count(value)
+
+
+def _date(value: Any) -> Optional[date]:
+    """Parse ``YYYY-MM-DD`` / ``YYYYMMDD`` / date / datetime; else None."""
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    text = re.sub(r"[^0-9]", "", str(value or ""))
+    if len(text) != 8:
+        return None
+    try:
+        return datetime.strptime(text, "%Y%m%d").date()
+    except ValueError:
+        return None
+
+
+def prior_track_record(
+    prior_filings: Optional[list[dict]],
+    filing_date: Optional[date],
+) -> dict:
+    """직전 공시들의 D+20 성과 — 이 공시일 이전에 *실현된* 것만 (PIT).
+
+    ``prior_filings`` rows carry ``rcept_dt`` (그 공시 접수일), ``d20`` (그
+    공시 기준 D+20 수익) and ``d20_date`` (D+20이 실현된 거래일). A row is
+    usable only when its own filing is earlier than ``filing_date`` **and**
+    its D+20 outcome was already known by then; otherwise scoring it would
+    be the same look-ahead leak this module forbids. Returns
+    ``{"n": 0, "avg_d20": None}`` when no history qualifies.
+    """
+    if not prior_filings or filing_date is None:
+        return {"n": 0, "avg_d20": None}
+    samples: list[float] = []
+    for row in prior_filings:
+        if not isinstance(row, dict):
+            continue
+        prior_date = _date(row.get("rcept_dt"))
+        realized = _date(row.get("d20_date"))
+        d20 = _num(row.get("d20"))
+        if d20 is None or prior_date is None or realized is None:
+            continue
+        if prior_date >= filing_date or realized >= filing_date:
+            continue
+        samples.append(d20)
+    if not samples:
+        return {"n": 0, "avg_d20": None}
+    return {"n": len(samples), "avg_d20": round(sum(samples) / len(samples), 1)}
 
 
 def avg_price_method(analysis: dict) -> Optional[str]:
@@ -149,8 +212,14 @@ def classify_five_pct(
     country: str = "KR",
     company: str = "",
     reporter: str = "",
+    prior_filings: Optional[list[dict]] = None,
 ) -> dict:
-    """Return ``signal_class``, ``impact_score`` and the gate evidence."""
+    """Return ``signal_class``, ``impact_score`` and the gate evidence.
+
+    ``prior_filings`` are the same reporter's earlier filings with their
+    realized D+20 outcome (see ``prior_track_record``); they replace the
+    filing's own post-hoc return as the 과거 성과 input.
+    """
     analysis = analysis or {}
     score_input = analysis.get("score_input") or {}
     reporter = reporter or str(analysis.get("reporter") or score_input.get("rpror_nm") or "")
@@ -173,8 +242,11 @@ def classify_five_pct(
     investor_label = str(analysis.get("investor_class") or "")
     freshness = str(analysis.get("freshness") or "").upper()
     avg = _num(analysis.get("est_avg_price"))
-    current = _num(analysis.get("current_price"))
-    gap = _num(analysis.get("price_gap_pct"))
+    # PIT 기준가 — 공시일 종가. 없으면 가격 항목은 채점하지 않는다.
+    disclosure_price = _num(analysis.get("disclosure_close"))
+    if disclosure_price == 0.0:
+        disclosure_price = None
+    gap = _num(analysis.get("price_gap_pit_pct"))
     method = avg_price_method(analysis)
 
     net_amount = None
@@ -251,9 +323,9 @@ def classify_five_pct(
             signal_class, noise_reason = "EXIT", "5% 미만"
         else:
             signal_class, noise_reason = "NOISE", "순매수 없음(0주 변동)"
-    elif avg is None or current is None:
+    elif avg is None or disclosure_price is None:
         # G6 — price-less rows can never be HIGH_IMPACT.
-        signal_class, noise_reason = "WATCH", "가격 데이터 없음"
+        signal_class, noise_reason = "WATCH", "가격 데이터 없음(공시일 종가)"
 
     # 점수는 게이트와 독립으로 먼저 계산해 두고(등급 판정에 사용), 아래에서
     # 근거 breakdown과 함께 확정한다.
@@ -305,20 +377,16 @@ def classify_five_pct(
     method_pts, method_note = _method_points(method)
     fresh_pts, fresh_note = _freshness_points(freshness)
 
+    # 과거 성과 — 이 공시 자신의 사후 D+20(analysis["backtest"])은 쓰지 않는다.
+    # 같은 보고자(동일 종목+보고자)의 '이 공시일 이전에 실현된' 공시들만 본다.
+    filing_date = _date(score_input.get("rcept_dt")) or _date(analysis.get("rcept_dt"))
+    track = prior_track_record(prior_filings, filing_date)
     backtest_pts = 0
-    backtest_note = "백테스트 없음"
-    backtest = analysis.get("backtest") or {}
-    d20 = None
-    if isinstance(backtest, dict):
-        # five_pct_backtest: latest / firstEntry studies, each with d5/d20/d60.
-        first_entry = backtest.get("firstEntry") or {}
-        latest = backtest.get("latest") or {}
-        d20 = _num(first_entry.get("d20"))
-        if d20 is None:
-            d20 = _num(latest.get("d20"))
-    if d20 is not None:
-        backtest_pts = 10 if d20 > 0 else 0
-        backtest_note = f"D+20 초과수익 {d20:+.1f}%"
+    if track["n"] == 0:
+        backtest_note = "직전 공시 실적 없음"
+    else:
+        backtest_pts = 10 if (track["avg_d20"] or 0) > 0 else 0
+        backtest_note = f"직전 공시 {track['n']}건 D+20 평균 {track['avg_d20']:+.1f}%"
 
     breakdown = [
         {"factor": "주체", "points": investor_pts, "note": investor_note},
@@ -339,6 +407,7 @@ def classify_five_pct(
         "noise_reason": noise_reason,
         "impact_score": impact_score,
         "impact_breakdown": breakdown,
+        "prior_track_record": track,
         "entry_type": entry_type,
         "conditions": conditions,
         "avg_price_method": method,

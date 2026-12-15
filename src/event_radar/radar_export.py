@@ -133,10 +133,51 @@ def _compact_backtest(analysis: dict) -> Optional[dict]:
     return compact
 
 
+def _five_pct_history_key(ticker: str, reporter: str) -> tuple[str, str]:
+    """(종목, 보고자) 키 — 보고자명 공백 차이만 정규화한다."""
+    ticker_key = (ticker or "").strip().upper()
+    reporter_key = re.sub(r"\s+", "", str(reporter or ""))
+    return ticker_key, reporter_key
+
+
+def build_five_pct_history(events: Iterable[Event]) -> dict[tuple[str, str], list[dict]]:
+    """같은 (종목, 보고자)의 공시별 D+20 실적 인덱스 — PIT '직전 성과'용.
+
+    Each entry is ``{rcept_dt, d20, d20_date, event_id}`` taken from that
+    filing's own event study (``backtest.latest``, anchored at its receipt
+    date). Whether a row may be scored for a *later* filing is decided in
+    ``five_pct_signals.prior_track_record``: only outcomes realized before
+    that filing date count, so no future information leaks into the grade.
+    Filings without a realized D+20 simply contribute no sample.
+    """
+    history: dict[tuple[str, str], list[dict]] = {}
+    for ev in events:
+        if ev.event_type != "5PCT_OWNERSHIP" and ev.source_name not in {"DART_5PCT", "SEC_13DG"}:
+            continue
+        analysis = ev.five_pct_analysis or {}
+        score_input = analysis.get("score_input") or {}
+        backtest = analysis.get("backtest") or {}
+        latest = backtest.get("latest") if isinstance(backtest, dict) else None
+        if not isinstance(latest, dict):
+            continue
+        rcept_dt = score_input.get("rcept_dt") or latest.get("baseDate") or ev.event_date.isoformat()
+        reporter = str(analysis.get("reporter") or score_input.get("rpror_nm") or "")
+        ticker = (ev.primary_ticker or "").strip()
+        row = {
+            "event_id": ev.event_id,
+            "rcept_dt": rcept_dt,
+            "d20": latest.get("d20"),
+            "d20_date": latest.get("d20Date"),
+        }
+        history.setdefault(_five_pct_history_key(ticker, reporter), []).append(row)
+    return history
+
+
 def build_five_pct_row(
     ev: Event,
     securities: list[EventSecurity],
     today: date,
+    history: Optional[dict[tuple[str, str], list[dict]]] = None,
 ) -> dict:
     """One compact ``radar/*_five_pct`` row with its gate evidence."""
     analysis = ev.five_pct_analysis or {}
@@ -146,8 +187,18 @@ def build_five_pct_row(
         ticker = (securities[0].ticker or "").strip()
     company = ev.primary_company
     reporter = str(analysis.get("reporter") or score_input.get("rpror_nm") or "")
+    prior_filings = None
+    if history is not None:
+        prior_filings = [
+            row for row in history.get(_five_pct_history_key(ticker, reporter), [])
+            if row.get("event_id") != ev.event_id
+        ]
     signal = classify_five_pct(
-        analysis, country=ev.country, company=company, reporter=reporter
+        analysis,
+        country=ev.country,
+        company=company,
+        reporter=reporter,
+        prior_filings=prior_filings,
     )
 
     # score_input이 채점 기준값이다. 일부 미국 행은 analysis 쪽에 0.0만 남아
@@ -186,6 +237,11 @@ def build_five_pct_row(
         "current_price": _num(analysis.get("current_price")),
         "price_asof": analysis.get("price_asof"),
         "price_gap_pct": _num(analysis.get("price_gap_pct")),
+        # PIT(점수 기준) 가격 — 공시일 종가와 그 대비 괴리.
+        "disclosure_close": _num(analysis.get("disclosure_close")),
+        "disclosure_close_date": analysis.get("disclosure_close_date"),
+        "price_gap_pit_pct": _num(analysis.get("price_gap_pit_pct")),
+        "prior_track_record": signal.get("prior_track_record"),
         "price_source": analysis.get("price_source"),
         "price_anomaly": signal.get("price_anomaly", False),
         "net_shares": signal["buy_flow"]["net_shares"],
@@ -715,11 +771,19 @@ def export_radar_data(
             if ev.primary_company and len(ev.primary_company) >= 3
         }
     five_rows: list[dict] = []
+    # PIT '직전 성과' 인덱스 — 모든 5% 공시를 먼저 모아야 한 공시의 이전
+    # 공시 실적을 같은 실행에서 참조할 수 있다.
+    five_history = build_five_pct_history(events)
     for ev in events:
         if ev.event_type != "5PCT_OWNERSHIP" and ev.source_name not in {"DART_5PCT", "SEC_13DG"}:
             continue
         five_rows.append(
-            build_five_pct_row(ev, event_securities.get(ev.event_id, []), today)
+            build_five_pct_row(
+                ev,
+                event_securities.get(ev.event_id, []),
+                today,
+                history=five_history,
+            )
         )
     five_rows.sort(key=sort_key)
 

@@ -13,6 +13,7 @@ sys.path.insert(0, str(src_dir))
 from event_radar.pipeline import run_pipeline, PipelineConfig
 from event_radar.collectors.dart import DartCollector
 from event_radar.collectors.dart_five_pct import DartFivePctCollector
+from event_radar.collectors.dart_insider import DartInsiderCollector
 from event_radar.collectors.sec_edgartools import SecEdgartoolsCollector
 from event_radar.collectors.sec_five_pct import SecFivePctCollector
 from event_radar.collectors.news_future import DEFAULT_QUERIES, NewsFutureCollector
@@ -84,6 +85,11 @@ def build_collectors(root: Path, fast_refresh: bool = False):
         HistoricalSeedCollector(config_path=root / "config" / "historical_events.csv"),
         DartCollector(),
         DartFivePctCollector(),
+        # 임원·주요주주 소유보고(장내매수) + 자기주식 취득·소각 누적
+        # (2026-12-15): 5% 공시만으로는 임원 매수·자사주 수급 표본이 없어
+        # 백테스트가 검증하지 못했다. data/derived 에 누적하고, 증가 보고만
+        # INSIDER_BUY 이벤트로 올린다(자사주 이벤트는 DartCollector가 담당).
+        DartInsiderCollector(derived_dir=root / "data" / "derived"),
         # SEC 8-K runs on the edgartools collector (adopted 2026-11-07):
         # daily form-index discovery + large-cap universe filter, with the
         # legacy SecCollector kept in collectors/sec.py as fallback and as

@@ -64,6 +64,10 @@ def _five_analysis(**overrides):
         "est_avg_price": 10_000,
         "current_price": 8_600,
         "price_gap_pct": -14.0,
+        # PIT(점수 기준) — 공시일 종가와 그 대비 괴리.
+        "disclosure_close": 8_600,
+        "disclosure_close_date": "2026-12-03",
+        "price_gap_pit_pct": -14.0,
         "price_source": "DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균",
         "avg_price_method": "DISCLOSED_CHAINED",
         "avg_price_shares": 550_000,

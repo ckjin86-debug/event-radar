@@ -75,6 +75,11 @@ def _is_visible_radar_event(ev: Event) -> bool:
         return False
     if ev.source_name == "KIND_IPO" and ev.event_type != "IPO_LISTING":
         return False
+    if ev.source_name == "DART_INSIDER":
+        # 임원·주요주주 소유보고는 '이미 접수된 공시'다 — 일정 레이더의
+        # 대상이 아니다. 원자료는 data/canonical/events.csv 와
+        # data/derived/dart_insider_trades.csv 에 그대로 누적된다.
+        return False
     if (
         ev.source_name == "DART"
         and ev.event_type == "CONVERTIBLE_LISTING"
@@ -523,6 +528,8 @@ def export_site_data(
         # never present with fabricated values.
         for price_key in (
             "est_avg_price", "current_price", "price_gap_pct", "price_source",
+            # PIT(등급 산정 기준): 공시일 종가와 그 대비 괴리.
+            "disclosure_close", "disclosure_close_date", "price_gap_pit_pct",
         ):
             price_value = analysis.get(price_key)
             if price_value is not None:

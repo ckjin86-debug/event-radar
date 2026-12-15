@@ -49,6 +49,16 @@ event_types:
     category: "전환"
     country: ["KR"]
     description: "DART 전환사채 콜옵션 행사 — 전환 유도·오버행 해소 신호"
+  INSIDER_BUY:
+    name: "임원·주요주주 소유 증가"
+    category: "수급"
+    country: ["KR"]
+    description: "DART 임원·주요주주특정증권등소유상황보고서 중 소유주식수 증가분 — 장내매수 여부는 원문 거래내역 확인 필요"
+  INSIDER_SELL:
+    name: "임원·주요주주 소유 감소"
+    category: "수급"
+    country: ["KR"]
+    description: "DART 임원·주요주주 소유 감소 보고 — data/derived/dart_insider_trades.csv 에만 누적(공개 일정 아님)"
   FDA_APPROVAL:
     name: "FDA/PDUFA/주요임상"
     category: "FDA"

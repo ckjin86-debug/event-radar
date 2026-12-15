@@ -150,10 +150,16 @@ _FRAME_DAYS = [
 _RCEPT = date(2026, 10, 26)
 
 
-def _frame(last_close: float, window_close: float = 10_000) -> pd.DataFrame:
+def _frame(last_close: float, window_close: float = 10_000, filing_close=None) -> pd.DataFrame:
     rows = []
     for d in _FRAME_DAYS:
-        close = window_close if d <= _RCEPT else last_close
+        if d < _RCEPT:
+            close = window_close
+        elif d == _RCEPT:
+            # 공시일 종가 — 주지 않으면 매집기간 종가와 같다(VWAP≈종가).
+            close = window_close if filing_close is None else filing_close
+        else:
+            close = last_close
         rows.append({
             "date": d, "open": close, "high": close, "low": close,
             "close": close, "adj_close": close, "volume": 1000,
@@ -252,11 +258,17 @@ def _non_price_entries(breakdown: list[dict]) -> list[dict]:
 
 
 def test_enrichment_deep_safety_margin_adds_two_points():
-    score_input = _score_input()
+    # 원문 단가(10,000)가 있고, 공시일 종가 8,800(-12%) / 실행일 종가 9,600.
+    # 점수는 공시일 종가만 본다(PIT).
+    score_input = _score_input(
+        est_avg_price=10_000,
+        price_source="DISCLOSED: 원문 제3부 세부변동내역 가중평균",
+        avg_price_method="DISCLOSED_PERIOD",
+    )
     analysis = _analysis(score_input)
     baseline_alpha = analysis["alpha_score"]
     event = _five_event(analysis)
-    provider = StubPriceProvider(_frame(last_close=8_800))
+    provider = StubPriceProvider(_frame(9_600, filing_close=8_800))
 
     enriched = enrich_five_pct_event(event, provider, AS_OF)
     result = enriched.five_pct_analysis
@@ -267,11 +279,13 @@ def test_enrichment_deep_safety_margin_adds_two_points():
         analysis["factor_scores"]["s6_price_margin"] + 2
     )
     assert result["est_avg_price"] == 10_000
-    assert result["current_price"] == 8_800
-    assert result["price_gap_pct"] == -12.0
-    assert result["price_source"] == (
-        "VWAP_ESTIMATE: 2026-10-15~2026-10-26 매집기간 일봉 VWAP"
-    )
+    assert result["disclosure_close"] == 8_800
+    assert result["disclosure_close_date"] == "2026-10-26"
+    assert result["price_gap_pit_pct"] == -12.0
+    # 표시용: 실행일 종가 기준 괴리(-4%)는 점수와 분리되어 있다.
+    assert result["current_price"] == 9_600
+    assert result["price_gap_pct"] == -4.0
+    assert result["price_source"].startswith("DISCLOSED")
     margin = [b for b in result["score_breakdown"] if b["strategy"] == "전략 6 (세력 평단 안전마진)"]
     assert len(margin) == 1 and margin[0]["points"] == 2
     assert not any("미산출" in b["reason"] for b in result["score_breakdown"])
@@ -279,21 +293,27 @@ def test_enrichment_deep_safety_margin_adds_two_points():
     assert _non_price_entries(result["score_breakdown"]) == _non_price_entries(
         analysis["score_breakdown"]
     )
-    # The stored score_input stays price-free so re-runs re-derive cleanly.
-    assert result["score_input"]["est_avg_price"] is None
+    # The stored score_input keeps the source fields unchanged (원문 단가 포함)
+    # but never the run-day price, so re-runs re-derive cleanly.
+    assert result["score_input"]["est_avg_price"] == 10_000
     assert result["score_input"]["current_price"] is None
 
 
 def test_enrichment_safety_margin_adds_one_point():
-    analysis = _analysis(_score_input())
+    score_input = _score_input(
+        est_avg_price=10_000,
+        price_source="DISCLOSED: 원문 제3부 세부변동내역 가중평균",
+        avg_price_method="DISCLOSED_PERIOD",
+    )
+    analysis = _analysis(score_input)
     event = _five_event(analysis)
-    provider = StubPriceProvider(_frame(last_close=9_400))
+    provider = StubPriceProvider(_frame(8_800, filing_close=9_400))
 
     enriched = enrich_five_pct_event(event, provider, AS_OF)
     result = enriched.five_pct_analysis
 
-    # gap = -6.0% -> safety margin +1
-    assert result["price_gap_pct"] == -6.0
+    # 공시일 종가 기준 gap = -6.0% -> safety margin +1
+    assert result["price_gap_pit_pct"] == -6.0
     assert result["alpha_score"] == analysis["alpha_score"] + 1
     margin = [b for b in result["score_breakdown"] if b["strategy"] == "전략 6 (세력 평단 하회)"]
     assert len(margin) == 1 and margin[0]["points"] == 1
@@ -303,10 +323,13 @@ def test_enrichment_mezzanine_filing_gets_prices_but_no_margin_points():
     score_input = _score_input(
         report_resn="제3회차 전환사채 인수계약에 따른 신규보고",
         report_nm="주식등의대량보유상황보고서(일반)",
+        est_avg_price=10_000,
+        price_source="DISCLOSED: 원문 제3부 세부변동내역 가중평균",
+        avg_price_method="DISCLOSED_PERIOD",
     )
     analysis = _analysis(score_input)
     event = _five_event(analysis)
-    provider = StubPriceProvider(_frame(last_close=8_800))
+    provider = StubPriceProvider(_frame(9_600, filing_close=8_800))
 
     enriched = enrich_five_pct_event(event, provider, AS_OF)
     result = enriched.five_pct_analysis
@@ -314,8 +337,10 @@ def test_enrichment_mezzanine_filing_gets_prices_but_no_margin_points():
     # Prices are attached (as in the original batch) but the CB/mezzanine
     # exclusion keeps every margin point out of the score.
     assert result["est_avg_price"] == 10_000
-    assert result["current_price"] == 8_800
-    assert result["price_gap_pct"] == -12.0
+    assert result["disclosure_close"] == 8_800
+    assert result["price_gap_pit_pct"] == -12.0
+    assert result["current_price"] == 9_600
+    assert result["price_gap_pct"] == -4.0
     assert result["alpha_score"] == analysis["alpha_score"]
     assert result["factor_scores"]["s6_price_margin"] == (
         analysis["factor_scores"]["s6_price_margin"]
@@ -379,6 +404,10 @@ def test_enriched_analysis_exports_price_fields(tmp_path):
     }
     priced = rows["five-price-1"]
     assert priced["est_avg_price"] == 10_000
+    # PIT: 매집기간 VWAP은 공시일 종가와 같으므로 괴리는 0% (점수에 할인 없음).
+    assert priced["disclosure_close"] == 10_000
+    assert priced["price_gap_pit_pct"] == 0.0
+    # 표시용 실행일 종가 기준 괴리.
     assert priced["current_price"] == 8_800
     assert priced["price_gap_pct"] == -12.0
     assert priced["price_source"].startswith("VWAP_ESTIMATE:")
@@ -461,9 +490,13 @@ def test_pipeline_enriches_five_pct_prices_end_to_end(tmp_path):
     rows = json.loads((site_dir / "data" / "five_pct.json").read_text(encoding="utf-8"))
     assert len(rows) == 1
     row = rows[0]
-    assert row["alpha_score"] == baseline_alpha + 2
-    assert row["event_score"] == baseline_alpha + 2
+    # 매집기간 VWAP은 구조상 공시일 종가와 같다 → PIT 괴리 0%, 추가 점수 없음.
+    # (실행일 종가는 그 뒤에 움직이므로 표시용으로만 쓰인다.)
+    assert row["alpha_score"] == baseline_alpha
+    assert row["event_score"] == baseline_alpha
     assert row["est_avg_price"] == 10_000
+    assert row["disclosure_close"] == 10_000
+    assert row["price_gap_pit_pct"] == 0.0
     assert row["current_price"] == 8_800
     assert row["price_gap_pct"] == -12.0
     assert row["price_source"] == (

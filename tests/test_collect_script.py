@@ -24,6 +24,8 @@ def test_build_collectors_uses_live_core_and_v2_sources(tmp_path):
     assert "FDA_ADVISORY" in by_name
     assert "KIND_IPO" in by_name
     assert "FED_FOMC" in by_name
+    # 2026-12-15: 임원 소유보고 + 자기주식 누적 수집기
+    assert "DART_INSIDER" in by_name
 
 
 def test_fast_refresh_collectors_only_hit_future_news(tmp_path):

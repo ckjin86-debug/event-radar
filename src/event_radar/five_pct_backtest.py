@@ -133,6 +133,9 @@ def _window_metrics(
         "cumReturn": pct(rows[-1]["close"]),
         "d5": pct(rows[idx + 5]["close"]) if avail_trading_days >= 5 else None,
         "d20": pct(rows[idx + 20]["close"]) if avail_trading_days >= 20 else None,
+        # D+20이 실제로 실현된 거래일 — 이 날짜가 다른 공시의 접수일보다
+        # 앞서야 그 공시의 PIT '직전 성과'로 쓸 수 있다(five_pct_signals).
+        "d20Date": rows[idx + 20]["date_str"] if avail_trading_days >= 20 else None,
         "d60": pct(rows[idx + 60]["close"]) if avail_trading_days >= 60 else None,
         "maxRunup": pct(max_high) if avail_trading_days >= 1 else 0.0,
         "mdd": pct(min_low) if avail_trading_days >= 1 else 0.0,
@@ -180,6 +183,7 @@ def compute_event_study_from_candles(
             "cumReturn": 0,
             "d5": None,
             "d20": None,
+            "d20Date": None,
             "d60": None,
             "maxRunup": None,
         }
