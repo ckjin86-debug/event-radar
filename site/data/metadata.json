@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-15T23:15:04.352784+09:00",
-  "total_events": 1940,
-  "kr_events": 1678,
+  "generated_at": "2026-12-16T00:19:30.492741+09:00",
+  "total_events": 1933,
+  "kr_events": 1671,
   "us_events": 262,
   "historical_seed_events": 11,
   "official_historical_events": 48,
-  "events_with_d5": 1517,
-  "events_with_market_data": 1618,
-  "news_candidates": 10593,
-  "news_visible": 1574,
+  "events_with_d5": 1510,
+  "events_with_market_data": 1604,
+  "news_candidates": 10597,
+  "news_visible": 1566,
   "version": "1.0.0",
   "collector_status": {
     "HISTORICAL_SEED": "SUCCESS",
@@ -40,43 +40,42 @@
         "with_avg_price": 1308
       },
       "schedule": {
-        "total": 410,
-        "actionable": 210,
+        "total": 404,
+        "actionable": 204,
         "by_catalyst": {
-          "M_AND_A": 256,
+          "M_AND_A": 258,
           "CLINICAL_RESULT": 62,
-          "APPROVAL": 23,
-          "COURT_RULING": 17,
+          "APPROVAL": 20,
+          "COURT_RULING": 18,
           "CONTROL_DISPUTE": 13,
-          "TENDER": 11,
-          "PRODUCT_LAUNCH": 7,
-          "SHARE_BUYBACK": 6,
+          "TENDER": 12,
           "CLINICAL_MILESTONE": 6,
-          "IPO_LISTING": 4,
+          "IPO_LISTING": 5,
+          "PRODUCT_LAUNCH": 3,
+          "CAPEX": 3,
           "ELECTION": 2,
-          "ENTERTAINMENT": 2,
-          "CAPEX": 1
+          "ENTERTAINMENT": 2
         }
       },
-      "overlap": 40,
+      "overlap": 39,
       "plan": {
         "gated_rows": 623,
         "tickers": 435,
-        "computed": 339,
-        "with_entries": 339,
+        "computed": 330,
+        "with_entries": 330,
         "actions": {
-          "BUY_ON_PULLBACK": 218,
-          "WAIT": 89,
-          "BUY_NOW": 32
+          "BUY_ON_PULLBACK": 187,
+          "WAIT": 114,
+          "BUY_NOW": 29
         },
         "skipped": {
-          "진 지지 레벨 없음(현재가 아래 근거 부족)": 30,
-          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 199,
-          "가격 이력 부족(30봉 미만)": 30,
-          "기준 목표가 평단 대비 여력 없음 — 행동가격 산출 불가": 24,
+          "진 지지 레벨 없음(현재가 아래 근거 부족)": 19,
+          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 208,
+          "가격 이력 부족(30봉 미만)": 37,
+          "기준 목표가 평단 대비 여력 없음 — 행동가격 산출 불가": 28,
           "가격 데이터 없음": 1
         },
-        "avg_entry_score": 57.7
+        "avg_entry_score": 59.9
       }
     },
     "US": {
@@ -89,12 +88,12 @@
         "with_avg_price": 499
       },
       "schedule": {
-        "total": 128,
-        "actionable": 119,
+        "total": 125,
+        "actionable": 116,
         "by_catalyst": {
           "CLINICAL_MILESTONE": 37,
-          "EARNINGS": 36,
           "MACRO_INDICATOR": 36,
+          "EARNINGS": 33,
           "FOMC_DECISION": 9,
           "MEGA_EVENT": 4,
           "BIOTECH_CONFERENCE": 4,
