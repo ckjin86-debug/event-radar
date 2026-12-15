@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-14T18:25:36.537353+09:00",
-  "total_events": 1879,
-  "kr_events": 1631,
-  "us_events": 248,
+  "generated_at": "2026-12-15T15:00:26.089141+09:00",
+  "total_events": 1907,
+  "kr_events": 1651,
+  "us_events": 256,
   "historical_seed_events": 11,
   "official_historical_events": 48,
-  "events_with_d5": 1476,
-  "events_with_market_data": 1561,
-  "news_candidates": 10297,
-  "news_visible": 1538,
+  "events_with_d5": 1492,
+  "events_with_market_data": 1585,
+  "news_candidates": 10448,
+  "news_visible": 1550,
   "version": "1.0.0",
   "collector_status": {
     "HISTORICAL_SEED": "SUCCESS",
@@ -31,70 +31,69 @@
   "radar": {
     "KR": {
       "five_pct": {
-        "total": 1275,
-        "high_impact": 117,
-        "watch": 489,
-        "exit": 134,
-        "noise": 535,
-        "with_avg_price": 1273
+        "total": 1292,
+        "high_impact": 123,
+        "watch": 492,
+        "exit": 136,
+        "noise": 541,
+        "with_avg_price": 1289
       },
       "schedule": {
-        "total": 410,
-        "actionable": 210,
+        "total": 408,
+        "actionable": 208,
         "by_catalyst": {
-          "M_AND_A": 253,
-          "CLINICAL_RESULT": 57,
-          "APPROVAL": 22,
-          "TENDER": 19,
-          "COURT_RULING": 15,
+          "M_AND_A": 246,
+          "CLINICAL_RESULT": 61,
+          "APPROVAL": 23,
+          "TENDER": 18,
+          "COURT_RULING": 17,
           "CONTROL_DISPUTE": 13,
-          "PRODUCT_LAUNCH": 11,
-          "IPO_LISTING": 8,
+          "PRODUCT_LAUNCH": 8,
+          "IPO_LISTING": 7,
           "CLINICAL_MILESTONE": 6,
+          "SHARE_BUYBACK": 3,
           "ELECTION": 2,
-          "ENTERTAINMENT": 2,
-          "BONUS_ISSUE": 1,
-          "CAPEX": 1
+          "CAPEX": 2,
+          "ENTERTAINMENT": 2
         }
       },
-      "overlap": 25,
+      "overlap": 38,
       "plan": {
-        "gated_rows": 606,
-        "tickers": 425,
-        "computed": 311,
-        "with_entries": 311,
+        "gated_rows": 615,
+        "tickers": 429,
+        "computed": 335,
+        "with_entries": 335,
         "actions": {
-          "BUY_NOW": 71,
-          "WAIT": 237,
-          "BUY_ON_PULLBACK": 3
+          "WAIT": 162,
+          "BUY_NOW": 51,
+          "BUY_ON_PULLBACK": 122
         },
         "skipped": {
-          "진입 후보가 Hard Stop 아래 — 행동가격 산출 불가": 57,
-          "진 지지 레벨 없음(현재가 아래 근거 부족)": 19,
-          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 155,
-          "가격 이력 부족(30봉 미만)": 35,
-          "기준 목표가 평단 대비 여력 없음 — 행동가격 산출 불가": 28,
+          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 197,
+          "기준 목표가 평단 대비 여력 없음 — 행동가격 산출 불가": 24,
+          "가격 이력 부족(30봉 미만)": 29,
+          "진 지지 레벨 없음(현재가 아래 근거 부족)": 29,
           "가격 데이터 없음": 1
         },
-        "avg_entry_score": 63.1
+        "avg_entry_score": 57.6
       }
     },
     "US": {
       "five_pct": {
-        "total": 538,
+        "total": 558,
         "high_impact": 0,
         "watch": 0,
-        "exit": 82,
-        "noise": 456,
-        "with_avg_price": 481
+        "exit": 84,
+        "noise": 474,
+        "with_avg_price": 498
       },
       "schedule": {
-        "total": 116,
-        "actionable": 109,
+        "total": 122,
+        "actionable": 113,
         "by_catalyst": {
           "MACRO_INDICATOR": 36,
-          "EARNINGS": 32,
-          "CLINICAL_MILESTONE": 30,
+          "EARNINGS": 34,
+          "CLINICAL_MILESTONE": 34,
           "FOMC_DECISION": 9,
           "MEGA_EVENT": 4,
           "BIOTECH_CONFERENCE": 4,
