@@ -1,4 +1,13 @@
 rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_url
+20261216000451,2026-12-16,00244747,파크시스템스,140860,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),파크시스템스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000451
+20261216000417,2026-12-16,01146822,아이퀘스트,262840,ACQUISITION,자기주식취득결과보고서,아이퀘스트,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000417
+20261216000372,2026-12-16,00425351,멀티캠퍼스,067280,ACQUISITION,주요사항보고서(자기주식취득결정),멀티캠퍼스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000372
+20261216000346,2026-12-16,00660750,하나머티리얼즈,166090,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),하나머티리얼즈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000346
+20261216000274,2026-12-16,00688996,KB금융,105560,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),KB금융,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000274
+20261216000264,2026-12-16,00221728,하츠,066130,DISPOSAL,주요사항보고서(자기주식처분결정),하츠,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000264
+20261216000212,2026-12-16,00535676,테크윙,089030,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),테크윙,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000212
+20261216000191,2026-12-16,00104573,에스엠국일,078130,DISPOSAL,자기주식처분결과보고서,에스엠국일,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000191
+20261216000174,2026-12-16,00814582,탑런토탈솔루션,336680,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),탑런토탈솔루션,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000174
 20261215000502,2026-12-15,00190756,와이엔텍,067900,DISPOSAL,자기주식처분결과보고서,와이엔텍,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000502
 20261215000497,2026-12-15,00190321,케이티,030200,ACQUISITION,주요사항보고서(자기주식취득결정),케이티,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000497
 20261215000456,2026-12-15,00101220,KG케미칼,001390,ACQUISITION,주요사항보고서(자기주식취득결정),KG케미칼,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000456
