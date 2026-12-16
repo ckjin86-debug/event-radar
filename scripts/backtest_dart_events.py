@@ -229,7 +229,7 @@ def run_backtest(events: list[Event], frames: dict[str, pd.DataFrame], bench: pd
     # 필터 적용 (자사주: 공시 전 5일 초과수익 < 0 / 임원: '조용했음')
     for h in HORIZONS:
         rows = results[str(h)]
-        if name == "TREASURY":
+        if name.startswith("TREASURY"):
             keep = [r for r in rows if r["pre_abnormal"] == r["pre_abnormal"] and r["pre_abnormal"] < 0]
         else:
             keep = [r for r in rows if r["vol_ratio"] == r["vol_ratio"] and r["vol_ratio"] < 1.0
@@ -257,6 +257,19 @@ def run_backtest(events: list[Event], frames: dict[str, pd.DataFrame], bench: pd
                 b: summarize(df[df["bucket"] == b].to_dict("records")) for b in ("QUIET", "NORMAL", "MOVED")
             }
     out["car"] = car_profile(events, frames, bench, start, end)
+    # 기간 분할 (D+20) — 부호 일관성 판정용
+    periods = {"2017-2021": ("2017-01-01", "2021-12-31"), "2022-2026": ("2022-01-01", "2026-12-31")}
+    out["by_period_d20"] = {}
+    for label, (p0, p1) in periods.items():
+        rows = [r for r in results["20"] if p0 <= r["date"] <= p1]
+        if name.startswith("TREASURY"):
+            keep = [r for r in rows if r["pre_abnormal"] == r["pre_abnormal"] and r["pre_abnormal"] < 0]
+        elif name == "INSIDER":
+            keep = [r for r in rows if r["vol_ratio"] == r["vol_ratio"] and r["vol_ratio"] < 1.0
+                    and r["pre_abnormal"] == r["pre_abnormal"] and r["pre_abnormal"] <= 0]
+        else:
+            keep = rows
+        out["by_period_d20"][label] = {"all": summarize(rows), "filtered": summarize(keep)}
     # 연도별 (D+20, 필터 없음)
     yearly = {}
     for r in results["20"]:
@@ -272,7 +285,7 @@ def car_profile(events: list[Event], frames: dict[str, pd.DataFrame], bench: pd.
     연구 보고서 4-1(박정지·신정순)의 CAR(-5,-1) −2.1% → CAR(0,+5) +3.8% 를
     같은 방식으로 재현하기 위한 것. 일별 초과수익의 횡단면 평균·중앙값을 누적한다.
     """
-    daily: dict[int, list[float]] = {k: [] for k in range(lo, hi + 1)}
+    per_event: dict[int, list[float]] = {k: [] for k in range(lo, hi + 1)}
     for ev in events:
         if ev.dt < start or ev.dt > end:
             continue
@@ -289,24 +302,24 @@ def car_profile(events: list[Event], frames: dict[str, pd.DataFrame], bench: pd.
         rets = window["adj_close"].pct_change()
         b_rets = bench.reindex(window.index).pct_change().fillna(0.0)
         abn = (rets - b_rets).iloc[1:]
+        cumulative = 0.0
         for i, (_d, val) in enumerate(abn.items()):
             if val == val:
-                daily[lo + i + 1].append(float(val))
+                cumulative += float(val)
+            per_event[lo + i + 1].append(cumulative)
 
     curve: dict[str, dict] = {}
-    cum_mean = 0.0
-    cum_median = 0.0
     for offset in range(lo, hi + 1):
-        vals = daily.get(offset, [])
+        vals = per_event.get(offset, [])
         if vals:
             ser = pd.Series(vals)
-            cum_mean += float(ser.mean())
-            cum_median += float(ser.median())
-        curve[str(offset)] = {
-            "car_mean": round(cum_mean * 100, 2),
-            "car_median": round(cum_median * 100, 2),
-            "n": len(vals),
-        }
+            curve[str(offset)] = {
+                "car_mean": round(float(ser.mean()) * 100, 2),
+                "car_median": round(float(ser.median()) * 100, 2),
+                "n": len(vals),
+            }
+        else:
+            curve[str(offset)] = {"car_mean": 0.0, "car_median": 0.0, "n": 0}
     return curve
 
 
