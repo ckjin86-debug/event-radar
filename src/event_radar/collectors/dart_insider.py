@@ -51,6 +51,7 @@ from typing import Any, Callable, Optional
 import requests
 
 from event_radar.collectors.base import CollectorRunLog, log_collector_run
+from event_radar.collectors.insider_detail import fetch_insider_detail
 from event_radar.models import RawEvent
 
 
@@ -75,6 +76,8 @@ INSIDER_HISTORY_DAYS = 180
 INSIDER_EVENT_DAYS = 30
 # 요청 사이 간격 — OpenDART 초당 호출 보호.
 REQUEST_PAUSE_SEC = 0.12
+# 한 실행에서 원문(세부변동내역)을 파싱할 증가 보고 수 상한.
+MAX_DOC_DETAILS_PER_RUN = 120
 
 DEFAULT_DERIVED_DIR = Path("data/derived")
 INSIDER_CSV_NAME = "dart_insider_trades.csv"
@@ -84,7 +87,8 @@ INSIDER_FIELDS = [
     "rcept_no", "rcept_dt", "corp_code", "corp_name", "stock_code", "reporter",
     "position", "registered", "main_shareholder",
     "shares_after", "shares_delta", "rate_after", "rate_delta",
-    "direction", "report_nm", "source_url",
+    "direction", "acq_type", "acq_reason", "detail_status",
+    "report_nm", "source_url",
 ]
 TREASURY_FIELDS = [
     "rcept_no", "rcept_dt", "corp_code", "corp_name", "stock_code",
@@ -166,6 +170,9 @@ class DartInsiderCollector:
         max_pages: int = MAX_PAGES,
         request_pause: float = REQUEST_PAUSE_SEC,
         sleep: Callable[[float], None] = time.sleep,
+        detail_fetcher: Optional[Callable[[str], dict]] = None,
+        max_doc_details: int = MAX_DOC_DETAILS_PER_RUN,
+        enrich_docs: Optional[bool] = None,
     ):
         self.api_key = api_key if api_key is not None else os.getenv("DART_API_KEY", "")
         self.fixture_path = Path(fixture_path) if fixture_path else None
@@ -179,6 +186,14 @@ class DartInsiderCollector:
         self.max_pages = max(1, int(max_pages))
         self.request_pause = max(0.0, float(request_pause))
         self.sleep = sleep
+        # 원문 상세(취득·처분 구분) 파서. 테스트에서는 가짜 함수를 주입한다.
+        # None 이면 enrich_docs 기본값이 False (파이프라인 기본 동작 보존).
+        self.detail_fetcher = detail_fetcher
+        self.enrich_docs = bool(enrich_docs) if enrich_docs is not None else (detail_fetcher is not None)
+        self.max_doc_details = max(0, int(max_doc_details))
+        # 원문 파싱이 '장내매수'가 아니라고 확인해 준 보고는 이벤트로 올리지 않는다
+        # (스톡옵션 행사·증여·담보 제공이 섞이던 문제). 파싱을 못 한 보고는
+        # 예전처럼 증가 보고만으로 올린다 — '모른다'를 '아니다'로 바꾸지 않는다.
         self.session = session or requests.Session()
         if session is None:
             self.session.headers.update({
@@ -308,6 +323,11 @@ class DartInsiderCollector:
             "rate_after": _text(detail.get("sp_stock_lmp_rate")),
             "rate_delta": _text(detail.get("sp_stock_lmp_irds_rate")),
             "direction": direction,
+            # 취득·처분 구분은 원문 세부변동내역에서만 알 수 있다 —
+            # _enrich_details() 가 채우고, 파싱 전에는 빈 값(추정하지 않는다).
+            "acq_type": "",
+            "acq_reason": "",
+            "detail_status": "",
             "report_nm": _text(list_row.get("report_nm")),
             "source_url": DART_DISCLOSURE_URL.format(rcept_no=rcept_no) if rcept_no else "",
         }
@@ -483,9 +503,49 @@ class DartInsiderCollector:
                     rows.append(record)
         return rows, notes
 
+    def _enrich_details(self, records: list[dict], budget: int) -> dict:
+        """증가 보고의 원문을 읽어 취득·처분 구분(``acq_type``)을 채운다.
+
+        최근 접수분부터 채운다(이벤트로 올릴 후보가 먼저). 예산을 넘으면 남은
+        보고는 빈 값으로 두고, 다음 실행·백필이 이어서 채운다.
+        """
+        notes: dict[str, Any] = {"doc_attempted": 0, "doc_parsed": 0, "doc_no_table": 0,
+                                 "doc_failed": 0, "doc_deferred": 0}
+        if not self.enrich_docs or budget <= 0:
+            return notes
+        fetcher = self.detail_fetcher or (lambda rcept_no: fetch_insider_detail(rcept_no))
+        targets = [
+            row for row in records
+            if row.get("direction") == "INCREASE" and _text(row.get("stock_code"))
+            and not row.get("detail_status")
+        ]
+        targets.sort(key=lambda row: str(row.get("rcept_dt") or ""), reverse=True)
+        notes["doc_deferred"] = max(0, len(targets) - budget)
+        for row in targets[:budget]:
+            notes["doc_attempted"] += 1
+            try:
+                detail = fetcher(row["rcept_no"]) or {}
+            except Exception:
+                detail = {}
+            row["acq_type"] = _text(detail.get("acq_type"))
+            row["acq_reason"] = _text(detail.get("acq_reasons"))
+            status = _text(detail.get("doc_status")) or "FETCH_FAILED"
+            row["detail_status"] = status
+            if status == "PARSED":
+                notes["doc_parsed"] += 1
+            elif status == "NO_TABLE":
+                notes["doc_no_table"] += 1
+            else:
+                notes["doc_failed"] += 1
+            self._pause()
+        return notes
+
     def _insider_event(self, record: dict, since: datetime, now: datetime) -> Optional[RawEvent]:
         """증가 보고만 이벤트로 — 감소·미확인은 누적 CSV에만 남긴다."""
         if record.get("direction") != "INCREASE":
+            return None
+        # 원문에서 취득·처분 구분을 확인했는데 장내매수가 아니면 이벤트가 아니다.
+        if record.get("detail_status") == "PARSED" and record.get("acq_type") != "MARKET_BUY":
             return None
         ann_date = _parse_rcept_dt(record.get("rcept_dt"), now)
         if self.insider_event_days and ann_date < now - timedelta(days=self.insider_event_days):
@@ -508,7 +568,10 @@ class DartInsiderCollector:
             facts.append(f"보유비율 {record['rate_after']}%")
         if record.get("rate_delta"):
             facts.append(f"보유비율 증감 {record['rate_delta']}%p")
-        facts.append("장내매수 여부는 원문 거래내역 확인 필요")
+        if record.get("acq_type"):
+            facts.append(f"취득·처분 구분 {record['acq_type']}({record.get('acq_reason') or ''})".strip())
+        else:
+            facts.append("장내매수 여부는 원문 거래내역 확인 필요")
         corp_name = _text(record.get("corp_name"))
         event_name = f"{corp_name} {reporter} 주식 소유 증가 보고".strip()
 
@@ -549,10 +612,15 @@ class DartInsiderCollector:
             treasury_records, treasury_notes = self._treasury_rows(treasury_start, now)
             notes.update(treasury_notes)
 
+            notes.update(self._enrich_details(insider_records, self.max_doc_details))
             notes["insider_rows"] = len(insider_records)
             notes["treasury_rows"] = len(treasury_records)
             notes["insider_buy_rows"] = sum(
                 1 for row in insider_records if row.get("direction") == "INCREASE"
+            )
+            notes["insider_market_buy_rows"] = sum(
+                1 for row in insider_records
+                if row.get("direction") == "INCREASE" and row.get("acq_type") == "MARKET_BUY"
             )
             notes["insider_total_rows"] = self._upsert_csv(
                 INSIDER_CSV_NAME, insider_records, INSIDER_FIELDS

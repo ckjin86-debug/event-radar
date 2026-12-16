@@ -412,3 +412,105 @@ def test_fixture_mode_runs_without_network(tmp_path):
     assert [event.event_type for event in events] == ["INSIDER_BUY"]
     assert (tmp_path / "derived" / "dart_treasury.csv").exists()
     assert _read_csv(tmp_path / "derived" / "dart_treasury.csv")[0]["action"] == "ACQUISITION"
+
+
+# ---------------------------------------------------------------------------
+# 취득·처분 구분(원문 상세) 연동 — 2026-12-16 파싱 보강
+# ---------------------------------------------------------------------------
+def _single_increase_session():
+    return FakeSession(
+        list_payloads={
+            "D002": {
+                "status": "000",
+                "list": [
+                    _list_row("00100001", "임원ㆍ주요주주특정증권등소유상황보고서", "20261212000011", "20261212"),
+                ],
+            }
+        },
+        elestock_payloads={
+            "00100001": _elestock("00100001", [
+                ("20261212000011", "2026-12-12", "홍길동", "등기임원", "대표이사", "+12,000", "+0.31"),
+            ])
+        },
+    )
+
+
+def test_market_buy_detail_keeps_event_and_records_acq_type(tmp_path):
+    calls: list[str] = []
+
+    def fetcher(rcept_no):
+        calls.append(rcept_no)
+        return {"acq_type": "MARKET_BUY", "acq_reasons": "장내매수(+)",
+                "doc_status": "PARSED", "market_buy_shares": 12000}
+
+    collector = _collector(tmp_path, _single_increase_session(), detail_fetcher=fetcher)
+
+    events = collector.collect(since=NOW.replace(day=8))
+
+    assert calls == ["20261212000011"]
+    assert [event.event_type for event in events] == ["INSIDER_BUY"]
+    assert "MARKET_BUY" in events[0].evidence_text
+    rows = _read_csv(tmp_path / "derived" / "dart_insider_trades.csv")
+    assert rows[0]["acq_type"] == "MARKET_BUY"
+    assert rows[0]["detail_status"] == "PARSED"
+
+
+def test_option_exercise_detail_is_stored_but_not_emitted(tmp_path):
+    collector = _collector(
+        tmp_path,
+        _single_increase_session(),
+        detail_fetcher=lambda rcept_no: {
+            "acq_type": "OPTION_EXERCISE", "acq_reasons": "스톡옵션행사(+)", "doc_status": "PARSED",
+        },
+    )
+
+    events = collector.collect(since=NOW.replace(day=8))
+
+    assert events == []
+    rows = _read_csv(tmp_path / "derived" / "dart_insider_trades.csv")
+    assert rows[0]["acq_type"] == "OPTION_EXERCISE"
+    assert rows[0]["direction"] == "INCREASE"  # 원자료에는 그대로 남는다
+
+
+def test_failed_detail_keeps_legacy_increase_event(tmp_path):
+    def boom(rcept_no):
+        raise TimeoutError("dart viewer timeout")
+
+    collector = _collector(tmp_path, _single_increase_session(), detail_fetcher=boom)
+
+    events = collector.collect(since=NOW.replace(day=8))
+
+    assert [event.event_type for event in events] == ["INSIDER_BUY"]
+    rows = _read_csv(tmp_path / "derived" / "dart_insider_trades.csv")
+    assert rows[0]["detail_status"] == "FETCH_FAILED"
+    assert rows[0]["acq_type"] == ""
+
+
+def test_enrich_docs_false_skips_detail_fetch(tmp_path):
+    calls: list[str] = []
+
+    def fetcher(rcept_no):
+        calls.append(rcept_no)
+        return {"acq_type": "MARKET_BUY", "doc_status": "PARSED"}
+
+    collector = _collector(
+        tmp_path, _single_increase_session(), detail_fetcher=fetcher, enrich_docs=False
+    )
+
+    events = collector.collect(since=NOW.replace(day=8))
+
+    assert calls == []
+    assert [event.event_type for event in events] == ["INSIDER_BUY"]
+
+
+def test_detail_budget_defers_the_rest(tmp_path):
+    def fetcher(rcept_no):
+        return {"acq_type": "MARKET_BUY", "doc_status": "PARSED"}
+
+    collector = _collector(
+        tmp_path, _single_increase_session(), detail_fetcher=fetcher, max_doc_details=0
+    )
+    events = collector.collect(since=NOW.replace(day=8))
+    assert [event.event_type for event in events] == ["INSIDER_BUY"]
+    rows = _read_csv(tmp_path / "derived" / "dart_insider_trades.csv")
+    assert rows[0]["detail_status"] == ""

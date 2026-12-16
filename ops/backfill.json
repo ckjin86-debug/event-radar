@@ -1,0 +1,12 @@
+{
+ "_note": "DART 장기 백필 설정 — scripts/collect.py 가 이 파일을 읽어 파이프라인 뒤에 scripts/backfill_dart_history.py 를 실행한다. 워크플로우는 건드리지 않는다. 끝나면 enabled=false 로 바꾼다.",
+ "enabled": true,
+ "stages": "list,docs",
+ "treasury_start": "2015-01-01",
+ "insider_start": "2025-01-01",
+ "window_days": 90,
+ "max_pages": 40,
+ "corps_budget": 3000,
+ "enrich_docs": 8000,
+ "enrich_seconds": 7200
+}

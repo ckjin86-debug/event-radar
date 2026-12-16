@@ -1,6 +1,7 @@
 """Main scheduled collection script for Event Radar."""
 
 import argparse
+import json
 import os
 import sys
 from datetime import date
@@ -163,6 +164,71 @@ def prepare_fast_refresh_collectors(root: Path):
     return collectors
 
 
+BACKFILL_CONFIG = "ops/backfill.json"
+BACKFILL_DEFAULT_STAGES = "list,corps,docs"
+
+
+def run_backfill_if_configured(root: Path) -> None:
+    """``ops/backfill.json`` 이 있으면 DART 장기 백필을 이어서 돌린다.
+
+    워크플로우(.github/workflows)는 그대로 두고 **설정 파일로만** 켠다 —
+    GitHub App 권한으로 워크플로우 파일을 못 고쳐도 백필을 돌릴 수 있게 하기 위해서다.
+    예산(건수·초)은 설정값으로 제한하고, 실패해도 수집 파이프라인 결과에는 손대지 않는다.
+
+    {"enabled": true, "stages": "list,corps,docs",
+     "treasury_start": "2015-01-01", "insider_start": "2019-01-01",
+     "enrich_docs": 4000, "enrich_seconds": 9000, "corps_budget": 4000}
+    """
+    config_path = root / BACKFILL_CONFIG
+    if not config_path.exists():
+        return
+    try:
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"[backfill] 설정 읽기 실패: {exc}")
+        return
+    if not isinstance(config, dict) or not config.get("enabled", True):
+        return
+    if not os.getenv("DART_API_KEY"):
+        print("[backfill] DART_API_KEY 없음 — 생략")
+        return
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import backfill_dart_history
+    except Exception as exc:  # noqa: BLE001
+        print(f"[backfill] 모듈 로드 실패: {exc}")
+        return
+
+    argv = ["--stages", str(config.get("stages") or BACKFILL_DEFAULT_STAGES)]
+    for key, flag in (
+        ("treasury_start", "--treasury-start"),
+        ("insider_start", "--insider-start"),
+        ("end", "--end"),
+    ):
+        if config.get(key):
+            argv += [flag, str(config[key])]
+    for key, flag in (
+        ("window_days", "--window-days"),
+        ("max_pages", "--max-pages"),
+        ("enrich_docs", "--enrich-docs"),
+        ("enrich_seconds", "--enrich-seconds"),
+        ("corps_budget", "--corps-budget"),
+    ):
+        if config.get(key) is not None:
+            argv += [flag, str(config[key])]
+    if config.get("skip_treasury"):
+        argv.append("--skip-treasury")
+    if config.get("skip_insider"):
+        argv.append("--skip-insider")
+
+    print(f"[backfill] 시작 {argv}")
+    try:
+        backfill_dart_history.main(argv)
+    except Exception as exc:  # noqa: BLE001 — 백필이 파이프라인을 깨면 안 된다
+        print(f"[backfill] 실패: {exc!r}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Collect and export Event Radar data")
     parser.add_argument(
@@ -206,6 +272,9 @@ def main():
     if report.failed_sources:
         print(f"Failed sources (graceful): {', '.join(report.failed_sources)}")
     print(f"New revisions recorded: {report.new_revisions_count}")
+
+    # 데이터 백필은 파이프라인 뒤에 — 실패해도 위 결과는 이미 파일로 남아 있다.
+    run_backfill_if_configured(root)
 
 
 if __name__ == "__main__":
