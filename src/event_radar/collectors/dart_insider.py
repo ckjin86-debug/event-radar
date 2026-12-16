@@ -194,6 +194,8 @@ class DartInsiderCollector:
         # 원문 파싱이 '장내매수'가 아니라고 확인해 준 보고는 이벤트로 올리지 않는다
         # (스톡옵션 행사·증여·담보 제공이 섞이던 문제). 파싱을 못 한 보고는
         # 예전처럼 증가 보고만으로 올린다 — '모른다'를 '아니다'로 바꾸지 않는다.
+        # 페이지 상한에 걸려 잘린 조회 수 (백필 커버리지 보고용).
+        self.truncated_queries = 0
         self.session = session or requests.Session()
         if session is None:
             self.session.headers.update({
@@ -262,6 +264,8 @@ class DartInsiderCollector:
                 total_page = int(payload.get("total_page") or 1)
             except (TypeError, ValueError):
                 total_page = 1
+            if total_page > self.max_pages:
+                self.truncated_queries += 1
             page_no += 1
             self._pause()
         return items

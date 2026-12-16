@@ -102,7 +102,7 @@ def stage_list(collector: DartInsiderCollector, treasury_start: datetime,
     start = min(origins)
     windows = _windows(start, end, window_days)
     stats = {"windows": len(windows), "treasury_rows": 0, "insider_rows": 0,
-             "list_calls_failed": 0}
+             "list_calls_failed": 0, "truncated_queries": 0}
     _log(f"list 백필: {start.date()} ~ {end.date()} / {len(windows)}창 / max_pages={max_pages}")
 
     treasury_buffer: list[dict] = []
@@ -136,6 +136,7 @@ def stage_list(collector: DartInsiderCollector, treasury_start: datetime,
                 INSIDER_CSV_NAME, insider_buffer, INSIDER_FIELDS)
             treasury_buffer, insider_buffer = [], []
             _log(f"  {i}/{len(windows)} 창 — treasury={stats['treasury_rows']} insider={stats['insider_rows']}")
+        stats["truncated_queries"] = collector.truncated_queries
         state["list"] = {"last_window_end": w_end.date().isoformat(), **stats}
         _save_state(collector.derived_dir / STATE_NAME, state)
     return stats
