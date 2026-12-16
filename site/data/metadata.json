@@ -1,84 +1,56 @@
 {
-  "generated_at": "2026-12-16T18:28:03.471906+09:00",
-  "total_events": 1994,
-  "kr_events": 1731,
+  "generated_at": "2026-12-17T02:20:52.931520+09:00",
+  "total_events": 1981,
+  "kr_events": 1718,
   "us_events": 263,
   "historical_seed_events": 11,
   "official_historical_events": 48,
-  "events_with_d5": 1556,
-  "events_with_market_data": 1664,
-  "news_candidates": 10902,
-  "news_visible": 1617,
+  "events_with_d5": 1534,
+  "events_with_market_data": 1629,
+  "news_candidates": 10943,
+  "news_visible": 1604,
   "version": "1.0.0",
   "collector_status": {
-    "HISTORICAL_SEED": "SUCCESS",
-    "DART": "SUCCESS",
-    "DART_5PCT": "SUCCESS",
-    "DART_INSIDER": "SUCCESS",
-    "SEC": "SUCCESS",
-    "SEC_13DG": "SUCCESS",
-    "NEWS_FUTURE": "SUCCESS",
-    "FDA_ADVISORY": "SUCCESS",
-    "KIND_IPO": "SUCCESS",
-    "FED_FOMC": "SUCCESS",
-    "CT_GOV": "SUCCESS",
-    "NASDAQ_EARNINGS": "SUCCESS",
-    "US_MACRO": "SUCCESS",
-    "BIOTECH_CONF": "SUCCESS",
-    "MEGA_EVENT": "SUCCESS",
-    "ENTER_NEWS": "SUCCESS",
-    "GAMES_RELEASE": "SUCCESS"
+    "NEWS_FUTURE": "SUCCESS"
   },
   "radar": {
     "KR": {
       "five_pct": {
         "total": 1351,
-        "high_impact": 105,
-        "watch": 544,
+        "high_impact": 0,
+        "watch": 649,
         "exit": 139,
         "noise": 563,
-        "with_avg_price": 1348
+        "with_avg_price": 0
       },
       "schedule": {
-        "total": 421,
-        "actionable": 221,
+        "total": 404,
+        "actionable": 204,
         "by_catalyst": {
-          "M_AND_A": 266,
-          "CLINICAL_RESULT": 61,
-          "COURT_RULING": 23,
-          "APPROVAL": 22,
-          "CONTROL_DISPUTE": 14,
-          "SHARE_BUYBACK": 6,
+          "M_AND_A": 260,
+          "CLINICAL_RESULT": 65,
+          "COURT_RULING": 26,
+          "APPROVAL": 20,
+          "CONTROL_DISPUTE": 11,
+          "TENDER": 6,
           "CLINICAL_MILESTONE": 6,
-          "IPO_LISTING": 5,
-          "PRODUCT_LAUNCH": 4,
-          "TENDER": 4,
-          "BONUS_ISSUE": 3,
-          "ELECTION": 2,
-          "CAPEX": 2,
+          "IPO_LISTING": 4,
+          "PRODUCT_LAUNCH": 3,
           "ENTERTAINMENT": 2,
-          "CONTRACT": 1
+          "CAPEX": 1
         }
       },
-      "overlap": 44,
+      "overlap": 37,
       "plan": {
         "gated_rows": 649,
-        "tickers": 451,
-        "computed": 352,
-        "with_entries": 352,
-        "actions": {
-          "BUY_NOW": 28,
-          "BUY_ON_PULLBACK": 229,
-          "WAIT": 95
-        },
+        "tickers": 0,
+        "computed": 0,
+        "with_entries": 0,
+        "actions": {},
         "skipped": {
-          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 206,
-          "가격 이력 부족(30봉 미만)": 30,
-          "기준 목표가 평단 대비 여력 없음 — 행동가격 산출 불가": 31,
-          "진 지지 레벨 없음(현재가 아래 근거 부족)": 28,
-          "가격 데이터 없음": 2
+          "no_price_provider": 649
         },
-        "avg_entry_score": 57.4
+        "avg_entry_score": null
       }
     },
     "US": {
@@ -88,7 +60,7 @@
         "watch": 0,
         "exit": 84,
         "noise": 492,
-        "with_avg_price": 515
+        "with_avg_price": 0
       },
       "schedule": {
         "total": 125,

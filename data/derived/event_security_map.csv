@@ -1,16 +1,16 @@
 event_id,ticker,relation_grade,relation_score,relation_type,evidence_text
-KR_KIND_IPO_ad4821a8291ab1af54535a38d4482e46008cc2ae,0200G0,B,76,IPO_INVESTOR,"한국제17호스팩: 한화플러스제6호스팩, 한국제17호스팩, 케이비제34호스팩, 에스케이증권제14호기업인수목적 등 4개사는 자본시장과 금융투자업에 관한 법률에 따라 한국거래소의 유가증권시장 또는 코스닥시장에 상장한 후 | https://www.junggi.co.kr/news/articleView.html?idxno=37289"
-KR_KIND_IPO_7a94ec521b66d5a584d72ad5cf9304a8fca23281,420610,B,76,IPO_INVESTOR,인텔리빅스: 지난달 30일 상장한 인텔리빅스와 크리에이츠 의 기관투자자 15일 의무보유확약 물량은 16일부터 매도할 수 있어요 | https://news.bizwatch.co.kr/article/market/2026/11/13/0024
-KR_KIND_IPO_81bfec927fc30451d4700230ccffeb3194e205e4,452280,B,64,IPO_BUSINESS_RELATION,"한선엔지니어링: 국내 기업 가운데 블룸에너지향 '반복 공급' 단계에 올라 실적 기여도가 뚜렷한 주력 벤더로는 비나텍(126340), 코세스(089890), 서진시스템(178320), 티앤이코리아 (0053F0), 한선엔지니어링(452280) 등이 꼽힌다 | http://www.newsprime.co.kr/news/article.html?no=757177"
-KR_KIND_IPO_22b1edbb2ea1b2abd5cabf9e7c2316a8b6b2f247,005940,B,76,IPO_INVESTOR,"NH투자증권: 한화투자증권은 올해 페스카로 상장에 NH투자증권과 공동주관사로 참여했고, 한화플러스제6호스팩 의 코스닥 상장을 위한 예비심사를 지난달 청구했다 | https://www.etoday.co.kr/news/view/2535555"
-KR_KIND_IPO_832784cc1f6eb61b3b81a0e156cf38dcfca1b75e,017670,B,64,IPO_BUSINESS_RELATION,SK텔레콤: 인텔리빅스 가 SK텔레콤과 협력해 SK인천석유화학 공장에서 4족보행 인공지능(AI) 순찰로봇 '아르고스(ARGOS) | https://www.etnews.com/20261215000207
+KR_KIND_IPO_ad4821a8291ab1af54535a38d4482e46008cc2ae,0205H0,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 에스케이증권제14호기업인수목적
+KR_KIND_IPO_7a94ec521b66d5a584d72ad5cf9304a8fca23281,439270,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 크리에이츠
+KR_KIND_IPO_81bfec927fc30451d4700230ccffeb3194e205e4,0053F0,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 티앤이코리아
+KR_KIND_IPO_22b1edbb2ea1b2abd5cabf9e7c2316a8b6b2f247,0127E0,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 한화플러스제6호스팩
+KR_KIND_IPO_832784cc1f6eb61b3b81a0e156cf38dcfca1b75e,420610,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 인텔리빅스
 KR_KIND_IPO_5a3452ed7550c9d112a70cb1ad2e8756a6e4b71f,359410,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 영광
-KR_KIND_IPO_c36644468a48de410093c57ca68cf92dc10cdd85,000660,B,64,IPO_BUSINESS_RELATION,"SK하이닉스: 한국은 리벨리온·퓨리오사AI 등 팹리스 기업부터 삼성전자·SK하이닉스, 연결 기술 전문 기업인 파네시아·망고부스트, AI 소프트웨어 기업인 프렌들리AI· 래블업 까지 두루 갖췄지만 이를 고객이 바로 쓸 제품으로 묶는 | https://www.sedaily.com/article/20124559?ref=naver"
-KR_KIND_IPO_561e48a87092e0fc9bbbb7ded749dfef7c92f18b,0231Y0,B,76,IPO_INVESTOR,"신영스팩12호: 이 가운데 신영스팩12호, 우리투자제1호스팩, 아이엠스팩1호 등 스팩 3곳을 제외하면 일반기업의 신규상장 예비심사 청구는 20곳이다 | http://www.thevaluenews.co.kr/news/view.php?idx=201221"
-KR_KIND_IPO_6c60d4cd8f1e8f43bb8d389d838e1d66c0f4f357,323350,B,64,IPO_BUSINESS_RELATION,"다원넥스뷰: 다원넥스뷰는 반도체 패키징과 마이크로 접합 관련 장비를 공급하며, 아 이에스티 이는 반도체 장비와 관련 | https://www.pinpointnews.co.kr/news/articleView.html?idxno=509944"
-KR_KIND_IPO_36e9f8708575adda2a70afe5d5d3a7c40f4d272f,004000,B,64,IPO_BUSINESS_RELATION,"롯데정밀화학: 장비와 부품 공급망 및 전자재료 분야에서는 미코, 케이씨텍, 뉴파워프라즈마, 유니트론텍, 에스에이엠티, 한솔테크닉스, 시노펙스, 위지트, 와이엠씨, 3S, 국전, 에이치브이엠, 티이엠씨씨엔에스, 동원파츠 , 롯데정밀화학 | https://www.pinpointnews.co.kr/news/articleView.html?idxno=505329"
-KR_KIND_IPO_f720780dcb05cf82442eea023725dcb72a037487,468530,B,76,IPO_INVESTOR,"프로티나: 이와 함께 무진메디, 제넥신, 바이오에프디엔씨, 쿼드메디슨, 바이오니아, 에피바이오텍, 프로티나, 넥스아이 도 생물공학 업종 내에서 연구개발 및 바이오 기술 관련 투자 대상에 포함된다 | https://www.pinpointnews.co.kr/news/articleView.html?idxno=511605"
-KR_KIND_IPO_3148cd5fac8929cee30beeb9b427599152f80244,060720,B,76,IPO_INVESTOR,"KH바텍: 10일 국내 증시에서 인스피언·이글루· 에이엘로봇 등 3종목이 투자경고종목으로 지정되고, 신성델타테크·KH바텍 등 6종목의 공매도 거래가 금지된다 | https://www.newstnt.com/news/articleView.html?idxno=733360"
+KR_KIND_IPO_c36644468a48de410093c57ca68cf92dc10cdd85,0147B0,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 래블업
+KR_KIND_IPO_561e48a87092e0fc9bbbb7ded749dfef7c92f18b,0222E0,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 아이엠스팩1호
+KR_KIND_IPO_6c60d4cd8f1e8f43bb8d389d838e1d66c0f4f357,495910,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 이에스티
+KR_KIND_IPO_36e9f8708575adda2a70afe5d5d3a7c40f4d272f,0162D0,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 동원파츠
+KR_KIND_IPO_f720780dcb05cf82442eea023725dcb72a037487,493410,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 넥스아이
+KR_KIND_IPO_3148cd5fac8929cee30beeb9b427599152f80244,471800,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 에이엘로봇
 KR_NEWS_FUTURE_21eb95e47682ed2945480466048a8fcb0ccc2c1f,207940,A,100,DIRECT_ACQUIRER,삼성바이오로직스 공식 발표에서 PolyPeptide Group 인수 당사자 확인
 KR_NEWS_FUTURE_e14ced3593303b033c128c86fb298f1297df4d25,272210,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 한화시스템
 KR_NEWS_FUTURE_ba8679eba27709df9e6a275294ddb5bd0bae02e7,012330,A,90,PROJECT_INVESTOR,현대차그룹 공식 발표에서 새만금 AI 데이터센터 투자 참여 확정
@@ -243,7 +243,7 @@ KR_NEWS_FUTURE_e8106a9fd7e8ddc6bb2501ea85f40401192b8e7c,028300,A,100,DIRECT_MENT
 KR_NEWS_FUTURE_ee7feff7be1ee511db9cbe0eb611d6053714c2c9,069620,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 대웅제약
 KR_NEWS_FUTURE_8efdd7935450ef2b9ccd53cd24c30c988ca20d41,014950,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 삼익제약
 KR_NEWS_FUTURE_cd41aaf5edf4fb1db7f24207dcd5fdb277b41345,207940,A,100,DIRECT_ACQUIRER,삼성바이오로직스 공식 발표에서 PolyPeptide Group 인수 당사자 확인
-KR_KIND_IPO_50f59a35c8353f20413198ea5751a0be600345e9,464280,B,64,IPO_BUSINESS_RELATION,"티디에스팜: 실적 개선 배경은 기존 제조사업 매출 확대에 따른 것으로, 티디에스팜은 기존 제약사 거래 기반을 강화하는 동시에 제품군과 유통망을 확대해 왔으며 지난 10월 바로팜 과 플라스타와 카타플라스마 공급계약을 맺고 | https://www.kpanews.co.kr/news/articleView.html?idxno=551339"
+KR_KIND_IPO_50f59a35c8353f20413198ea5751a0be600345e9,0153R0,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 바로팜
 KR_NEWS_FUTURE_6e0e162139b652a0fc95795aae2cc44eb6c06986,226400,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 오스테오닉
 KR_NEWS_FUTURE_171a709f9db726f8ace845fab5635d274e69af59,051600,B,84,OFFICIAL_CONSORTIUM,한전KPS: 체코 원전 Team Korea 시운전 유지보수 참여사
 KR_NEWS_FUTURE_c72cd6cde1a93ecdf949bc171fa0fb4e8c98d1f3,028300,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: HLB
@@ -528,7 +528,7 @@ KR_NEWS_FUTURE_2e8741a7f762f49b763b8c6dc74d2700a63a7a87,298690,THEME,35,CONTEXT_
 KR_NEWS_FUTURE_01d50ea5f67fa898f24a4ce2934710259b1bad67,051600,B,84,OFFICIAL_CONSORTIUM,한전KPS: 체코 원전 Team Korea 시운전 유지보수 참여사
 KR_NEWS_FUTURE_d7f6a7e4a890fda02ed8c870bb60ca6707f4b494,051600,B,84,OFFICIAL_CONSORTIUM,한전KPS: 체코 원전 Team Korea 시운전 유지보수 참여사
 KR_NEWS_FUTURE_e8f1b617b0e6fd8c95f470274b4af534738d8bbb,051600,B,84,OFFICIAL_CONSORTIUM,한전KPS: 체코 원전 Team Korea 시운전 유지보수 참여사
-KR_KIND_IPO_2c7cedab4983c66cf28147ca4859d9c544826c0d,140070,B,64,IPO_BUSINESS_RELATION,"서플러스글로벌: 유니트론텍과 매커스는 반도체 유통 및 공급망과 관련돼 있으며, 한국전자홀딩스와 엑사이엔씨, 테크엘, 아이텍, 이엘씨, 위드텍, APS, 제이엔비, 시지트로닉스, 영광와이케이엠씨 , 마이크로투나노, 서플러스글로벌 | https://www.pinpointnews.co.kr/news/articleView.html?idxno=513429"
+KR_KIND_IPO_2c7cedab4983c66cf28147ca4859d9c544826c0d,345290,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 영광와이케이엠씨
 KR_NEWS_FUTURE_11c1c554dcd38676de47e57824f83f40b6a57c65,235980,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 메드팩토
 KR_NEWS_FUTURE_325d86f7007e7b5c989f7c212b6763c8ef0e5e6b,267270,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: HD건설기계
 KR_NEWS_FUTURE_a91ac2a0f5160861f346ab89c0ff4fa9e6019f19,089600,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: KT나스미디어
@@ -609,7 +609,7 @@ KR_NEWS_FUTURE_a136fdc569b0cda0ec86ff7cd5ae342c4bebb46f,439260,A,100,DIRECT_MENT
 KR_NEWS_FUTURE_b333d58cce5366a2080ab2357dae6ed1da3a87ef,001500,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 현대차증권
 KR_NEWS_FUTURE_60b44bf0d80710fbc3ee302f4491fe5dbe49b567,051600,B,84,OFFICIAL_CONSORTIUM,한전KPS: 체코 원전 Team Korea 시운전 유지보수 참여사
 KR_NEWS_FUTURE_085523ab7e4453d0778a8eb26d8f9cb75dafb357,051600,B,84,OFFICIAL_CONSORTIUM,한전KPS: 체코 원전 Team Korea 시운전 유지보수 참여사
-KR_KIND_IPO_91e35662f3ba43ad82764718f771af17c576e772,009830,B,76,IPO_INVESTOR,"한화솔루션: 반면 삼천당제약, 삼성화재, 옵토닉스 , JB금융지주, LG전자, 한진칼, 삼현, 신한지주, 미래에셋벤처투자, 에이피알, 한화솔루션은 상위 50위 밖으로 밀려났다 | http://www.kjdaily.com/article.php?aid=1795144275692970276"
+KR_KIND_IPO_91e35662f3ba43ad82764718f771af17c576e772,493260,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 옵토닉스
 KR_NEWS_FUTURE_d101e406e9d7b8273460d3a0ef62ab0eaaecb167,454910,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 두산로보틱스
 KR_NEWS_FUTURE_14a4d2a183a6677a86e26bac1324754804987108,006260,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: LS
 KR_NEWS_FUTURE_c06cd07b3aadaf9c01cc7144152d6f6ac81d3f10,235980,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 메드팩토
@@ -941,14 +941,13 @@ KR_NEWS_FUTURE_f82ed7c8e1ce17eb50042c03b7c8bb0af17dcc2f,192820,A,100,DIRECT_MENT
 KR_NEWS_FUTURE_2f6f4e4043d302a1b5a5f0d63232647f4ba81b6b,006360,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: GS건설
 KR_NEWS_FUTURE_b07aab19b421c4915d5998b7f077b68f45e3dd63,402340,B,82,OWNERSHIP_LINK,SK하이닉스 공식 IR 주주구조에서 SK스퀘어 최대주주 관계 확인(현재 확인일 기준; 과거 백테스트에 소급하지 않음)
 KR_NEWS_FUTURE_9bdb43c6ed35284b64552597439232ee06e6516f,035720,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 카카오
-KR_NEWS_FUTURE_2ea85903adce600a32e0b759a289bb78f60ebd84,001070,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 대한방직
 KR_NEWS_FUTURE_30a03974319e79a0a84a12ffc78d860ffe3f05bd,021320,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: KCC건설
 KR_NEWS_FUTURE_c35ef146ed289f12bf81e46ed15bb97c6ba70a99,170900,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 동아에스티
 KR_NEWS_FUTURE_9734ef3107e628b3fe74830ab5fc6d44027dc0cd,376900,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 로킷헬스케어
 KR_NEWS_FUTURE_e82d4038c83c80de6134e3a4ea65a7dfc9120899,035720,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 카카오
 KR_NEWS_FUTURE_d9547843bd409f9aede0ae679111421d6e7c76ce,010140,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 삼성중공업
-KR_KIND_IPO_6b6632799f2c79eccea798178fd0ec7a1291650b,476040,B,64,IPO_BUSINESS_RELATION,오가노이드사이언스: 싸이토젠은 엠비디 ·오가노이드사이언스 등과 협력하며 오가노이드 모델링 경험을 쌓아왔다 | https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612021435453040105278
-KR_KIND_IPO_4e1a65a5f114644b73ed9e153b3441edd9d0e097,032500,B,64,IPO_BUSINESS_RELATION,"케이엠더블유: 12월 8일 장 마감 후 애프터마켓에서는 과학기술정보통신부가 엔비디아와 AI 무선접속망(AI-RAN) 생태계 협력을 위한 양해각서(MOU)를 체결했다는 소식에 유캐스트 와 에치에프알, RFHIC, LIG아큐버, 케이엠더블유 등 5G | https://www.newsquest.co.kr/news/articleView.html?idxno=306743"
+KR_KIND_IPO_6b6632799f2c79eccea798178fd0ec7a1291650b,498150,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 엠비디
+KR_KIND_IPO_4e1a65a5f114644b73ed9e153b3441edd9d0e097,0175C0,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 유캐스트
 KR_NEWS_FUTURE_58076fe94935a0f6f018a2628da0b837e25f2d9a,282720,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 금양그린파워
 KR_NEWS_FUTURE_28d8de960a021581cf7f5528047d1a8214deb950,271560,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 오리온
 KR_NEWS_FUTURE_bc053c4e32b05c061962f25d0af77e47263fb2c3,011170,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 롯데케미칼
@@ -1017,7 +1016,7 @@ KR_NEWS_FUTURE_03f6492209ab0f067888d40d5e40ed816e8e1c9b,020560,THEME,35,CONTEXT_
 KR_NEWS_FUTURE_0db29da140f36fe161fe5ecb597950f6b74e2af3,000660,B,75,INDUSTRY_PEER,메모리 반도체 대표 경쟁/동조주
 KR_NEWS_FUTURE_8a371ccd024b0f3e937f706f3e67c2634f6bad5f,078350,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 한양디지텍
 KR_NEWS_FUTURE_7c93e33cd477fe7a1b6dc781a846f3a59330a27e,170030,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 현대공업
-KR_KIND_IPO_aab3aefc94cbbfc4276eec22765edd178e994d01,443670,B,76,IPO_INVESTOR,"에스피소프트: 이날 코스닥 시장 거래 상위종목 30위는 더즌, 아주IB투자, 매드업, 엔키화이트햇, 하나에어로 , 갤럭시아머니트리, 인텔리빅스, 폴라리스오피스, 오리엔트정공, 다날, SV인베스트먼트, 드림시큐리티, 에스피소프트 | https://www.ggilbo.com/news/articleView.html?idxno=1199736"
+KR_KIND_IPO_aab3aefc94cbbfc4276eec22765edd178e994d01,271160,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 하나에어로
 KR_NEWS_FUTURE_998119d6e2a085321838c518495637410783dd22,271560,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 오리온
 KR_NEWS_FUTURE_b2ddd748de6fd951e687d0652e5dbf83226b3c0a,318060,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 그래피
 KR_NEWS_FUTURE_37a3f9117ff459954fb5e2aa40f181f848ae2bbe,000830,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 삼성물산
@@ -1328,7 +1327,7 @@ KR_NEWS_FUTURE_703001c3731b58a9df2f11581239de9d57ec6061,051500,A,100,DIRECT_MENT
 KR_NEWS_FUTURE_5dce15a420011f4306f61e112bb7c7d5bd02a2e7,003490,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 대한항공
 KR_NEWS_FUTURE_42415fc9f2c1a28f8e5c9d690d32316cab48679f,068270,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 셀트리온
 KR_NEWS_FUTURE_0e78c5679e3b8c5d809c9d7eeda9736ec3a6bc52,020560,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 아시아나항공
-KR_KIND_IPO_76df25ebf5e8f7b635b4cb33608df801fe4863cf,035720,B,76,IPO_INVESTOR,"카카오: 8월 한국거래소에 상장예비심사를 신청한 기업은 에스텍시스템, 동원파츠, 라이드플럭스, 어피닛, 카카오, 이나이네이, 마더스제약, 우리투자제1호스팩 , 신영스팩12호 등 9개사다 | https://www.junggi.co.kr/news/articleView.html?idxno=37927"
+KR_KIND_IPO_76df25ebf5e8f7b635b4cb33608df801fe4863cf,0227D0,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 우리투자제1호스팩
 KR_NEWS_FUTURE_c9d0eddbed43e78f412fa350a98087cafdf3bc97,117730,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 티로보틱스
 KR_NEWS_FUTURE_818b92846be0be3835454e9fa245a4aba89f3c43,373220,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: LG에너지솔루션
 KR_NEWS_FUTURE_d1673c697deeaddfd5f10b445ae248225a36f923,403870,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: HPSP
@@ -1556,7 +1555,7 @@ KR_NEWS_FUTURE_0001f90be009afb286be7ea4d22c04535012648e,006400,A,100,DIRECT_MENT
 KR_NEWS_FUTURE_9358df8cde0d00ada381cd44657bc0dd605892cf,033500,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 동성화인텍
 KR_NEWS_FUTURE_a0e60ffceda9a011b83c81318544b9e061aa0ca7,321550,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 티움바이오
 KR_NEWS_FUTURE_b0f8b1f2c36c40a724cd72a694068fdabedbb83c,006400,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 삼성SDI
-KR_KIND_IPO_579399b1279d4608504332a0b8ecedbf733f8573,0222E0,B,76,IPO_INVESTOR,"아이엠스팩1호: 이 가운데 신영스팩12호 , 우리투자제1호스팩, 아이엠스팩1호 등 스팩 3곳을 제외하면 일반기업의 신규상장 예비심사 청구는 20곳이다 | http://www.thevaluenews.co.kr/news/view.php?idx=201221"
+KR_KIND_IPO_579399b1279d4608504332a0b8ecedbf733f8573,0231Y0,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 신영스팩12호
 KR_NEWS_FUTURE_0c823f5a7c83a918541e73984af00312ebeca007,476060,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 온코닉테라퓨틱스
 KR_NEWS_FUTURE_2113c59a98dfee4aa04942d471d446c4b98c48b6,078930,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: GS
 KR_NEWS_FUTURE_3a3622ca75992ea6751f75945fe76e88f622e6c7,000830,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 삼성물산
@@ -1777,7 +1776,7 @@ KR_NEWS_FUTURE_f55f8a6c637c142444c49d253385a40ac68c7790,488900,A,100,DIRECT_MENT
 KR_NEWS_FUTURE_b8bf0e60362c40077c0c64f2a6504131f57395fe,079650,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 서산
 KR_NEWS_FUTURE_62b7eb910b8c7d4ca9dc18901d7309280b60d4f1,402340,B,82,OWNERSHIP_LINK,SK하이닉스 공식 IR 주주구조에서 SK스퀘어 최대주주 관계 확인(현재 확인일 기준; 과거 백테스트에 소급하지 않음)
 KR_NEWS_FUTURE_dcd60292a4b8d0814df46a6a760c5e5ab18e88ef,051600,B,84,OFFICIAL_CONSORTIUM,한전KPS: 체코 원전 Team Korea 시운전 유지보수 참여사
-KR_KIND_IPO_4f6c3aa8317762dfdd23ae47bb2fbff00f1cdc59,434480,B,64,IPO_BUSINESS_RELATION,"모니터랩: 엔키화이트햇 , 티오리, S2W 등 공격형 AI 기업과 협력을 논의하고 있으며 모니터랩, 78리서치랩의 BAS 기술도 통합 대상이다 | https://it.chosun.com/news/articleView.html?idxno=3000000003441"
+KR_KIND_IPO_4f6c3aa8317762dfdd23ae47bb2fbff00f1cdc59,0091L0,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 엔키화이트햇
 KR_NEWS_FUTURE_c01d797f7d96785db41232a29716314867536dd5,192520,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 경남은행
 KR_NEWS_FUTURE_443826fb4a6b8d6774e00554c83569b5e5c4cb9b,453340,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 현대그린푸드
 KR_NEWS_FUTURE_9652cff8887af9032a40f9453ee854e860510479,042660,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 한화오션
@@ -2391,7 +2390,6 @@ KR_NEWS_FUTURE_09529d3181dc2ff8e224fbbc7fef78d14b7d4a07,043260,A,100,DIRECT_MENT
 KR_NEWS_FUTURE_c87f9e0d7211b6a9af389073a463dc19781f1f6f,043260,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 성호전자
 KR_NEWS_FUTURE_62d09f266f2306eb5d3fc28d53b0068d5b2d1d94,043260,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 성호전자
 KR_NEWS_FUTURE_ecfae3266d3ec428490c841c2b19303287635eff,267270,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: HD건설기계
-KR_NEWS_FUTURE_0f445b1028e4b01101e4ce1726014af2a8601b39,267270,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: HD건설기계
 KR_NEWS_FUTURE_506c5810dc52fc85dbe0d49e701215975e62cfc7,267270,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: HD건설기계
 KR_NEWS_FUTURE_2933b40d842d1583e24233cbc0f9b949a52585fb,267270,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: HD건설기계
 KR_NEWS_FUTURE_2f24ffbb8df36d7bda21f64fa4e2d667814d5edb,000660,B,75,INDUSTRY_PEER,메모리 반도체 대표 경쟁/동조주
@@ -2419,7 +2417,7 @@ KR_NEWS_FUTURE_166334411bc9e9b247d0c434b71516569f8fb956,293490,A,100,DIRECT_MENT
 KR_NEWS_FUTURE_4a6cbc6ec047b1fa507a1e06038fffd3c24f2e6e,095660,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 네오위즈
 KR_NEWS_FUTURE_b30900b7dbe4896812f2be6118e9bda203025e59,377300,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 카카오페이
 KR_NEWS_FUTURE_069acf1f0b91eec7a7c8a2560e7cfb13b4822aa7,040300,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: YTN
-KR_NEWS_FUTURE_d3cf8dc6e7eeb253a3f6fa777c68024981affdd7,020560,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 아시아나항공
+KR_NEWS_FUTURE_d3cf8dc6e7eeb253a3f6fa777c68024981affdd7,272450,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 진에어
 KR_NEWS_FUTURE_56b1ccc4e47a1aaa65b35f88ff8efa5d7a782ce7,035720,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 카카오
 KR_NEWS_FUTURE_d2b20553504cf2a5676aab082edf41c3d81aa94b,067630,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: HLB생명과학
 KR_NEWS_FUTURE_685e5fb77f853aeb844629a1be24fa8e4782749e,042660,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 한화오션
@@ -2430,3 +2428,7 @@ KR_NEWS_FUTURE_d49e7fc61b5a63c00fa53d0909f058a26cb9734b,047040,B,86,OFFICIAL_CON
 KR_NEWS_FUTURE_a4cdd390767f87f6ccd16a3428d80816f93e8a9d,402340,B,82,OWNERSHIP_LINK,SK하이닉스 공식 IR 주주구조에서 SK스퀘어 최대주주 관계 확인(현재 확인일 기준; 과거 백테스트에 소급하지 않음)
 KR_NEWS_FUTURE_dfd549739868c7a6afd8c63344917e31f3260c52,011070,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: LG이노텍
 KR_NEWS_FUTURE_2ecc4de497ecd038c2369f96324f5e1b8cda07cf,437730,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 삼현
+KR_NEWS_FUTURE_041da4636c995c5b7d2c35b988fffecf8d629117,128940,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 한미약품
+KR_NEWS_FUTURE_745fc051b7821988c83b5e6e39face9387c44593,020560,THEME,35,CONTEXT_MENTION,이벤트 원문에 상장사명 명시: 아시아나항공
+KR_NEWS_FUTURE_414dcae99431f1083537d2c2ab01a3c69b62d67e,024110,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 기업은행
+KR_NEWS_FUTURE_c5a60981b17d34c258e26871cc821c2ab3eeacbc,095660,A,100,DIRECT_MENTION,이벤트 원문에 상장사명 명시: 네오위즈

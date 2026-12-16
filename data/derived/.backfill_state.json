@@ -1,0 +1,26 @@
+{
+ "list": {
+  "last_window_end": "2026-12-16",
+  "windows": 49,
+  "treasury_rows": 136421,
+  "insider_rows": 56151,
+  "list_calls_failed": 12,
+  "truncated_queries": 360
+ },
+ "docs": {
+  "pending_before": 24330,
+  "parsed": 247,
+  "no_table": 27,
+  "failed": 185,
+  "skipped_budget": 23871,
+  "market_buy": 143
+ },
+ "last_run": {
+  "at": "2026-12-16T18:45:13",
+  "stages": [
+   "list",
+   "docs"
+  ],
+  "elapsed_sec": 4221.7
+ }
+}
