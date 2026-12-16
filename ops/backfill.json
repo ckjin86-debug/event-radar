@@ -7,6 +7,6 @@
  "window_days": 90,
  "max_pages": 40,
  "corps_budget": 3000,
- "enrich_docs": 8000,
- "enrich_seconds": 7200
+ "enrich_docs": 2000,
+ "enrich_seconds": 1800
 }
