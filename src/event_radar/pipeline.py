@@ -44,7 +44,7 @@ from event_radar.sec_universe import UNIVERSE_FILENAME, load_large_cap_universe,
 from event_radar.revisions import detect_revisions
 from event_radar.evidence_relations import discover_relations
 from event_radar.insights import market_snapshot
-from event_radar.setup_features import build_setup_map, summarize as summarize_setup
+from event_radar.setup_features import build_setup_map
 
 
 RETURN_COLUMNS = [
