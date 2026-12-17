@@ -232,8 +232,9 @@ def test_setup_features_serialization_contract():
 
 def test_badge_window_label_matches_the_source():
     filing = SetupFeatures(recent_runup=-0.05, runup_basis="RAW", source="filing")
-    assert filing.badges()[0].startswith("공시 전 5일")
+    assert "공시 전 5일" in filing.badges()[0]
     window = SetupFeatures(recent_runup=-0.05, runup_basis="EXCESS", source="event_window")
-    assert window.badges()[0].startswith("이벤트 전 5일")
+    assert "이벤트 전 5일" in window.badges()[0]
+    assert "지수 대비" in window.badges()[0]
     today = SetupFeatures(recent_runup=-0.05, runup_basis="RAW", source="market_snapshot")
-    assert today.badges()[0].startswith("최근 5일")
+    assert "최근 5일" in today.badges()[0]
