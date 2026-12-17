@@ -227,7 +227,7 @@ def enrich_five_pct_event(
     updated = dict(analysis)
     # 현재 셋업 (2026-12-17 P1): 공시 전 5거래일 수익(눌림/과열)과 20일 평균
     # 거래대금(저유동)을 일봉에서 계산해 둔다. 점수는 아니고 카드 배지·판단 근거다.
-    setup = setup_from_candles(candles, cutoff=rcept_date, source="event_window")
+    setup = setup_from_candles(candles, cutoff=rcept_date, source="filing")
     updated.update({
         "alpha_score": result["score"],
         "score_breakdown": result["breakdown"],

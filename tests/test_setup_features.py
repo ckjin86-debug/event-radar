@@ -228,3 +228,12 @@ def test_setup_features_serialization_contract():
     assert payload["pulled_back"] is True
     assert payload["badges"][0].startswith("눌림")
     assert EMPTY.as_dict()["badges"] == []
+
+
+def test_badge_window_label_matches_the_source():
+    filing = SetupFeatures(recent_runup=-0.05, runup_basis="RAW", source="filing")
+    assert filing.badges()[0].startswith("공시 전 5일")
+    window = SetupFeatures(recent_runup=-0.05, runup_basis="EXCESS", source="event_window")
+    assert window.badges()[0].startswith("이벤트 전 5일")
+    today = SetupFeatures(recent_runup=-0.05, runup_basis="RAW", source="market_snapshot")
+    assert today.badges()[0].startswith("최근 5일")

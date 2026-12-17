@@ -164,7 +164,10 @@ class SetupFeatures:
     runup_basis: Optional[str] = None  # "EXCESS" | "RAW"
     volume_trend: Optional[float] = None
     turnover_20d: Optional[float] = None
-    source: str = "none"  # "event_window" | "candles" | "market_snapshot" | "none"
+    # filing         = 5% 공시 (공시 전 5거래일)
+    # event_window   = 실현된 이벤트 창 (이벤트 전 5거래일)
+    # candles / market_snapshot = 오늘 기준 (최근 5거래일)
+    source: str = "none"
 
     @property
     def low_liquidity(self) -> bool:
@@ -182,7 +185,10 @@ class SetupFeatures:
         """카드에 그대로 붙는 짧은 근거 문구."""
         badges: list[str] = []
         if self.recent_runup is not None:
-            window = "공시 전 5일" if self.source == "event_window" else "최근 5일"
+            window = {
+                "filing": "공시 전 5일",
+                "event_window": "이벤트 전 5일",
+            }.get(self.source, "최근 5일")
             suffix = " (지수 대비)" if self.runup_basis == "EXCESS" else ""
             if self.pulled_back:
                 badges.append(f"눌림 {window} {self.recent_runup * 100:+.1f}%{suffix}")
