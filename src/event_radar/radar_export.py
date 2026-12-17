@@ -232,6 +232,13 @@ def build_five_pct_row(
         "hold_rt": hold_rt,
         "rt_var": rt_var,
         "cnt_var": cnt_var,
+        # 증감 상태 — KNOWN(실제 증감) / UNKNOWN(직전 보고 미확인·증감 미상).
+        "delta_status": (
+            score_input.get("delta_status") or analysis.get("delta_status")
+        ),
+        "prev_rcept_dt": (
+            score_input.get("prev_rcept_dt") or analysis.get("prev_rcept_dt")
+        ),
         "first_entry_dt": analysis.get("first_entry_dt") or score_input.get("first_entry_dt"),
         "avg_price": _num(analysis.get("est_avg_price")),
         "avg_price_method": signal["avg_price_method"],

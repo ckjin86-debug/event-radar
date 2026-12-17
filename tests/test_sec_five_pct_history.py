@@ -34,14 +34,18 @@ def test_document_amendment_no_is_read():
     assert detail["submission_type"] == "SCHEDULE 13D/A"
 
 
-def test_amendment_without_prior_filing_keeps_zero_delta():
+def test_amendment_without_prior_filing_marks_delta_unknown():
+    """7일 수집창에 직전 보고가 없으면 0주가 아니라 '증감 미상'으로 둔다."""
     fixture = _fixture()
     events = _collect(fixture, Path(__import__("tempfile").mkdtemp()))
     by_uid = {event.source_event_uid: event for event in events}
     analysis = by_uid["0001753926-26-002072"].raw_payload["five_pct_analysis"]
-    assert analysis["history_basis"] == "DOCUMENT_ONLY"
-    assert analysis["score_input"]["stk_rt_var"] == 0
+    assert analysis["history_basis"] == "NO_PRIOR"
+    assert analysis["delta_status"] == "UNKNOWN"
+    assert analysis["score_input"]["delta_status"] == "UNKNOWN"
+    assert analysis["score_input"]["stk_rt_var"] is None  # 0.0으로 단정하지 않는다
     assert analysis["score_input"]["stk_cnt_var"] == "-"
+    assert "증감 미상" in by_uid["0001753926-26-002072"].evidence_text
 
 
 def test_second_filing_for_same_reporter_gets_real_delta(tmp_path):

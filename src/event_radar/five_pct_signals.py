@@ -238,6 +238,23 @@ def classify_five_pct(
     if net_shares is None and diff is not None and diff > 0 and hold_rt > 0:
         net_shares = None  # %p만으로 주식수를 만들지 않는다
 
+    # 직전 보고 미확인(증감 미상) — 0주 변동과 엄밀히 구분한다.
+    # 캐노니컬 시계열에서도 직전 보고를 못 찾은 정정 보고는 "변동 없음"이
+    # 아니라 "변동을 모른다"이다. 이 상태를 0주로 단정하면 게이트가
+    # '순매수 없음'으로 떨어뜨린다.
+    delta_status = str(
+        score_input.get("delta_status") or analysis.get("delta_status") or ""
+    ).strip().upper()
+    delta_unknown = delta_status == "UNKNOWN"
+    if not delta_status and cnt_delta is None and (diff is None or diff == 0):
+        # 2026-12-17 이전 캐노니컬 행(플래그 없음)도 같은 의미로 읽는다.
+        basis = str(analysis.get("history_basis") or "").strip().upper()
+        form_text = str(
+            score_input.get("report_nm") or analysis.get("report_nm") or ""
+        ).upper()
+        if basis in {"NO_PRIOR", "DOCUMENT_ONLY"} or "/A" in form_text:
+            delta_unknown = True
+
     investor_type = str(analysis.get("investor_type") or "").upper()
     investor_label = str(analysis.get("investor_class") or "")
     freshness = str(analysis.get("freshness") or "").upper()
@@ -278,12 +295,16 @@ def classify_five_pct(
         diff,
     )
 
-    no_buy = (net_shares is not None and net_shares <= 0) or (
-        net_shares is None and (diff is None or diff <= 0)
+    no_buy = (not delta_unknown) and (
+        (net_shares is not None and net_shares <= 0)
+        or (net_shares is None and (diff is None or diff <= 0))
     )
 
     # ---- entry type ----------------------------------------------------
-    if hold_rt < 5.0 and (no_buy or (diff is not None and diff < 0)):
+    if delta_unknown:
+        # 증감 미상 — 매수·매도 어느 쪽으로도 단정하지 않는다(5% 미만은 이탈).
+        entry_type = "EXIT" if hold_rt < 5.0 else "HOLD"
+    elif hold_rt < 5.0 and (no_buy or (diff is not None and diff < 0)):
         entry_type = "EXIT"
     elif no_buy and diff is not None and diff < -0.3:
         entry_type = "EXIT"
@@ -318,6 +339,9 @@ def classify_five_pct(
     elif entry_type == "EXIT":
         signal_class = "EXIT"
         noise_reason = "5% 미만 이탈" if hold_rt < 5.0 else "순매도"
+    elif delta_unknown:
+        # 직전 보고를 찾지 못한 정정 보고 — '0주 변동'이 아니라 '증감 미상'이다.
+        signal_class, noise_reason = "NOISE", "직전 보고 미확인(증감 미상)"
     elif no_buy:
         if hold_rt < 5.0:
             signal_class, noise_reason = "EXIT", "5% 미만"
@@ -364,6 +388,8 @@ def classify_five_pct(
         entry_pts, entry_note = 15, "목적 상향"
     elif accum_count >= 2:
         entry_pts, entry_note = 12, f"{accum_count}연속 매집"
+    elif delta_unknown:
+        entry_pts, entry_note = 0, "증감 미상(직전 보고 미확인)"
     elif diff is not None and diff > 0:
         entry_pts, entry_note = 8, "지분 추가"
     else:
@@ -392,7 +418,10 @@ def classify_five_pct(
         {"factor": "주체", "points": investor_pts, "note": investor_note},
         {"factor": "진입 유형", "points": entry_pts, "note": entry_note},
         {"factor": "순매수 강도", "points": pct_pts + amount_pts,
-         "note": f"{diff:+.2f}%p · {amount_note}" if diff is not None else amount_note},
+         "note": (
+             f"{diff:+.2f}%p · {amount_note}" if diff is not None
+             else ("증감 미상(직전 보고 미확인)" if delta_unknown else amount_note)
+         )},
         {"factor": "평단 괴리", "points": gap_pts, "note": gap_note},
         {"factor": "평단 신뢰도", "points": method_pts, "note": method_note},
         {"factor": "신선도", "points": fresh_pts, "note": fresh_note},

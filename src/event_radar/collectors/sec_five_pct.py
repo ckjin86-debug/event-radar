@@ -590,24 +590,36 @@ class SecFivePctCollector:
                 if hold >= 5.0 and first_entry is None:
                     first_entry = cand["file_date"]
                 if previous is None:
-                    delta_rt = 0.0 if cand["is_amend"] else hold
-                    delta_cnt = None
+                    if cand["is_amend"]:
+                        # 수집창(7일) 안에 직전 보고가 없다 — 0주 변동이 아니라
+                        # '직전 보고 미확인(증감 미상)'이다. 파이프라인의
+                        # five_pct_series 가 캐노니컬 시계열에서 직전 보고를 찾아
+                        # 실제 증감을 채운다.
+                        delta_rt = None
+                        delta_cnt = None
+                        delta_known = False
+                    else:
+                        delta_rt = hold
+                        delta_cnt = None
+                        delta_known = True
                 else:
                     delta_rt = round(hold - float(previous["hold_rt"] or 0.0), 2)
                     if cand["numeric_shares"] > 0 and previous["numeric_shares"] > 0:
                         delta_cnt = cand["numeric_shares"] - previous["numeric_shares"]
                     else:
                         delta_cnt = None
+                    delta_known = True
                 grew = bool(
                     (delta_cnt is not None and delta_cnt > 0)
-                    or (delta_cnt is None and delta_rt > 0)
+                    or (delta_cnt is None and (delta_rt or 0) > 0)
                 )
-                streak = streak + 1 if grew else (1 if hold >= 5.0 and delta_rt > 0 else 0)
+                streak = streak + 1 if grew else (1 if hold >= 5.0 and (delta_rt or 0) > 0 else 0)
                 cand["prev"] = previous
                 cand["prev_rcept_dt"] = previous["file_date"] if previous else None
                 cand["first_entry_dt"] = first_entry or cand["file_date"]
                 cand["stk_rt_var"] = delta_rt
                 cand["stk_cnt_var"] = delta_cnt
+                cand["delta_known"] = delta_known
                 cand["accum_count"] = max(1, streak) if (grew or not cand["is_amend"]) else 0
                 cand["purpose"] = "경영권 영향" if cand["is_13d"] else "단순투자"
                 cand["history"] = [
@@ -633,7 +645,7 @@ class SecFivePctCollector:
         is_13d = cand["is_13d"]
         is_amend = cand["is_amend"]
         prev = cand.get("prev")
-        stk_rt_var = cand.get("stk_rt_var", 0.0 if is_amend else hold_rt)
+        stk_rt_var = cand.get("stk_rt_var", None if is_amend else hold_rt)
         delta_cnt = cand.get("stk_cnt_var")
         if isinstance(prev, dict) and prev.get("purpose"):
             prev_purpose = prev["purpose"]
@@ -661,7 +673,9 @@ class SecFivePctCollector:
             f"{cand['summary_snippet'] or 'Official SEC Ownership Filing'}"
         )
         # 교차 확인: 같은 (발행사, 보고자)의 직전 보고가 있으면 그 변화가
-        # 진짜 증감이다. 없으면 문서가 정정이라 할 때만 0으로 둔다.
+        # 진짜 증감이다. 수집창에 없으면 0주로 단정하지 않고 증감 미상
+        # (delta_status=UNKNOWN)으로 둔 뒤, 파이프라인이 캐노니컬 시계열에서
+        # 직전 보고를 찾아 채운다.
         item = {
             "market": "US",
             "rcept_no": adsh,
@@ -677,6 +691,8 @@ class SecFivePctCollector:
             "stk_cnt_var": stk_cnt_var,
             "hold_stock_rt": hold_rt,
             "stk_rt_var": stk_rt_var,
+            "prev_rcept_no": prev["adsh"] if isinstance(prev, dict) else None,
+            "delta_status": "KNOWN" if cand.get("delta_known", True) else "UNKNOWN",
             "curr_purpose": curr_purpose,
             "prev_purpose": prev_purpose,
             "report_resn": report_resn,
@@ -709,8 +725,9 @@ class SecFivePctCollector:
         if cand["missing_fields"]:
             analysis["missing_fields"] = cand["missing_fields"]
         analysis["history_basis"] = (
-            "REPORTER_WINDOW" if prev else ("DOCUMENT_ONLY" if cand["is_amend"] else "FIRST_FILING")
+            "REPORTER_WINDOW" if prev else ("NO_PRIOR" if cand["is_amend"] else "FIRST_FILING")
         )
+        analysis["delta_status"] = "KNOWN" if cand.get("delta_known", True) else "UNKNOWN"
         analysis["sec_form"] = {
             "efst_form": cand["form_label"],
             "document_type": cand["document_type"],
@@ -731,6 +748,8 @@ class SecFivePctCollector:
             facts.append(f"보유비율 {hold_rt}%")
         if isinstance(stk_rt_var, (int, float)) and stk_rt_var:
             facts.append(f"보유비율 증감 {stk_rt_var}%p")
+        elif stk_rt_var is None and is_amend:
+            facts.append("직전 보고 미확인(증감 미상)")
         if hold_cnt and hold_cnt != "-":
             facts.append(f"보유주식수 {hold_cnt}주")
         evidence_text = " · ".join(facts)

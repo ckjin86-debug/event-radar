@@ -33,6 +33,7 @@ from event_radar.backtest.strategies import evaluate_strategies, StrategyResult
 from event_radar.scoring import ScoreInput, ScoreResult, calculate_event_score
 from event_radar.five_pct_backtest import enrich_five_pct_backtests
 from event_radar.five_pct_pricing import enrich_five_pct_prices, write_price_cache
+from event_radar.five_pct_series import apply_sec_series
 from event_radar.export import export_site_data
 from event_radar.collectors.base import Collector
 from event_radar.collectors.news_future import (
@@ -535,6 +536,12 @@ def run_pipeline(
     # otherwise the pre-policy backlog would stay public indefinitely.
     sec_universe = load_large_cap_universe(config.config_dir / UNIVERSE_FILENAME)
     current_events = prune_non_large_cap_sec_events(current_events, sec_universe)
+
+    # 5.7. 미국 5% 정정 보고(13D/A·13G/A) 시계열 매칭 — 수집기는 7일
+    # 수집창 안에서만 직전 보고를 찾으므로, 창 밖의 직전 보고를 캐노니컬
+    # 시계열에서 다시 찾아 주식수·지분율 증감을 복원한다. 직전 보고가
+    # 전혀 없으면 0주가 아니라 '증감 미상'으로 표시한다.
+    current_events = apply_sec_series(current_events)
 
     # 6. Save updated canonical data
     save_canonical_events(current_events, events_csv)

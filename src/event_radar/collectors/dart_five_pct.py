@@ -369,6 +369,14 @@ class DartFivePctCollector:
         # purpose (see _enrich_latest_with_document).
         if processed.get("purpose_source"):
             payload["purpose_source"] = processed["purpose_source"]
+        # 미국 SEC 13D/G 정정 보고의 증감 상태 — 직전 보고를 확인했으면 KNOWN,
+        # 7일 수집창에도 캐노니컬 시계열에도 없으면 UNKNOWN(0주 단정 금지).
+        # KR 행(processed에 없는 경우)에는 키를 넣지 않는다.
+        if processed.get("delta_status"):
+            payload["delta_status"] = processed["delta_status"]
+            payload["score_input"]["delta_status"] = processed["delta_status"]
+        if processed.get("prev_rcept_no"):
+            payload["score_input"]["prev_rcept_no"] = processed["prev_rcept_no"]
         return payload
 
     # ------------------------------------------------------------------
