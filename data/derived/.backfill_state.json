@@ -2,25 +2,25 @@
  "list": {
   "last_window_end": "2026-12-17",
   "windows": 49,
-  "treasury_rows": 239970,
-  "insider_rows": 73067,
+  "treasury_rows": 240071,
+  "insider_rows": 73737,
   "list_calls_failed": 12,
-  "truncated_queries": 360
+  "truncated_queries": 520
  },
  "docs": {
-  "pending_before": 24172,
-  "parsed": 378,
-  "no_table": 42,
-  "failed": 286,
-  "skipped_budget": 23466,
-  "market_buy": 141
+  "pending_before": 24014,
+  "parsed": 120,
+  "no_table": 5,
+  "failed": 108,
+  "skipped_budget": 23781,
+  "market_buy": 67
  },
  "last_run": {
-  "at": "2026-12-17T03:37:37",
+  "at": "2026-12-17T16:33:01",
   "stages": [
    "list",
    "docs"
   ],
-  "elapsed_sec": 2468.0
+  "elapsed_sec": 2540.0
  }
 }
