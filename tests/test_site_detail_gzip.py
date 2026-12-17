@@ -101,3 +101,13 @@ def test_materialize_check_fails_without_details(tmp_path):
         capture_output=True, text=True, check=False,
     )
     assert result.returncode == 1
+
+
+def test_detail_page_falls_back_to_gzip_in_the_browser():
+    """평문이 없는 배포(site/ 만 체크아웃)에서도 상세 페이지가 열려야 한다."""
+    script = (ROOT / "site" / "js" / "event-detail.js").read_text(encoding="utf-8")
+    assert 'fetch("data/event_details.json")' in script
+    assert 'fetch("data/event_details.json.gz")' in script
+    assert 'new DecompressionStream("gzip")' in script
+    # 실패한 프라미스를 캐시하면 재시도가 막힌다.
+    assert "_detailsPromise = null" in script

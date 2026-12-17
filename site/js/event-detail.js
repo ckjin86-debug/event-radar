@@ -2,6 +2,40 @@
  * Detailed event view controller.
  */
 
+/**
+ * 상세 JSON 로더.
+ *
+ * 2026-12-17: `data/event_details.json`(89MB)은 GitHub 100MB 푸시 하드리밋 대응으로
+ * 저장소에 gzip(`data/event_details.json.gz`, 1/8 크기)으로만 커밋되고, Pages 배포
+ * 때 평문으로 풀린다. 평문이 없는 배포(예: site/ 만 체크아웃한 배포)에서도 상세가
+ * 열리도록, 평문이 없으면 브라우저에서 gz 를 풀어 읽는다(DecompressionStream).
+ */
+let _detailsPromise = null;
+
+async function loadEventDetails() {
+  if (_detailsPromise) return _detailsPromise;
+  _detailsPromise = (async () => {
+    try {
+      const plain = await fetch("data/event_details.json");
+      if (plain.ok) return plain.json();
+    } catch (err) {
+      console.warn("event_details.json 평문 로드 실패 — gzip 대체 경로 시도", err);
+    }
+    const packed = await fetch("data/event_details.json.gz");
+    if (!packed.ok) throw new Error("Failed to load event_details.json(.gz)");
+    if (typeof DecompressionStream === "undefined" || !packed.body) {
+      throw new Error("이 브라우저는 gzip 상세 데이터를 지원하지 않습니다");
+    }
+    const stream = packed.body.pipeThrough(new DecompressionStream("gzip"));
+    return new Response(stream).json();
+  })().catch((err) => {
+    // 실패한 프라미스를 캐시하지 않는다 — 다시 열면 재시도한다.
+    _detailsPromise = null;
+    throw err;
+  });
+  return _detailsPromise;
+}
+
 async function initEventDetail() {
   const params = new URLSearchParams(window.location.search);
   const eventId = params.get("id");
@@ -17,9 +51,7 @@ async function initEventDetail() {
   }
 
   try {
-    const resp = await fetch("data/event_details.json");
-    if (!resp.ok) throw new Error("Failed to load event_details.json");
-    const allDetails = await resp.json();
+    const allDetails = await loadEventDetails();
     const detail = allDetails[eventId];
 
     if (!detail) {

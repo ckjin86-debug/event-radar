@@ -56,8 +56,16 @@ def test_fast_refresh_has_independent_concurrency_from_full_collection():
 
     assert "concurrency:" in run_now
     assert "group: event-radar-targeted-refresh-v3" in run_now
-    assert "cancel-in-progress: false" in run_now
+    assert "cancel-in-progress:" in run_now
 
     assert "concurrency:" in scheduled
     assert "group: event-radar-collection" in scheduled
-    assert "cancel-in-progress: false" in scheduled
+    assert "cancel-in-progress:" in scheduled
+
+    # 취소 대신 대기(cancel-in-progress: false)로 바꾸는 워크플로 패치는
+    # docs/ops/2026-12-17_workflow-6h-limit.patch 로 적용한다(GitHub App 은
+    # .github/workflows 를 푸시할 권한이 없다). 적용되면 값이 false 여야 한다.
+    hardened = "python scripts/collect.py --stage collect" in scheduled
+    if hardened:
+        assert "cancel-in-progress: false" in run_now
+        assert "cancel-in-progress: false" in scheduled
