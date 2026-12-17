@@ -1,12 +1,12 @@
 {
- "_note": "DART 장기 백필 설정 — scripts/collect.py 가 이 파일을 읽어 파이프라인 뒤에 scripts/backfill_dart_history.py 를 실행한다. 워크플로우는 건드리지 않는다. 끝나면 enabled=false 로 바꾼다.",
+ "_note": "DART 장기 백필 설정 — scripts/collect.py --stage backfill 이 이 파일을 읽어 scripts/backfill_dart_history.py 를 실행한다(워크플로 collect.yml 의 'DART long-range backfill (budgeted)' 단계, 상한 30분). 2026-12-17: 한 실행이 6시간 잡 한도를 넘겨 cancelled 되던 문제를 막기 위해 예산을 줄였다 — 파이프라인(수집 130분 + 분석 120분) + 백필(≤25분)이 345분 잡 타임아웃 안에 들어온다. 끝나면 enabled=false 로 바꾼다.",
  "enabled": true,
  "stages": "list,docs",
  "treasury_start": "2015-01-01",
  "insider_start": "2025-01-01",
  "window_days": 90,
- "max_pages": 40,
- "corps_budget": 3000,
- "enrich_docs": 2000,
- "enrich_seconds": 1800
+ "max_pages": 20,
+ "corps_budget": 2000,
+ "enrich_docs": 1200,
+ "enrich_seconds": 1200
 }

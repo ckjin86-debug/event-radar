@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# gzip 배포 자산(사이트 상세 JSON)은 바이너리로 취급한다.
+*.gz binary

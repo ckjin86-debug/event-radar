@@ -57,6 +57,7 @@ from event_radar.five_pct_rules import (
 )
 from event_radar.models import Event
 from event_radar.prices.base import PriceProvider
+from event_radar.setup_features import from_candles as setup_from_candles
 
 
 # The VWAP window needs at most 40 trading days before the filing candle
@@ -224,6 +225,9 @@ def enrich_five_pct_event(
             method = ""
 
     updated = dict(analysis)
+    # 현재 셋업 (2026-12-17 P1): 공시 전 5거래일 수익(눌림/과열)과 20일 평균
+    # 거래대금(저유동)을 일봉에서 계산해 둔다. 점수는 아니고 카드 배지·판단 근거다.
+    setup = setup_from_candles(candles, cutoff=rcept_date, source="event_window")
     updated.update({
         "alpha_score": result["score"],
         "score_breakdown": result["breakdown"],
@@ -254,6 +258,7 @@ def enrich_five_pct_event(
             if item.get("price_source")
             else None
         ),
+        "setup": setup.as_dict(),
     })
     return ev.model_copy(update={"five_pct_analysis": updated})
 

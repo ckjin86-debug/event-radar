@@ -1,6 +1,7 @@
 """Export canonical data to public JSON contracts for GitHub Pages."""
 
 from __future__ import annotations
+import gzip
 import json
 import re
 from zoneinfo import ZoneInfo
@@ -127,6 +128,10 @@ def _is_public_news_event(
 ) -> bool:
     if ev.source_name != "NEWS_FUTURE":
         return True
+    # 무산·철회·실패로 끝난 사건은 "앞으로 올 촉매"가 아니다(2026-12-17 P1).
+    # 캐노니컬에는 status=CANCELLED 로 남기고, 공개 목록·레이더에서 뺍는다.
+    if ev.status == "CANCELLED":
+        return False
     if ev.ingest_mode == "AUTO" and (ev.needs_review or is_news_digest(ev.event_name)):
         return False
     if ev.ingest_mode == "AUTO" and ev.evidence_text and extract_future_catalyst(ev.evidence_text, ev.announced_at.date()) is None:
@@ -228,6 +233,7 @@ def _analyze_historical_peers(
     event_securities: dict[str, list[EventSecurity]],
     event_returns_df: Any,
     as_of: date | None = None,
+    setup: Any = None,
 ) -> tuple[Any, BacktestSummary, list[StrategyResult], ScoreResult]:
     """Build one no-lookahead historical study and its score for an event."""
     securities = event_securities.get(event.event_id, [])
@@ -267,9 +273,38 @@ def _analyze_historical_peers(
             median_abnormal_return=summary.median_abnormal_return,
             win_rate=summary.win_rate,
             robustness_score=robustness,
+            # 셋업 축이 상수 12점이 되지 않도록 실제 피처를 넘긴다(2026-12-17).
+            recent_runup=getattr(setup, "recent_runup", None),
+            volume_trend=getattr(setup, "volume_trend", None),
+            low_liquidity=bool(getattr(setup, "low_liquidity", False)),
         )
     )
     return peer_df, summary, strategies, score
+
+
+def _setup_summary(setup_features: dict[str, Any]) -> dict:
+    """metadata 용 셋업 집계 — 몇 건이 실제 가격 근거를 가졌는지."""
+    items = [value for value in setup_features.values() if value is not None]
+    by_source: dict[str, int] = {}
+    low_liquidity = 0
+    pulled_back = 0
+    with_runup = 0
+    for item in items:
+        source = str(getattr(item, "source", "none"))
+        by_source[source] = by_source.get(source, 0) + 1
+        if getattr(item, "recent_runup", None) is not None:
+            with_runup += 1
+        if getattr(item, "low_liquidity", False):
+            low_liquidity += 1
+        if getattr(item, "pulled_back", False):
+            pulled_back += 1
+    return {
+        "events": len(items),
+        "with_runup": with_runup,
+        "pulled_back": pulled_back,
+        "low_liquidity": low_liquidity,
+        "by_source": by_source,
+    }
 
 
 def _derive_anchor_status(ev: Event, securities: list[EventSecurity]) -> str:
@@ -302,6 +337,7 @@ def export_site_data(
     market_snapshots: dict | None = None,
     anchor_status: dict[str, str] | None = None,
     price_provider=None,
+    setup_features: dict[str, Any] | None = None,
 ) -> None:
     """Generate public JSON files for static GitHub Pages.
 
@@ -337,6 +373,7 @@ def export_site_data(
             event_securities=event_securities,
             event_returns_df=event_returns_df,
             as_of=today,
+            setup=(setup_features or {}).get(ev.event_id),
         )
         for ev in visible_events
     }
@@ -669,6 +706,8 @@ def export_site_data(
         }
         window_start = ev.window_start or ev.event_date
         window_end = ev.window_end or ev.event_date
+        setup_obj = (setup_features or {}).get(ev_id)
+        setup_payload = setup_obj.as_dict() if setup_obj is not None and hasattr(setup_obj, "as_dict") else None
 
         details_map[ev_id] = {
             "event_id": ev_id,
@@ -689,6 +728,8 @@ def export_site_data(
             "source_url": ev.source_url,
             "evidence_text": ev.evidence_text,
             "score_breakdown": score_breakdown,
+            # 현재 셋업 근거 — 눌림(공시 전 5일)·과열·거래대금·저유동 배지.
+            "setup": setup_payload,
             "insight": insights[ev_id],
             "revisions": ev_revs,
             "related_securities": ev_secs,
@@ -718,10 +759,19 @@ def export_site_data(
             "latest_update": now.replace(tzinfo=ZoneInfo('Asia/Seoul')).isoformat(),
         }
 
-    (out_path / "event_details.json").write_text(
-        json.dumps(details_map, ensure_ascii=False, allow_nan=False, indent=2),
-        encoding="utf-8",
-    )
+    details_json = json.dumps(details_map, ensure_ascii=False, allow_nan=False, indent=2)
+    (out_path / "event_details.json").write_text(details_json, encoding="utf-8")
+    # GitHub 는 100MB 이상 파일 푸시를 거부한다. 이 파일은 2026-12-17 에 89MB
+    # (하루 +4.7MB)까지 커져 2~3일 안에 18:00 정기 수집의 커밋이 실패할 상태였다.
+    # 원본(.json)은 git 추적에서 빼고(generated artifact) 1/8 크기의 .gz 만
+    # 커밋한다 — Pages 배포 워크플로가 배포 직전에 풀어서 올린다
+    # (scripts/materialize_site_data.py). 소비자(사이트 JS·미니앱·페이퍼
+    # 트레이딩)는 배포된 평문 파일을 그대로 읽으므로 계약은 바뀌지 않는다.
+    # mtime=0 으로 고정해 같은 내용이면 같은 바이트가 되게 한다(불필요한 diff 방지).
+    with open(out_path / "event_details.json.gz", "wb") as raw, gzip.GzipFile(
+        filename="", mode="wb", fileobj=raw, compresslevel=9, mtime=0,
+    ) as handle:
+        handle.write(details_json.encode("utf-8"))
 
     news_candidates = sum(1 for ev in analysis_events if ev.source_name == "NEWS_FUTURE")
     news_visible = sum(1 for ev in visible_events if ev.source_name == "NEWS_FUTURE")
@@ -738,6 +788,7 @@ def export_site_data(
         "news_visible": news_visible,
         "version": "1.0.0",
         "collector_status": collector_status or {},
+        "setup": _setup_summary(setup_features or {}),
     }
 
     # Market-split radar contract (design 2026-12-09). Additive: the files

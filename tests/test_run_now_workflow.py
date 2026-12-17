@@ -45,13 +45,19 @@ def test_collection_job_does_not_hold_pages_environment_while_collecting():
 
 
 def test_fast_refresh_has_independent_concurrency_from_full_collection():
+    """2026-12-17: 진행 중인 실행을 죽이지 않는다(취소 → 대기).
+
+    취소된 실행은 커밋·배포 단계에 도달하지 못해 그 실행의 수집분이 사라진다
+    (실행 49881878650). 그룹은 여전히 분리해 수동 실행과 정기 실행이 서로의
+    큐를 막지 않게 한다.
+    """
     run_now = _workflow("run-now.yml")
     scheduled = _workflow("collect.yml")
 
     assert "concurrency:" in run_now
     assert "group: event-radar-targeted-refresh-v3" in run_now
-    assert "cancel-in-progress: true" in run_now
+    assert "cancel-in-progress: false" in run_now
 
     assert "concurrency:" in scheduled
     assert "group: event-radar-collection" in scheduled
-    assert "cancel-in-progress: true" in scheduled
+    assert "cancel-in-progress: false" in scheduled

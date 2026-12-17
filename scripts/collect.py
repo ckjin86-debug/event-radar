@@ -236,24 +236,49 @@ def main():
         action="store_true",
         help="Fast refresh: collect future news, merge relations, and preserve existing backtest returns.",
     )
+    parser.add_argument(
+        "--stage",
+        choices=("all", "collect", "analyze", "backfill"),
+        default="all",
+        help=(
+            "all=수집·분석·익스포트(기본), "
+            "collect=수집 후 캐노니컬 저장까지만(워크플로 체크포인트 커밋용), "
+            "analyze=저장된 캐노니컬로 관계해석·백테스트·사이트 익스포트만, "
+            "backfill=ops/backfill.json 예산만큼 DART 장기 백필만."
+        ),
+    )
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent.parent
+    if args.stage == "backfill":
+        # 백필만 따로 — 워크플로가 체크포인트 커밋 뒤에 별도 단계로 돌린다.
+        # 실패해도 수집·분석 결과에는 손대지 않는다(run_backfill_* 내부 처리).
+        run_backfill_if_configured(root)
+        return
+    stop_after_collect = args.stage == "collect"
+    analyze_only = args.stage == "analyze"
     config = PipelineConfig(
         data_dir=root / "data",
         site_dir=root / "site",
         config_dir=root / "config",
-        refresh_market_prices=not args.skip_price_fetch,
+        # 수집 단계는 시세 네트워크를 쓰지 않는다 — 분석 단계가 이어서 받는다.
+        refresh_market_prices=not args.skip_price_fetch and not stop_after_collect,
         refresh_public_registry=not args.skip_price_fetch,
+        stop_after_collect=stop_after_collect,
     )
 
-    collectors = (
-        prepare_fast_refresh_collectors(root)
-        if args.skip_price_fetch
-        else build_collectors(root)
-    )
+    if analyze_only:
+        collectors = []
+    elif args.skip_price_fetch:
+        collectors = prepare_fast_refresh_collectors(root)
+    else:
+        collectors = build_collectors(root)
 
     print("=== Starting Event Radar Collection Pipeline ===")
+    print(
+        f"stage={args.stage} "
+        f"budget={os.getenv('EVENT_RADAR_TIME_BUDGET_SEC') or 'default'}"
+    )
     report = run_pipeline(
         collectors=collectors,
         config=config,
@@ -271,10 +296,21 @@ def main():
     print(f"Successful sources: {', '.join(report.successful_sources)}")
     if report.failed_sources:
         print(f"Failed sources (graceful): {', '.join(report.failed_sources)}")
+    if report.skipped_budget_sources:
+        print(
+            "::warning::시간 예산 초과로 건너뛴 수집기: "
+            + ", ".join(report.skipped_budget_sources)
+        )
+    if report.budget_exhausted:
+        print("::warning::시간 예산이 소진되어 일부 단계를 건너뛰었습니다(수집분은 저장됨).")
     print(f"New revisions recorded: {report.new_revisions_count}")
+    if report.stopped_after_collect:
+        print("수집 단계 완료 — 캐노니컬 저장 후 종료(체크포인트 커밋 대상).")
+        return
 
     # 데이터 백필은 파이프라인 뒤에 — 실패해도 위 결과는 이미 파일로 남아 있다.
-    run_backfill_if_configured(root)
+    if args.stage == "all":
+        run_backfill_if_configured(root)
 
 
 if __name__ == "__main__":

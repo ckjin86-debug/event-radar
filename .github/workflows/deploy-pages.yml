@@ -29,6 +29,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # 평문 event_details.json 은 git 추적 대상이 아니다(.gitignore, 100MB 리밋
+      # 대응). 체크아웃에는 event_details.json.gz 만 있으므로 배포 전에 풀어 놓는다.
+      - name: Materialize site detail JSON
+        run: python scripts/materialize_site_data.py --check
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

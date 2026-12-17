@@ -33,6 +33,7 @@ from event_radar.collectors.news_future import (
 )
 from event_radar.five_pct_signals import classify_five_pct, sort_key
 from event_radar.leading_catalyst import LeadingMaterial, leading_material, recent_disclosures
+from event_radar.setup_features import SetupFeatures
 from event_radar.models import Event, EventSecurity
 from event_radar.price_plan import build_price_plan, load_config as load_plan_config
 from event_radar.prices.sanity import sanitize_history
@@ -99,6 +100,9 @@ PLAN_MARKETS = {"KR": "^KS11", "US": "^GSPC"}
 PLAN_LOOKBACK_DAYS = 520
 # 계산 범위 — 신호 게이트를 통과한 행만 계획을 만든다(효율 우선).
 PLAN_SIGNAL_CLASSES = {"HIGH_IMPACT", "WATCH"}
+# 저유동(20일 평균 거래대금 1억원 미만) 일정의 impact 상한 — 12-16 백테스트
+# 유동성 필터를 화면 판단에 반영한다(추정값으로 점수를 만들지 않고 상한만 본다).
+LOW_LIQUIDITY_IMPACT_CAP = 55
 
 MAX_ACTIONABLE_ROWS = 140
 MAX_MONTH_ROWS = 80
@@ -257,6 +261,9 @@ def build_five_pct_row(
     backtest = _compact_backtest(analysis)
     if backtest:
         row["backtest"] = backtest
+    # 공시 전 5거래일 눌림·저유동 배지 (파이프라인 5% enrichment 가 계산).
+    if isinstance(analysis.get("setup"), dict):
+        row["setup"] = analysis["setup"]
     if analysis.get("missing_fields"):
         row["missing_fields"] = analysis["missing_fields"]
     if analysis.get("sec_form"):
@@ -328,6 +335,22 @@ def _catalyst_impact(
         breakdown.append({"factor": "방향성", "points": -10, "note": "물량 부담(오버행)"})
         score -= 10
     return max(0, min(100, score)), breakdown
+
+
+def _schedule_setup(leading: Optional[LeadingMaterial]) -> Optional[dict]:
+    """일정 행의 셋업 근거 — 눌림/과열·거래대금·저유동 배지."""
+    if leading is None or not leading.available:
+        return None
+    features = SetupFeatures(
+        recent_runup=(leading.ret5 / 100 if leading.ret5 is not None else None),
+        runup_basis="RAW",
+        volume_trend=leading.turnover_ratio,
+        turnover_20d=leading.turnover_20d,
+        source="candles",
+    )
+    payload = features.as_dict()
+    payload["low_liquidity"] = bool(leading.low_liquidity)
+    return payload
 
 
 def build_schedule_rows(
@@ -458,6 +481,19 @@ def build_schedule_rows(
                 "note": " · ".join(leading.signals[:3]) or "수급 신호",
             }]
             stats["leading_boosted"] = stats.get("leading_boosted", 0) + 1
+        if leading is not None and leading.low_liquidity and impact > LOW_LIQUIDITY_IMPACT_CAP:
+            # 저유동 종목은 체결·슬리피지가 나쁘다 — 같은 촉매라도 목록 상단을
+            # 차지하지 않도록 impact 상한을 낮춘다.
+            stats["low_liquidity_capped"] = stats.get("low_liquidity_capped", 0) + 1
+            impact_breakdown = list(impact_breakdown) + [{
+                "factor": "저유동 상한",
+                "points": LOW_LIQUIDITY_IMPACT_CAP - impact,
+                "note": (
+                    f"20일 평균 거래대금 {(leading.turnover_20d or 0) / 1e8:.1f}억 · "
+                    f"상한 {LOW_LIQUIDITY_IMPACT_CAP}"
+                ),
+            }]
+            impact = LOW_LIQUIDITY_IMPACT_CAP
         rows.append({
             "event_id": ev.event_id,
             "market": ev.country,
@@ -483,9 +519,78 @@ def build_schedule_rows(
             "source_name": ev.source_name,
             "source_url": ev.source_url,
             "leading": leading.as_dict() if leading is not None else None,
+            "setup": _schedule_setup(leading),
         })
     rows.sort(key=lambda row: (not row["actionable"], row["d_day"], -row["impact_score"]))
+    rows = collapse_schedule_rows(rows, stats=stats)
+    rows.sort(key=lambda row: (not row["actionable"], row["d_day"], -row["impact_score"]))
     return rows
+
+
+def _schedule_group_key(row: dict) -> Optional[tuple[str, str, str]]:
+    """같은 사건을 묶는 표시 계층 키 — (종목, 날짜).
+
+    일정 탭의 중복은 같은 사건을 여러 매체가 다른 각도로 쓴 기사다
+    (2026-12-17 실측: 일정 405행 중 161행이 같은 (종목, 날짜)). 제목 토큰
+    유사도(news_dedupe)는 다른 각도 기사를 합치지 못하므로 표시 단계에서
+    (종목, 날짜)로 붙는다. 종목이 없는 시장 전체형 일정은 회사명으로 묶고,
+    둘 다 없으면 묶지 않는다(다른 사건을 합칠 수 없다).
+    """
+    date_key = str(row.get("window_start") or row.get("event_date") or "")
+    if not date_key:
+        return None
+    ticker = str(row.get("ticker") or "").strip()
+    if ticker:
+        return "T", ticker, date_key
+    company = re.sub(r"[^0-9A-Za-z가-힣]", "", str(row.get("company") or "")).lower()
+    if len(company) >= 3:
+        return "C", company, date_key
+    return None
+
+
+def collapse_schedule_rows(
+    rows: list[dict],
+    stats: Optional[dict] = None,
+) -> list[dict]:
+    """같은 (종목, 날짜) 일정을 대표 1행 + ``also_reported`` 로 접는다.
+
+    대표는 그룹에서 ``impact_score`` 가 가장 높은 행(동률이면 근거가 많은
+    ``leading``, 그다음 event_id)이다. 캐노니컬은 그대로 두고 표시 계층만
+    접으므로 원문·출처은 ``also_event_ids`` 로 남는다.
+    """
+    groups: dict[tuple[str, str, str], list[dict]] = {}
+    passthrough: list[dict] = []
+    for row in rows:
+        key = _schedule_group_key(row)
+        if key is None:
+            passthrough.append(row)
+            continue
+        groups.setdefault(key, []).append(row)
+
+    collapsed: list[dict] = list(passthrough)
+    merged_rows = 0
+    for group in groups.values():
+        representative = max(
+            group,
+            key=lambda item: (
+                int(item.get("impact_score") or 0),
+                1 if item.get("leading") else 0,
+                str(item.get("event_id") or ""),
+            ),
+        )
+        if len(group) > 1:
+            merged_rows += len(group) - 1
+            representative = dict(representative)
+            representative["also_reported"] = len(group) - 1
+            representative["also_event_ids"] = [
+                item["event_id"] for item in group
+                if item["event_id"] != representative["event_id"]
+            ][:8]
+        collapsed.append(representative)
+    if stats is not None:
+        stats["collapsed_rows"] = merged_rows
+        stats["rows_before_collapse"] = len(rows)
+    return collapsed
 
 
 def build_overlap_rows(

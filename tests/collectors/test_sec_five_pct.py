@@ -115,7 +115,10 @@ def test_first_reporting_person_wins_over_joint_totals():
     # (22.1% / 2,064,698) summed over all three reporting persons.
     assert analysis["score_input"]["hold_stock_rt"] == 16.8
     assert analysis["score_input"]["hold_stock_cnt"] == "1,565,080"
-    assert analysis["alpha_score"] == 1
+    # 2026-12-17 P0: 이 13D의 Item 4 원문('hereby amended' 의 'eb')이 단어 경계
+    # 없는 CB/BW/EB 정규식에 걸려 CB/메자닌 -2점이 붙던 오판정을 고쳤다.
+    # 정상 점수는 3점(1 + 2)이다.
+    assert analysis["alpha_score"] == 3
     assert analysis["factor_scores"]["s3_purpose"] == 3
 
 

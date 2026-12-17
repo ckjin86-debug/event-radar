@@ -10,6 +10,11 @@ build/
 .DS_Store
 Thumbs.db
 
+# 사이트 상세 JSON — 89MB(2026-12-17)로 100MB 푸시 하드리밋에 걸린다.
+# 저장소에는 1/8 크기의 event_details.json.gz 만 커밋하고, 평문은 파이프라인
+# 산출물로 둔다. Pages 배포는 scripts/materialize_site_data.py 가 gz 를 풀어 올린다.
+site/data/event_details.json
+
 # DART 원문 파싱 캐시 (실행 간 재사용, 저장소에는 올리지 않음)
 data/cache/dart_docs/
 

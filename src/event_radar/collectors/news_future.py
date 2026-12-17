@@ -130,6 +130,59 @@ def _headline_of(text: str) -> str:
     return head[:160]
 
 
+# ----------------------------------------------------------------------
+# 부정·종결 결과 판정 (status=CANCELLED)
+# ----------------------------------------------------------------------
+# 이미 무산·철회·실패한 사건을 '앞으로 올 촉매'로 남기면 부호가 뒤집힌 매수
+# 후보가 된다(2026-12-16 백테스트: 이탈 공시 D+60 -14.1%). 제목이 **사건 자체를
+# 부정**할 때만 CANCELLED 로 내린다 — "~우려", "~가능성", "~전망" 같은 조건문은
+# 아직 일어나지 않은 일이므로 그대로 EXPECTED 로 둔다.
+_EVENT_NOUN = (
+    r"인수|매수|매각|합병|분할|합작|제휴|계약|협상|담판|임상|시험|상장|출시|가동|착공|"
+    r"승인|허가|인가|수주|공급|투자|유치|증자|감자|결합|거래|청약|공개매수|주총|소송|항소|영업양수도"
+)
+_TERMINATION = r"철회|무산|결렬|중단|포기|부결|취소|실패|불발|반려|파기|해지|유찰"
+# 사건 명사 ↔ 종결 동사가 한 절 안에서 가까이 붙은 경우만 본다.
+# (f-string 안의 수량자 `{0,6}` 은 중괄호를 두 번 써야 리터럴로 남는다.)
+_NEGATIVE_OUTCOME_RE = re.compile(
+    rf"(?:{_EVENT_NOUN})\s*(?:기\s*)?(?:[가-힣0-9]{{0,6}}\s*)?(?:{_TERMINATION})"
+    rf"|(?:{_TERMINATION})\s*(?:된\s*)?(?:{_EVENT_NOUN})",
+)
+# 조건·전망·우려 표현 — 아직 결과가 아니다(제목에 함께 있으면 CANCELLED 로 보지 않음).
+_CONDITIONAL_RE = re.compile(
+    r"가능성|우려|전망|관측|예상|검토|논의|미지수|불확실|리스크|차질|위기|만큼|여부"
+)
+# 부정어 자체가 부정된 경우("철회하지 않기로").
+_NEGATED_TERMINATION_RE = re.compile(
+    rf"(?:{_TERMINATION})\s*(?:하지|되지|치\s*않|지\s*않|\S{{0,2}}\s*없이)"
+)
+
+
+def negative_outcome_verdict(text: str) -> Optional[str]:
+    """Return the matched termination phrase when the headline negates the event.
+
+    ``None`` means "not a concluded negative outcome" — either the headline has
+    no termination word, the word is conditional ("무산 가능성"), or it is
+    negated itself ("철회하지 않기로"). Only the headline (first clause) is
+    judged: the body of an article about a future schedule routinely mentions
+    other companies' cancelled deals.
+    """
+    headline = _headline_of(text)
+    if not headline or _CONDITIONAL_RE.search(headline):
+        return None
+    if _NEGATED_TERMINATION_RE.search(headline):
+        return None
+    match = _NEGATIVE_OUTCOME_RE.search(headline)
+    if not match:
+        return None
+    return match.group(0).strip()
+
+
+def classify_news_status(text: str) -> str:
+    """``CANCELLED`` for a concluded negative outcome, else ``EXPECTED``."""
+    return "CANCELLED" if negative_outcome_verdict(text) else "EXPECTED"
+
+
 def is_non_event_headline(text: str) -> bool:
     """True when the headline subject is an evaluation/award/promo story."""
     headline = _headline_of(text)
@@ -747,7 +800,11 @@ class NewsFutureCollector:
                         window_start=window.start,
                         window_end=window.end,
                         event_time_context="DATE_ONLY",
-                        status="EXPECTED",
+                        # 제목이 사건 자체를 부정하면(철회·무산·실패) 예정 촉매가
+                        # 아니라 종결된 사건이다.
+                        status=classify_news_status(
+                            cluster["title"] or cluster["combined"][:120]
+                        ),
                         evidence_text=cluster["combined"],
                         ingest_mode="AUTO",
                         raw_payload=raw_payload,

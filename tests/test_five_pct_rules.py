@@ -293,3 +293,44 @@ def test_process_majorstock_history_streak_reset_and_first_entry():
     assert latest["rcept_no"] == "4"
     assert len(latest["history"]) == 4
     assert latest["eval"]["investor"]["type"] == "SUPER_ANT"
+
+
+# ---------------------------------------------------------------------------
+# 2026-12-17 P0: 미국 13D 'CB/메자닌' 오판정
+# 단어 경계 없는 CB|BW|EB 가 영어 문장의 'web-based'(eb)·'EBITDA'(EB)·
+# 'AllianceBernstein'(eB)·'hereby'(eb) 를 잡아 13D 88건을 노이즈로 버렸다.
+# ---------------------------------------------------------------------------
+def test_english_13d_reason_is_not_mezzanine():
+    for snippet in (
+        "SCHEDULE 13D (0001234567-26-000001): Item 4. Purpose of Transaction. "
+        "The Reporting Person acquired shares through web-based transactions "
+        "and expects EBITDA growth.",
+        "SCHEDULE 13D (0001234567-26-000002): AllianceBernstein L.P. reports "
+        "beneficial ownership of 6.4%.",
+        "SCHEDULE 13D (0001234567-26-000003): of the Schedule 13D is hereby "
+        "amended and restated; Forsakringsaktiebolaget holds 7.1%.",
+        "SCHEDULE 13D (0001234567-26-000004): The Reporting Persons acquired the "
+        "shares of Common Stock for investment purposes.",
+    ):
+        result = analyze_report_reason(snippet, 1_500_000, 2.1)
+        assert result["is_mezzanine_or_cb"] is False, snippet
+
+
+def test_korean_and_latin_cb_abbreviations_still_mezzanine():
+    for snippet in (
+        "전환사채 인수계약에 따른 신규보고",
+        "CB 인수 계약 체결",
+        "CB인수에 따른 신규보고",
+        "BW 인수",
+        "교환사채(EB) 인수",
+        "Conversion of Convertible Notes into common stock",
+        "Warrant exercise notice",
+    ):
+        result = analyze_report_reason(snippet, 500_000, 1.0)
+        assert result["is_mezzanine_or_cb"] is True, snippet
+
+
+def test_mezzanine_abbreviation_matches_next_to_korean_text():
+    """한글 조사가 바로 붙아도('CB로') 약어 CB 는 잡아야 한다."""
+    result = analyze_report_reason("CB로 인한 잠재주권 신규 보고", 100_000, 0.9)
+    assert result["is_mezzanine_or_cb"] is True

@@ -3,6 +3,7 @@
 from __future__ import annotations
 import csv
 import json
+import os
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import date, datetime, time as clock_time, timedelta
@@ -34,11 +35,16 @@ from event_radar.five_pct_backtest import enrich_five_pct_backtests
 from event_radar.five_pct_pricing import enrich_five_pct_prices, write_price_cache
 from event_radar.export import export_site_data
 from event_radar.collectors.base import Collector
-from event_radar.collectors.news_future import extract_future_catalyst
+from event_radar.collectors.news_future import (
+    classify_news_status,
+    extract_future_catalyst,
+    negative_outcome_verdict,
+)
 from event_radar.sec_universe import UNIVERSE_FILENAME, load_large_cap_universe, normalize_us_ticker
 from event_radar.revisions import detect_revisions
 from event_radar.evidence_relations import discover_relations
 from event_radar.insights import market_snapshot
+from event_radar.setup_features import build_setup_map, summarize as summarize_setup
 
 
 RETURN_COLUMNS = [
@@ -52,6 +58,15 @@ BENCHMARK_BY_COUNTRY = {
     "US": "^GSPC",
 }
 
+# GitHub Actions 잡 하드 리밋은 360분이다. 파이프라인이 그 한도에 닿으면
+# 커밋 단계까지 가지 못하고 그 실행의 수집분이 통째로 사라진다(2026-12-16
+# 실행 49881878650: 정확히 6시간에서 cancelled). 그래서 파이프라인 자체에
+# 시간 예산을 두고, 넘기면 남은 단계를 건너뛰고 **수집분은 반드시 저장·익스포트**한다.
+DEFAULT_TIME_BUDGET_SEC = 9000  # 2시간 30분
+TIME_BUDGET_ENV = "EVENT_RADAR_TIME_BUDGET_SEC"
+# 5% 가격·백테스트 보강에 남겨 둘 최소 시간 — 이보다 적으면 건너뛴다.
+FIVE_PCT_RESERVE_SEC = 600
+
 
 @dataclass
 class PipelineConfig:
@@ -61,6 +76,10 @@ class PipelineConfig:
     price_provider: Optional[PriceProvider] = None
     refresh_market_prices: bool = False
     refresh_public_registry: bool = False
+    # None 이면 환경변수(EVENT_RADAR_TIME_BUDGET_SEC) 또는 기본 9,000초.
+    time_budget_sec: Optional[float] = None
+    # 수집·캐노니컬 저장까지만 하고 끝낸다(워크플로 체크포인트 커밋용).
+    stop_after_collect: bool = False
 
 
 @dataclass
@@ -74,6 +93,9 @@ class PipelineReport:
     collection_duration_sec: float = 0.0
     mapping_duration_sec: float = 0.0
     backtest_duration_sec: float = 0.0
+    stopped_after_collect: bool = False
+    budget_exhausted: bool = False
+    skipped_budget_sources: list[str] = field(default_factory=list)
 
 
 def load_canonical_events(path: Path) -> list[Event]:
@@ -357,6 +379,26 @@ def run_pipeline(
     if now is None:
         now = datetime.now(ZoneInfo('Asia/Seoul')).replace(tzinfo=None)
 
+    # 시간 예산 — 6시간 잡 한도에 닿기 전에 남은 단계를 접고 저장한다.
+    budget = config.time_budget_sec
+    if budget is None:
+        raw_budget = os.getenv(TIME_BUDGET_ENV)
+        try:
+            budget = float(raw_budget) if raw_budget else DEFAULT_TIME_BUDGET_SEC
+        except ValueError:
+            budget = DEFAULT_TIME_BUDGET_SEC
+    deadline = start_time + budget if budget and budget > 0 else None
+
+    def remaining_sec() -> Optional[float]:
+        return None if deadline is None else deadline - time.time()
+
+    def budget_spent() -> bool:
+        left = remaining_sec()
+        return left is not None and left <= 0
+
+    skipped_budget_sources: list[str] = []
+    budget_exhausted = False
+
     canonical_dir = config.data_dir / "canonical"
     derived_dir = config.data_dir / "derived"
     site_data_dir = config.site_dir / "data"
@@ -392,6 +434,12 @@ def run_pipeline(
 
     collector_status = {}
     for col in collectors:
+        if budget_spent():
+            # 예산이 끝났다 — 남은 수집기는 건너뛰고 이미 모은 것만 저장한다.
+            # (다음 실행이 since=7일 창으로 이어받는다.)
+            skipped_budget_sources.append(col.source_name)
+            collector_status[col.source_name] = "SKIPPED_BUDGET"
+            continue
         try:
             col_events = col.collect(since=since)
             incoming_raw.extend(col_events)
@@ -400,6 +448,7 @@ def run_pipeline(
         except Exception:
             failed_sources.append(col.source_name)
             collector_status[col.source_name] = "FAILED"
+    budget_exhausted = bool(skipped_budget_sources)
     collection_duration_sec = time.time() - collection_started
 
     # 3. Normalize raw events
@@ -446,6 +495,28 @@ def run_pipeline(
             change_reason="뉴스 원문 날짜의 연도·미래 촉매 연결 재검증"))
         current_events[index] = repaired
 
+    # 5.4. News outcome status — a headline that concludes the event itself
+    # (철회·무산·실패) is not a future catalyst. Canonical rows
+    # persist across runs, so re-derive here instead of trusting the stored
+    # status — the collector also classifies at creation, but rows collected
+    # before this rule would otherwise stay EXPECTED forever.
+    for index, ev in enumerate(current_events):
+        if ev.source_name != "NEWS_FUTURE" or ev.ingest_mode != "AUTO":
+            continue
+        verdict = negative_outcome_verdict(ev.event_name or ev.evidence_text)
+        desired = "CANCELLED" if verdict else "EXPECTED"
+        if ev.status == desired:
+            continue
+        corrected = ev.model_copy(update={"status": desired})
+        all_revisions.extend(detect_revisions(
+            ev, corrected, all_revisions, now=now,
+            change_reason=(
+                f"부정 결과 뉴스({verdict}) — 예정 촉매에서 철회"
+                if verdict else "부정 결과 아님 — 예정 촉매로 복귀"
+            ),
+        ))
+        current_events[index] = corrected
+
     # 5.5. Merge duplicate news stories: the collector clusters by extracted
     # company + window, so one real schedule reported by several outlets (or
     # extracted under different company strings) survives as multiple
@@ -469,6 +540,23 @@ def run_pipeline(
     save_canonical_events(current_events, events_csv)
     save_canonical_revisions(all_revisions, revisions_csv)
     save_relations_csv(all_relations, relations_csv)
+
+    if config.stop_after_collect:
+        # 워크플로 체크포인트: 수집분을 먼저 커밋해 두면 뒤 단계(백테스트·
+        # 익스포트)가 6시간 한도에 걸려도 이 실행의 공시가 사라지지 않는다.
+        duration = time.time() - start_time
+        return PipelineReport(
+            success=True,
+            total_events_collected=len(incoming_events),
+            successful_sources=successful_sources,
+            failed_sources=failed_sources,
+            new_revisions_count=len(merge_res.new_revisions),
+            duration_sec=duration,
+            collection_duration_sec=collection_duration_sec,
+            stopped_after_collect=True,
+            budget_exhausted=budget_exhausted,
+            skipped_budget_sources=skipped_budget_sources,
+        )
 
     # 7. Resolve direct/economic, text-mentioned, IPO, and theme securities.
     mapping_started = time.time()
@@ -530,7 +618,7 @@ def run_pipeline(
         market_snapshots = json.loads(market_file.read_text('utf-8')) if market_file.exists() else {}
     except (ValueError, OSError):
         market_snapshots = {}
-    if config.refresh_market_prices and not skip_price_fetch:
+    if config.refresh_market_prices and not skip_price_fetch and not budget_spent():
         market_provider = _resolve_price_provider(config)
         targets = sorted({(sec.ticker, ev.country) for ev in current_events if (ev.window_end or ev.event_date) >= now.date()
                           and not ev.needs_review and ev.status != 'CANCELLED'
@@ -578,6 +666,11 @@ def run_pipeline(
         price_provider = _resolve_price_provider(config)
 
         for ev in current_events:
+            if budget_spent():
+                # 예산 초과 — 이미 계산한 창만 쓰고 기존 백테스트 파일은
+                # 덮어쓰지 않는다(부분 결과로 과거 실측을 지우면 안 된다).
+                budget_exhausted = True
+                break
             if ev.date_precision != "EXACT_DATE" or ev.status == "CANCELLED" or ev.needs_review:
                 continue
             trading_days = calendar_us if ev.country == "US" else calendar_kr
@@ -611,11 +704,27 @@ def run_pipeline(
                     # A price-provider failure for one security must not stop collection/export.
                     continue
 
-        if return_frames:
+        if return_frames and not budget_exhausted:
             all_returns_df = pd.concat(return_frames, ignore_index=True)
+        elif return_frames:
+            # 예산이 끝나 중간에 멈췄다 — 계산분은 점수에 쓰되 파일은 보존한다.
+            all_returns_df = pd.concat(return_frames, ignore_index=True)
+        elif returns_csv.exists() and budget_exhausted:
+            try:
+                all_returns_df = pd.read_csv(returns_csv)[RETURN_COLUMNS]
+            except Exception:
+                all_returns_df = pd.DataFrame(columns=RETURN_COLUMNS)
         else:
             all_returns_df = pd.DataFrame(columns=RETURN_COLUMNS)
-        all_returns_df.to_csv(returns_csv, index=False)
+        if not budget_exhausted:
+            all_returns_df.to_csv(returns_csv, index=False)
+
+    # 8.1. 셋업 피처 — 과열 감점·눌림 가점·저유동 감점이 실제로 작동하도록
+    # pipeline 이 recent_runup / volume_trend / low_liquidity 를 넘긴다
+    # (2026-12-17 이전에는 기본값만 넘겨 셋업 축이 12점 상수였다).
+    setup_map = build_setup_map(
+        current_events, event_securities, all_returns_df, market_snapshots
+    )
 
     for ev in current_events:
         ev_df = all_returns_df[all_returns_df["event_id"] == ev.event_id]
@@ -639,6 +748,7 @@ def run_pipeline(
             if sampled_strats else 0.5
         )
 
+        setup = setup_map.get(ev.event_id)
         event_scores[ev.event_id] = calculate_event_score(
             ScoreInput(
                 status=ev.status,
@@ -647,6 +757,9 @@ def run_pipeline(
                 median_abnormal_return=b_sum.median_abnormal_return,
                 win_rate=b_sum.win_rate,
                 robustness_score=robustness,
+                recent_runup=setup.recent_runup if setup else None,
+                volume_trend=setup.volume_trend if setup else None,
+                low_liquidity=setup.low_liquidity if setup else False,
             )
         )
     backtest_duration_sec = time.time() - backtest_started
@@ -661,7 +774,15 @@ def run_pipeline(
     # (latest price/returns only, upcoming events only) and cannot feed
     # a VWAP window, so frames come from the same cached price provider
     # the backtest uses. A fast refresh must not hit the price network.
-    if not skip_price_fetch:
+    five_left = remaining_sec()
+    five_pct_skipped = five_left is not None and five_left < FIVE_PCT_RESERVE_SEC
+    if five_pct_skipped:
+        budget_exhausted = True
+        print(
+            f"[budget] 5% 가격·백테스트 보강 건너뜀 (남은 시간 {five_left:.0f}s "
+            f"< {FIVE_PCT_RESERVE_SEC}s)"
+        )
+    if not skip_price_fetch and not five_pct_skipped:
         five_pct_provider = _resolve_price_provider(config)
         current_events = enrich_five_pct_prices(
             current_events,
@@ -698,6 +819,7 @@ def run_pipeline(
         now=now,
         anchor_status=anchor_status,
         price_provider=plan_provider,
+        setup_features=setup_map,
     )
 
     duration = time.time() - start_time
@@ -711,4 +833,6 @@ def run_pipeline(
         collection_duration_sec=collection_duration_sec,
         mapping_duration_sec=mapping_duration_sec,
         backtest_duration_sec=backtest_duration_sec,
+        budget_exhausted=budget_exhausted,
+        skipped_budget_sources=skipped_budget_sources,
     )

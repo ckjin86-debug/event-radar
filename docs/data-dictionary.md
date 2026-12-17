@@ -113,7 +113,16 @@
 ### 3.2 `event_details.json`
 상세 분석 모달 및 페이지 렌더링용 JSON 객체입니다.
 - Key: `event_id`
-- Values: `revisions`, `related_securities`, `backtest_summary`, `strategy_summary`, `event_curve` (D-60~D+20 배열), `score_breakdown`.
+- Values: `revisions`, `related_securities`, `backtest_summary`, `strategy_summary`, `event_curve` (D-60~D+20 배열), `score_breakdown`, `setup`(현재 셋업 근거).
+
+`score_breakdown.setup`은 2026-12-17부터 상수가 아니라 실제 가격 근거로 계산합니다
+(`recent_runup` 공시 전 5거래일 초과수익, `volume_trend` 5/60일 거래대금, 저유동 감점). 같은 근거가
+`setup` 블록(`badges`: `눌림`·`과열`·`저유동`)으로 상세 화면·레이더 카드에 그대로 실립니다.
+
+**저장 방식(2026-12-17 변경)**: 이 파일은 89MB까지 커져 GitHub 100MB 푸시 하드리밋에 걸릴 상태라
+**git 추적에서 빠졌습니다**(`.gitignore`). 저장소에는 `event_details.json.gz`(1/8 크기)만 커밋하고,
+GitHub Pages 배포 워크플로가 배포 직전에 `scripts/materialize_site_data.py`로 평문을 풀어 올립니다.
+따라서 배포된 사이트의 경로(`data/event_details.json`)와 프론트엔드 계약은 그대로입니다.
 
 ### 3.3 `metadata.json`
 ```json

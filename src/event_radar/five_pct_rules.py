@@ -230,8 +230,15 @@ _INTERNAL_RE = re.compile(
     r"내부이체|시간외대량매매|특별관계|공동보유|담보|합의|약정|No\s*transactions\s*in\s*the\s*Shares",
     re.IGNORECASE,
 )
+# 라틴 약어(CB/BW/EB)는 **앞뒤가 영문·숫자가 아닐 때만** 잡는다.
+# 2026-12-17: 단어 경계 없는 `CB|BW|EB` 가 미국 13D 보고사유(영문 Item 4 원문)
+# 의 'web-based'(eb) · 'EBITDA'(EB) · 'AllianceBernstein'(eB) 에 걸려 13D 88건이
+# 'CB/메자닌' 노이즈로 탈락했다. 파이썬 `\b` 는 한글도 \w 라 'CB인수'를 놓치므로
+# (한국어 보고사유의 실제 표기) lookaround 로 경계를 판정한다.
 _MEZZANINE_RE = re.compile(
-    r"전환사채|신주인수권|교환사채|CB인수|CB|BW|EB|전환권행사|전환청구|Convertible|Warrant|메자닌",
+    r"전환사채|신주인수권|교환사채|CB인수|"
+    r"(?<![A-Za-z0-9])(?:CB|BW|EB)(?![A-Za-z0-9])|"
+    r"전환권행사|전환청구|Convertible|Warrant|메자닌",
     re.IGNORECASE,
 )
 _OPEN_BUY_RE = re.compile(

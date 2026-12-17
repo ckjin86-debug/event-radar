@@ -29,9 +29,31 @@ def market_snapshot(prices: pd.DataFrame, as_of: date) -> dict | None:
         prior_volume = pd.to_numeric(frame.iloc[-21:-1]['volume'], errors='coerce').mean()
         if prior_volume > 0 and pd.notna(latest['volume']):
             volume_ratio = round(float(latest['volume']) / prior_volume, 3)
+    # 현재 셋업 (2026-12-17 P1): 점수 '셋업' 축과 카드 배지가 쓰는 값.
+    # 20일 평균 거래대금은 "종목 통화 × 거래량" 그대로다 — 원화 종목은 원.
+    return_5d = None
+    if len(frame) >= 6:
+        return_5d = round(float(latest[column]) / float(frame.iloc[-6][column]) - 1, 6)
+    turnover_ratio_5_60 = None
+    avg_turnover_20d = None
+    if 'volume' in frame:
+        volume = pd.to_numeric(frame['volume'], errors='coerce')
+        amounts = (frame[column].astype(float) * volume).fillna(0.0)
+        recent_20 = amounts.iloc[-20:]
+        if len(recent_20) == 20:
+            avg_turnover_20d = round(float(recent_20.mean()), 2)
+        if len(amounts) >= 65:
+            base = amounts.iloc[-65:-5]
+            recent = amounts.iloc[-5:]
+            base_avg = float(base.mean())
+            if base_avg > 0:
+                turnover_ratio_5_60 = round(float(recent.mean()) / base_avg, 2)
     return dict(as_of=latest['date'].isoformat(), price=round(float(latest[column]), 4),
                 return_20d=round(float(latest[column]) / float(frame.iloc[-21][column]) - 1, 6),
-                volume_ratio_20d=volume_ratio, sessions=len(frame), source='Yahoo Finance')
+                return_5d=return_5d, volume_ratio_20d=volume_ratio,
+                turnover_ratio_5_60=turnover_ratio_5_60,
+                avg_turnover_20d=avg_turnover_20d,
+                sessions=len(frame), source='Yahoo Finance')
 
 
 def build_insight(event: Event, securities: list[EventSecurity], today: date,

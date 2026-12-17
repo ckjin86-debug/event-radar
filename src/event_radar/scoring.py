@@ -15,8 +15,12 @@ class ScoreInput:
     median_abnormal_return: float = 0.0
     win_rate: float = 0.0
     robustness_score: float = 0.5
-    recent_runup: float = 0.0
-    volume_trend: float = 1.0
+    # None = 자료 없음. 0.0/1.0 같은 기본값을 넣으면 실제로는 모르는 값을
+    # "정보 있음"으로 채점하게 되어 셋업 축이 다시 상수가 된다(2026-12-17).
+    recent_runup: Optional[float] = None
+    volume_trend: Optional[float] = None
+    # 20일 평균 거래대금 1억원 미만 — 12-16 백테스트 유동성 필터.
+    low_liquidity: bool = False
 
 
 @dataclass
@@ -97,13 +101,25 @@ def calculate_event_score(inp: ScoreInput, config: Optional[dict] = None) -> Sco
     rob_pts = int(round(max(0.0, min(1.0, inp.robustness_score)) * 15.0))
 
     # E. Current Setup (0 - 15)
+    # 자료가 없는 항목은 가점도 감점도 하지 않는다 — 모르는 값을 호재로도
+    # 악재로도 쓰지 않는다. 기본 10점은 "셋업 정보 없음"의 중립값이다.
     setup_base = 10.0
-    # Over-runup penalty
-    if inp.recent_runup > 0.20:
+    # 과열 감점: 공시 전(또는 최근) 5거래일 초과수익이 +20%를 넘으면 최대 -5.
+    if inp.recent_runup is not None and inp.recent_runup > 0.20:
         setup_base -= min(5.0, (inp.recent_runup - 0.20) * 20.0)
-    # Volume activity bonus
-    if 1.0 <= inp.volume_trend <= 3.0:
+    # 눌림 가점: 공시 전 5거래일 초과수익이 마이너스 — 12-16 자사주 백테스트가
+    # 권고한 필터(중앙 +1.65% → +2.34%, 승률 56.3% → 60.8%)다.
+    elif inp.recent_runup is not None:
+        if inp.recent_runup <= -0.02:
+            setup_base += 2.0
+        elif inp.recent_runup < 0:
+            setup_base += 1.0
+    # 거래대금 활동 보너스 (평소 대비 1~3배)
+    if inp.volume_trend is not None and 1.0 <= inp.volume_trend <= 3.0:
         setup_base += 2.0
+    # 저유동 감정 — 12-16 백테스트 유동성 필터(20일 평균 거래대금 1억원).
+    if inp.low_liquidity:
+        setup_base -= 3.0
     setup_pts = int(round(max(0.0, min(15.0, setup_base))))
 
     total = sched_pts + rel_pts + edge_pts + rob_pts + setup_pts

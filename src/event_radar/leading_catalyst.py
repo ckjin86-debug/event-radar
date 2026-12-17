@@ -47,6 +47,8 @@ RECENT_WEIGHTS = {
     "M_AND_A": 3,
 }
 MAX_BONUS = 20
+# 12-16 백테스트 유동성 필터: 20일 평균 거래대금 1억원 미만 = 저유동.
+LOW_LIQUIDITY_TURNOVER = 100_000_000
 
 
 @dataclass
@@ -58,6 +60,10 @@ class LeadingMaterial:
     turnover_ratio: Optional[float] = None
     price_position: Optional[float] = None
     ret20: Optional[float] = None
+    # 현재 셋업 (2026-12-17 P1) — 점수 셋업 축·카드 배지.
+    ret5: Optional[float] = None
+    turnover_20d: Optional[float] = None
+    low_liquidity: bool = False
     d_day: Optional[int] = None
     recent_catalysts: list[dict] = field(default_factory=list)
     available: bool = False
@@ -129,6 +135,29 @@ def trailing_return(candles: list[dict], lookback: int = 20) -> Optional[float]:
     return round((close / base - 1) * 100, 2)
 
 
+def average_turnover(candles: list[dict], sessions: int = 20) -> Optional[float]:
+    """최근 `sessions` 거래일 평균 거래대금 (종가×거래량)."""
+    if len(candles) < sessions:
+        return None
+    window = candles[-sessions:]
+    amounts = [_value(candle, "close") * _value(candle, "volume") for candle in window]
+    amounts = [amount for amount in amounts if amount > 0]
+    if not amounts:
+        return None
+    return round(sum(amounts) / len(amounts), 2)
+
+
+def trailing_return_sessions(candles: list[dict], sessions: int = 5) -> Optional[float]:
+    """최근 `sessions` 거래일 수익률 (%) — 공시 전·현재 셋업 판단용."""
+    if len(candles) <= sessions:
+        return None
+    base = _value(candles[-1 - sessions], "close")
+    close = _value(candles[-1], "close")
+    if base <= 0 or close <= 0:
+        return None
+    return round((close / base - 1) * 100, 2)
+
+
 def leading_material(
     candles: Optional[list[dict]],
     *,
@@ -153,6 +182,12 @@ def leading_material(
         material.turnover_ratio = ratio
         material.price_position = position
         material.ret20 = trailing_return(candles)
+        material.ret5 = trailing_return_sessions(candles)
+        material.turnover_20d = average_turnover(candles)
+        material.low_liquidity = (
+            material.turnover_20d is not None
+            and material.turnover_20d < LOW_LIQUIDITY_TURNOVER
+        )
 
         if ratio is not None:
             for threshold, points in TURNOVER_TIERS:
