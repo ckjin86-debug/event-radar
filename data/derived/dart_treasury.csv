@@ -1,4 +1,9 @@
 rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_url
+20261217000482,2026-12-17,00161693,한샘,009240,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),한샘,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000482
+20261217000411,2026-12-17,00181712,SK,034730,DISPOSAL,자기주식처분결과보고서,SK,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000411
+20261217000343,2026-12-17,00296290,키움증권,039490,ACQUISITION,주요사항보고서(자기주식취득결정),키움증권,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000343
+20261217000247,2026-12-17,01182578,DH오토리드,290120,ACQUISITION,주요사항보고서(자기주식취득결정),DH오토리드,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000247
+20261217000223,2026-12-17,01234507,매일유업,267980,DISPOSAL,자기주식처분결과보고서,매일유업,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000223
 20261217000194,2026-12-17,00221728,하츠,066130,DISPOSAL,자기주식처분결과보고서,하츠,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000194
 20261217000192,2026-12-17,00535676,테크윙,089030,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),테크윙,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000192
 20261217000168,2026-12-17,00491053,진바이오텍,086060,ACQUISITION,자기주식취득결과보고서,진바이오텍,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000168
