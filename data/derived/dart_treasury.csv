@@ -1,4 +1,9 @@
 rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_url
+20261217000194,2026-12-17,00221728,하츠,066130,DISPOSAL,자기주식처분결과보고서,하츠,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000194
+20261217000192,2026-12-17,00535676,테크윙,089030,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),테크윙,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000192
+20261217000168,2026-12-17,00491053,진바이오텍,086060,ACQUISITION,자기주식취득결과보고서,진바이오텍,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000168
+20261217000140,2026-12-17,00550994,아이센스,099190,ACQUISITION,자기주식취득결과보고서,아이센스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000140
+20261217000041,2026-12-17,01301252,티이엠씨,425040,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),티이엠씨,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000041
 20261216000451,2026-12-16,00244747,파크시스템스,140860,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),파크시스템스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000451
 20261216000417,2026-12-16,01146822,아이퀘스트,262840,ACQUISITION,자기주식취득결과보고서,아이퀘스트,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000417
 20261216000372,2026-12-16,00425351,멀티캠퍼스,067280,ACQUISITION,주요사항보고서(자기주식취득결정),멀티캠퍼스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000372
