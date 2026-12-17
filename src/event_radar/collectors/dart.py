@@ -36,6 +36,29 @@ DART_EVENT_MAP = [
 # 자기주식 처분은 물량 부담(오버행)이라 선행 재료로 쓰지 않는다.
 DART_NEGATIVE_KEYWORDS = ("자기주식처분", "자사주처분")
 
+# 2026-12-16 자사주·임원 백테스트: 자사주 '취득결정'(주요사항보고서)과 집행이
+# 끝난 뒤의 '취득결과보고서'는 성격이 반대다 — D+20 중앙 +1.65% vs -0.89%,
+# 초과 중앙 +1.42% vs -2.19%. 둘을 한 시그널로 합치면 +1.19%로 희석된다.
+# 그래서 결과·현황 보고(사후 보고)는 이벤트로 올리지 않고, 취득결정·신탁계약
+# 체결결정만 SHARE_BUYBACK 으로 남긴다. 원자료 누적(data/derived/
+# dart_treasury.csv)은 collectors/dart_insider.py 가 계속 전량 담당한다.
+DART_TREASURY_TITLE_KEYWORDS = ("자기주식", "자사주")
+DART_TREASURY_RESULT_KEYWORDS = ("결과보고", "집행결과", "현황보고", "상황보고")
+
+
+def is_treasury_result_report(title: str) -> bool:
+    """자사주 집행 후 사후 보고(취득·처분결과보고서 등)인지 — 제목만 본다.
+
+    '결정'을 보고하는 주요사항보고서는 False, 집행이 끝난 뒤 실제 취득·처분
+    수량을 보고하는 결과·현황 보고서는 True. 정정 접두("[기재정정]")가 붙어도
+    제목에 결과보고가 있으면 사후 보고로 본다.
+    """
+    compact = str(title or "").replace(" ", "")
+    if not any(keyword in compact for keyword in DART_TREASURY_TITLE_KEYWORDS):
+        return False
+    return any(keyword in compact for keyword in DART_TREASURY_RESULT_KEYWORDS)
+
+
 DART_RIGHTS_ISSUE_DETAIL_URL = "https://opendart.fss.or.kr/api/piicDecsn.json"
 
 
@@ -74,6 +97,9 @@ class DartCollector:
             return "CONVERTIBLE_LISTING"
         combined = f"{title} {details}"
         if any(keyword in combined for keyword in DART_NEGATIVE_KEYWORDS):
+            return None
+        # 자사주 취득결과보고서(사후 보고)는 선행 재료가 아니다 — 신호에서 분리.
+        if is_treasury_result_report(title):
             return None
         for kw, ev_type in DART_EVENT_MAP:
             if kw in title:

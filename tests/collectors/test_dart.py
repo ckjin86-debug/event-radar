@@ -213,3 +213,57 @@ def test_dart_collector_maps_leading_material_disclosures(tmp_path):
     assert kinds["444444"] == "CB_CALL_OPTION"
     # 자기주식 처분은 물량 부담이라 선행 재료로 쓰지 않는다.
     assert "555555" not in kinds
+
+
+def test_dart_collector_separates_treasury_result_reports(tmp_path):
+    """자사주는 '취득결정'만 신호로 — 집행 후 '취득결과보고서'는 분리한다.
+
+    2026-12-16 백테스트: 취득결정 D+20 중앙 +1.65% vs 취득결과보고 -0.89%.
+    결과보고를 SHARE_BUYBACK 에 섞으면 신호가 희석되므로 이벤트로 올리지 않는다.
+    """
+
+    fixture = tmp_path / "treasury.json"
+    fixture.write_text(
+        '''{
+          "status": "000",
+          "list": [
+            {"corp_code":"00000001","corp_name":"결정사","stock_code":"111111","report_nm":"주요사항보고서(자기주식취득결정)","rcept_no":"101","rcept_dt":"20261216","details":""},
+            {"corp_code":"00000002","corp_name":"신탁결정사","stock_code":"222222","report_nm":"주요사항보고서(자기주식취득신탁계약체결결정)","rcept_no":"102","rcept_dt":"20261216","details":""},
+            {"corp_code":"00000003","corp_name":"결과사","stock_code":"333333","report_nm":"자기주식취득결과보고서","rcept_no":"103","rcept_dt":"20261216","details":""},
+            {"corp_code":"00000004","corp_name":"정정결과사","stock_code":"444444","report_nm":"[기재정정]자기주식취득결과보고서","rcept_no":"104","rcept_dt":"20261216","details":""},
+            {"corp_code":"00000005","corp_name":"처분결과사","stock_code":"555555","report_nm":"자기주식처분결과보고서","rcept_no":"105","rcept_dt":"20261216","details":""},
+            {"corp_code":"00000006","corp_name":"소각결정사","stock_code":"666666","report_nm":"주요사항보고서(자기주식소각결정)","rcept_no":"106","rcept_dt":"20261216","details":""}
+          ]
+        }''',
+        encoding="utf-8",
+    )
+
+    events = DartCollector(fixture_path=fixture).collect(since=datetime(2026, 12, 1))
+    kinds = {event.primary_ticker: event.event_type for event in events}
+
+    # 취득결정·신탁계약체결결정·소각결정은 선행 재료로 남는다.
+    assert kinds["111111"] == "SHARE_BUYBACK"
+    assert kinds["222222"] == "SHARE_BUYBACK"
+    assert kinds["666666"] == "SHARE_CANCELLATION"
+    # 결과보고서(정정 포함)·처분결과보고서는 시그널에서 분리된다.
+    assert "333333" not in kinds
+    assert "444444" not in kinds
+    assert "555555" not in kinds
+
+
+def test_dart_collector_classifies_treasury_titles():
+    """제목만으로 취득결정(신호)과 결과보고(비신호)를 가른다."""
+
+    from event_radar.collectors.dart import is_treasury_result_report
+
+    collector = DartCollector()
+
+    assert collector._classify_event_type("주요사항보고서(자기주식취득결정)") == "SHARE_BUYBACK"
+    assert collector._classify_event_type("자기주식취득신탁계약체결결정") == "SHARE_BUYBACK"
+    assert collector._classify_event_type("자기주식취득결과보고서") is None
+    assert collector._classify_event_type("[기재정정]자기주식취득결과보고서") is None
+    assert collector._classify_event_type("자기주식취득신탁계약해지결과보고서") is None
+
+    assert is_treasury_result_report("자기주식취득결과보고서") is True
+    assert is_treasury_result_report("주요사항보고서(자기주식취득결정)") is False
+    assert is_treasury_result_report("단일판매ㆍ공급계약체결") is False
