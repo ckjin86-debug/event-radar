@@ -16,7 +16,12 @@ from event_radar.backtest.historical import build_historical_peer_frame, eligibl
 from event_radar.insights import build_insight
 from event_radar.collectors.news_future import extract_future_catalyst, is_news_digest
 from event_radar.entity_resolver import is_market_proxy
-from event_radar.radar_export import export_radar_data
+from event_radar.buyback_rules import summarize as summarize_buyback
+from event_radar.radar_export import (
+    build_buyback_map,
+    compact_buyback,
+    export_radar_data,
+)
 
 
 PUBLIC_NEWS_RELATION_GRADES = {"A", "B", "THEME"}
@@ -377,6 +382,9 @@ def export_site_data(
         )
         for ev in visible_events
     }
+    # 자사주 취득결정 트랙 — 2026-12-17 백테스트 §6.1 판정(4단계 + 손절/목표).
+    # 가격 제공자가 없으면(가격 갱신 생략 실행) 배지를 붙이지 않는다.
+    buyback_map = build_buyback_map(visible_events, today, price_provider)
     insights = {}
     for ev in visible_events:
         secs = event_securities.get(ev.event_id, [])
@@ -437,6 +445,9 @@ def export_site_data(
             "status": ev.status,
             "source_name": ev.source_name,
             "source_url": ev.source_url,
+            # 자사주 취득결정이면 4단계 판정·손절/목표 요약(아니면 생략).
+            **({"buyback": compact_buyback(buyback_map[ev.event_id])}
+               if ev.event_id in buyback_map else {}),
         })
 
     events_list.sort(key=lambda x: (x["d_day"] < 0, abs(x["d_day"])))
@@ -730,6 +741,8 @@ def export_site_data(
             "score_breakdown": score_breakdown,
             # 현재 셋업 근거 — 눌림(공시 전 5일)·과열·거래대금·저유동 배지.
             "setup": setup_payload,
+            # 자사주 취득결정 트랙 판정(2026-12-17 백테스트 §6.1) 전체 근거.
+            "buyback": buyback_map.get(ev_id),
             "insight": insights[ev_id],
             "revisions": ev_revs,
             "related_securities": ev_secs,
@@ -789,6 +802,7 @@ def export_site_data(
         "version": "1.0.0",
         "collector_status": collector_status or {},
         "setup": _setup_summary(setup_features or {}),
+        "buyback": summarize_buyback(buyback_map.values()),
     }
 
     # Market-split radar contract (design 2026-12-09). Additive: the files
@@ -803,6 +817,7 @@ def export_site_data(
         today=today,
         market_snapshots=market_snapshots,
         price_provider=price_provider,
+        buyback_map=buyback_map,
     )
     metadata["radar"] = radar_meta.get("markets", {})
 

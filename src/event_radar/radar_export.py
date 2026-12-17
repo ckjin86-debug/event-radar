@@ -32,6 +32,7 @@ from event_radar.collectors.news_future import (
     precision_policy,
 )
 from event_radar.five_pct_signals import classify_five_pct, sort_key
+from event_radar.buyback_rules import judge_buyback, summarize as summarize_buyback
 from event_radar.leading_catalyst import LeadingMaterial, leading_material, recent_disclosures
 from event_radar.setup_features import SetupFeatures
 from event_radar.models import Event, EventSecurity
@@ -107,6 +108,95 @@ LOW_LIQUIDITY_IMPACT_CAP = 55
 MAX_ACTIONABLE_ROWS = 140
 MAX_MONTH_ROWS = 80
 MAX_LONG_TERM_ROWS = 120
+
+# 자사주 취득결정 트랙 — 2026-12-17 백테스트 §6.1. 최근 공시만 판정한다
+# (진입 유효구간은 D+1~D+2이고, 오래된 공시에 '눌림 진입' 배지를 붙이면 오해).
+BUYBACK_TRACK_EVENTS = {"SHARE_BUYBACK"}
+BUYBACK_WINDOW_DAYS = 30
+BUYBACK_MAX_EVENTS = 60
+BUYBACK_LOOKBACK_DAYS = 520
+
+
+def build_buyback_map(
+    events: Iterable[Event],
+    today: date,
+    price_provider=None,
+    *,
+    window_days: int = BUYBACK_WINDOW_DAYS,
+    max_events: int = BUYBACK_MAX_EVENTS,
+    config: Optional[dict] = None,
+) -> dict[str, dict]:
+    """최근 자사주 취득결정 공시 → ``event_id: buyback plan``.
+
+    판정은 공시일 종가 기준(``cutoff``)이고, 지표는 공시일까지만 본다(미래
+    정보 누수 없음). 가격이 없으면 그 공시는 배지를 붙이지 않는다 — 추정값을
+    만들지 않는다.
+    """
+
+    if price_provider is None:
+        return {}
+    candidates: list[tuple[str, str, date, str]] = []
+    for ev in events:
+        if str(getattr(ev, "event_type", "") or "").upper() not in BUYBACK_TRACK_EVENTS:
+            continue
+        if getattr(ev, "status", "") == "CANCELLED" or getattr(ev, "needs_review", False):
+            continue
+        filing = getattr(ev, "event_date", None)
+        if filing is None:
+            continue
+        age = (today - filing).days
+        if age < 0 or age > window_days:
+            continue
+        ticker = str(getattr(ev, "primary_ticker", "") or "").strip()
+        if not ticker:
+            continue
+        candidates.append((ev.event_id, ticker, filing, str(getattr(ev, "country", "KR") or "KR")))
+    candidates.sort(key=lambda item: item[2], reverse=True)
+    result: dict[str, dict] = {}
+    cache: dict[tuple[str, date, str], Optional[dict]] = {}
+    for event_id, ticker, filing, market in candidates[:max_events]:
+        key = (ticker, filing, market)
+        if key not in cache:
+            candles: list[dict] = []
+            try:
+                frame = price_provider.history(
+                    ticker, filing - timedelta(days=BUYBACK_LOOKBACK_DAYS), today
+                )
+            except Exception:  # 한 종목 실패가 export 전체를 멈추지 않게
+                frame = None
+            if frame is not None and not getattr(frame, "empty", True):
+                clean, _ = sanitize_history(frame)
+                if not clean.empty:
+                    candles = clean.to_dict("records")
+            plan = judge_buyback(
+                candles, cutoff=filing, today=today, config=config, market=market
+            ) if candles else None
+            cache[key] = plan.as_dict() if plan is not None else None
+        payload = cache[key]
+        if payload:
+            result[event_id] = payload
+    return result
+
+
+def compact_buyback(payload: Optional[dict]) -> Optional[dict]:
+    """목록·일정 행에 싣는 자사주 트랙 축약 — 목록 크기를 늘리지 않는다."""
+
+    if not payload:
+        return None
+    return {
+        "stage": payload.get("stage"),
+        "label": payload.get("label"),
+        "allowed": payload.get("allowed"),
+        "ma20_gap_pct": payload.get("ma20_gap_pct"),
+        "turnover_20d_median": payload.get("turnover_20d_median"),
+        "liquidity": payload.get("liquidity"),
+        "liquidity_label": payload.get("liquidity_label"),
+        "stop": payload.get("stop"),
+        "target_1": payload.get("target_1"),
+        "target_2": payload.get("target_2"),
+        "entry_late": payload.get("entry_late"),
+        "supply": (payload.get("supply") or {}).get("role") if payload.get("supply") else None,
+    }
 
 
 def _num(value: Any) -> Optional[float]:
@@ -871,6 +961,7 @@ def export_radar_data(
     plan_config: Optional[dict] = None,
     plan_policy: str = "gated",
     leading_enabled: bool = True,
+    buyback_map: Optional[dict[str, dict]] = None,
 ) -> dict:
     """Write the market-split radar files and return their counts."""
     radar_dir = Path(output_dir) / "radar"
@@ -907,6 +998,13 @@ def export_radar_data(
         stats=schedule_stats,
         leading_provider=leading_provider,
     )
+    # 자사주 트랙 판정 — 일정 행에도 같은 단계를 싣는다(오늘 접수된 자사주 공시는
+    # 일정 탭 D-0 행으로도 나오기 때문).
+    buyback_map = buyback_map or {}
+    for row in schedule_rows:
+        payload = compact_buyback(buyback_map.get(row.get("event_id")))
+        if payload:
+            row["buyback"] = payload
 
     meta: dict = {"generated_at": now_iso, "markets": {}}
     plan_cfg = plan_config or load_plan_config()
@@ -976,8 +1074,7 @@ def export_radar_data(
             "rows": overlap,
         })
         meta["markets"][market] = {
-            "five_pct": {
-                "total": len(market_five),
+            "five_pct": {                "total": len(market_five),
                 "high_impact": sum(1 for row in market_five if row["signal_class"] == "HIGH_IMPACT"),
                 "watch": sum(1 for row in market_five if row["signal_class"] == "WATCH"),
                 "exit": len(exit_rows),
@@ -991,6 +1088,10 @@ def export_radar_data(
             },
             "overlap": len(overlap),
             "plan": plan_stats,
+            # 자사주 트랙 단계 분포 — 이 시장 일정 행에 붙은 판정만 센다.
+            "buyback": summarize_buyback(
+                row.get("buyback") for row in market_schedule_all if row.get("buyback")
+            ),
         }
     meta["news_filter"] = schedule_stats
     meta["plan_policy"] = {

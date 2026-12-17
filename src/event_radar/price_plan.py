@@ -33,6 +33,7 @@ from typing import Any, Optional
 import yaml
 
 from event_radar.indicators import Indicators, compute_indicators
+from event_radar.buyback_rules import BuybackPlan, judge_buyback
 from event_radar.leading_catalyst import trailing_return, turnover_ratio
 from event_radar.prices.sanity import sanitize_history
 
@@ -695,6 +696,42 @@ def _rr(base: Optional[float], level: Optional[float], stop: Optional[float]) ->
     return round((base - level) / risk, 2)
 
 
+# 자사주 트랙이 내리는 판정 — 이 트랙의 진입은 '눌림 진입(BUY_READY)'에서만 성립한다.
+_BUY_TRACK_ACTIONS = {"BUY_NOW", "BUY_ON_BREAKOUT", "BUY_ON_PULLBACK"}
+
+
+def _apply_buyback_track(
+    action: str,
+    action_basis: str,
+    buyback: Optional[BuybackPlan],
+) -> tuple[str, str, Optional[str]]:
+    """자사주 트랙의 허용/금지를 행동 판정에 덮어쓴다(§6.2).
+
+    * ``BUY_READY`` (눌림 진입) — 기존 게이트가 낸 행동을 그대로 둔다.
+    * ``CHASE_BAN`` / ``NA`` / ``WATCH`` — 매수 계열 행동은 ``WATCH`` 로 내리고,
+      왜 이 트랙에서 살 수 없는지를 근거 문장으로 남긴다.
+    """
+
+    if buyback is None:
+        return action, action_basis, None
+    stage_text = f"자사주 트랙 {buyback.label}"
+    if buyback.allowed:
+        note = (
+            f"{stage_text} — 20일선 {buyback.ma20_gap_pct:+.1f}% · "
+            f"20일 중위 거래대금 {(buyback.turnover_20d_median or 0) / 1e8:.1f}억 · "
+            f"보유 {buyback.holding}일(최대 {buyback.holding_max}일)"
+        )
+        return action, action_basis, note
+    reason = buyback.reasons[0] if buyback.reasons else buyback.label
+    if action in _BUY_TRACK_ACTIONS:
+        return (
+            "WATCH",
+            f"{stage_text} — {reason}",
+            f"{stage_text}: 원 계획 {action} → 관찰(눌림 진입 조건 미충족)",
+        )
+    return action, action_basis, f"{stage_text} — {reason}"
+
+
 def _pullback_plan(
     *,
     price: float,
@@ -925,8 +962,17 @@ def build_price_plan(
     catalyst_d_day: Optional[int] = None,
     avg_price: Optional[float] = None,
     avg_price_method: Optional[str] = None,
+    event_type: Optional[str] = None,
+    buyback_cutoff: Optional[date] = None,
 ) -> PlanResult:
-    """일봉 프레임 → 진입/손절/목표 계획(§7-5 데이터 계약)."""
+    """일봉 프레임 → 진입/손절/목표 계획(§7-5 데이터 계약).
+
+    ``event_type`` 이 ``SHARE_BUYBACK`` 이면 2026-12-17 백테스트의 자사주
+    트랙(``buyback_rules``)을 함께 계산해 ``plan["buyback"]`` 에 싣고,
+    **허용/금지 상태만** 그 규칙으로 덮어쓴다. 진입가·분할·Chase Limit 은 기존
+    ATR 기반 계획을 그대로 두므로 다른 소비자(5% 레이더·CLI)의 계약은 바뀌지
+    않는다(문서 §6.2 마지막 줄).
+    """
 
     config = config or load_config()
     clean, report = sanitize_history(frame, patch_ohlc=bool(config["data_clean"].get("patch_ohlc", True)))
@@ -1121,11 +1167,24 @@ def build_price_plan(
     )
 
     # 추격 차단 — 게이트를 통과한 "지금 매수"·"돌파 추격"도 이미 오른 자리면 내린다.
+    # 자사주 이벤트는 2026-12-17 백테스트의 자사주 트랙(buyback_rules)이 추격을
+    # 판정하므로 이 게이트를 적용하지 않는다(두 백테스트의 표본·규칙이 다르다).
     chase_guard = _chase_guard(candles, indicators, config, catalyst_d_day=catalyst_d_day)
+    buyback: Optional[BuybackPlan] = None
+    if str(event_type or "").upper() == "SHARE_BUYBACK":
+        buyback = judge_buyback(
+            candles,
+            cutoff=buyback_cutoff or as_of,
+            today=as_of,
+            config=config,
+        )
     demote = {str(action).upper() for action in (config.get("chase_guard") or {}).get("demote_actions") or []}
-    demoted = chase_guard["blocked"] and action in demote
+    demoted = chase_guard["blocked"] and action in demote and buyback is None
     if demoted:
         action, action_basis = "WAIT", chase_guard["basis"]
+
+    # 자사주 트랙 — 허용/금지 상태만 덮어쓴다(진입가 계산은 그대로).
+    action, action_basis, buyback_note = _apply_buyback_track(action, action_basis, buyback)
 
     if t1 and price > t1["price"]:
         setup = "BREAKOUT"
@@ -1162,6 +1221,10 @@ def build_price_plan(
                 f"단기 과열({', '.join(chase_guard['limits'])}) — 즉시 매수 금지, 눌림 지정가만"
             )
     warnings.append("현재가는 일봉 종가 기준(장중 시세 아님)")
+    if buyback_note:
+        warnings.append(buyback_note)
+    if buyback is not None:
+        warnings.extend(buyback.warnings)
     if avg_price and str(avg_price_method or "").upper() in {"VWAP_ESTIMATE", ""}:
         warnings.append("세력 평단은 VWAP 추정 — 지지 근거로 쓰지 않음")
     if indicators.market_above_ma20 is None:
@@ -1202,9 +1265,13 @@ def build_price_plan(
             {"level": "BULL", "price": None, "basis": "중간 저항 돌파 확인 시에만"},
         ],
         "rr": rr,
+        # 자사주 취득결정 트랙 판정(2026-12-17 백테스트 §6.1) — 다른 이벤트는 None.
+        "buyback": buyback.as_dict() if buyback is not None else None,
         "holding": {
-            "base": int(config["holding"].get("base") or 10),
-            "max": int(config["holding"].get("max") or 20),
+            "base": buyback.holding if (buyback is not None and buyback.allowed)
+                    else int(config["holding"].get("base") or 10),
+            "max": buyback.holding_max if (buyback is not None and buyback.allowed)
+                   else int(config["holding"].get("max") or 20),
         },
         "supports": [
             {"price": level["price"], "kind": level["kind"], "basis": level["basis"]}

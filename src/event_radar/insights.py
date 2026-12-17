@@ -36,23 +36,37 @@ def market_snapshot(prices: pd.DataFrame, as_of: date) -> dict | None:
         return_5d = round(float(latest[column]) / float(frame.iloc[-6][column]) - 1, 6)
     turnover_ratio_5_60 = None
     avg_turnover_20d = None
+    median_turnover_20d = None
     if 'volume' in frame:
         volume = pd.to_numeric(frame['volume'], errors='coerce')
         amounts = (frame[column].astype(float) * volume).fillna(0.0)
         recent_20 = amounts.iloc[-20:]
         if len(recent_20) == 20:
             avg_turnover_20d = round(float(recent_20.mean()), 2)
+            # 자사주 트랙(2026-12-17 §6.1)은 평균이 아니라 중위 거래대금을 쓴다.
+            ordered = sorted(float(value) for value in recent_20 if value > 0)
+            if len(ordered) == 20:
+                median_turnover_20d = round((ordered[9] + ordered[10]) / 2, 2)
         if len(amounts) >= 65:
             base = amounts.iloc[-65:-5]
             recent = amounts.iloc[-5:]
             base_avg = float(base.mean())
             if base_avg > 0:
                 turnover_ratio_5_60 = round(float(recent.mean()) / base_avg, 2)
+    # 20일선 이격도 — 자사주 트랙의 진입 상태(음수 = 눌림) 판정.
+    ma20_gap = None
+    ma20_series = frame[column].astype(float).iloc[-20:]
+    if len(ma20_series) == 20:
+        ma20_value = float(ma20_series.mean())
+        if ma20_value > 0:
+            ma20_gap = round(float(latest[column]) / ma20_value - 1, 6)
     return dict(as_of=latest['date'].isoformat(), price=round(float(latest[column]), 4),
                 return_20d=round(float(latest[column]) / float(frame.iloc[-21][column]) - 1, 6),
                 return_5d=return_5d, volume_ratio_20d=volume_ratio,
                 turnover_ratio_5_60=turnover_ratio_5_60,
                 avg_turnover_20d=avg_turnover_20d,
+                median_turnover_20d=median_turnover_20d,
+                ma20_gap=ma20_gap,
                 sessions=len(frame), source='Yahoo Finance')
 
 

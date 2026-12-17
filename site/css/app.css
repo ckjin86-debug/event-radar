@@ -801,3 +801,30 @@ a.row-link:hover {
 .sr-pt-neg { color: #f87171; }
 .sr-pt-zero { color: #94a3b8; }
 .sr-bd-empty { color: #94a3b8; font-size: 0.84rem; padding: 6px 0; }
+
+/* ── 자사주 취득 트랙 (2026-12-17 백테스트 §6.1) ───────────────── */
+.bb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 5px; }
+.bb-badge { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.01em; }
+.bb-ready { background: #064e3b; color: #6ee7b7; }
+.bb-watch { background: #78350f; color: #fde68a; }
+.bb-chase { background: #7f1d1d; color: #fecaca; }
+.bb-na { background: #334155; color: #cbd5e1; }
+.bb-nums { font-size: 0.72rem; color: var(--text-secondary); }
+.bb-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.bb-price { font-size: 0.82rem; color: var(--text-secondary); margin-left: auto; }
+.bb-price small { color: var(--text-muted); margin-left: 4px; }
+.bb-supply { font-size: 0.68rem; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+.bb-supply-companion { background: #172554; color: #93c5fd; }
+.bb-supply-avoid { background: #7f1d1d; color: #fecaca; }
+.bb-supply-neutral { background: #1e293b; color: #94a3b8; }
+.bb-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.bb-metric { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+.bb-metric .bb-k { font-size: 0.7rem; color: var(--text-muted); }
+.bb-metric strong { font-size: 1rem; font-weight: 800; color: var(--text-primary); }
+.bb-metric small { font-size: 0.7rem; color: var(--text-secondary); line-height: 1.4; }
+.bb-body { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.bb-reasons, .bb-warnings { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; }
+.bb-reasons li::before { content: "· "; color: var(--accent-blue); }
+.bb-warnings li { color: var(--accent-yellow); }
+.bb-warnings li::before { content: "⚠ "; }
+.bb-note { font-size: 0.74rem; color: var(--text-muted); line-height: 1.55; }

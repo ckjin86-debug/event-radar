@@ -79,6 +79,25 @@ holding:
   base: 10
   max: 20
 
+# 자사주 취득결정 트랙 — 2026-12-17 백테스트(document 2026-12-17_chart_supply_backtest.md
+# §6.1~6.3)의 유일 통과 규칙. 여기 값은 buyback_rules.DEFAULT_CONFIG와 같다.
+# 진입가 계산은 위 ATR 기반 계획을 그대로 쓰고, '허용/금지' 상태만 이 규칙으로 덮어쓴다.
+buyback:
+  enabled: true
+  ma20_gap_max_pct: 0.0        # 공시일 종가 < 20일선(이격도 음수)일 때만 진입
+  chase_gap_pct: 5.0           # 20일선 × 1.05 이상 = 추격 금지(무알파)
+  turnover_min: 300000000      # 20일 중위 거래대금 3억 미만 = 체결 위험(관찰)
+  turnover_caution: 1000000000 # 10억 이상 = 중형주, 비중 축소
+  turnover_large: 3000000000   # 30억 이상 대형주 자사주 = 무알파(대상 아님)
+  atr_mult: 2.5                # 손절 min(10일 스윙저점, 진입가 − 2.5×ATR14)
+  stop_floor_pct: -15.0        # 손절 하한 −15%
+  target_high_window: 60       # 1차 목표 = 직전 60일 고점
+  target_default_pct: 12.0     # 60일 고점이 진입가 +3% 이내면 +12% 대체
+  target_split_pct: 10.0       # 2차 분할 목표 +10%
+  holding: 20                  # 보유 20거래일
+  holding_max: 40              # 최대 40거래일
+  entry_late_days: 4           # 공시 후 이 일수를 넘기면 진입 유효구간(D+1~D+2) 경과
+
 score:                      # Final Entry Score 100점 (§53 배점 그대로)
   price_position: 25
   support_distance: 15

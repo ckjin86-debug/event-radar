@@ -121,6 +121,32 @@ function gradeClass(grade) {
   return "badge-unmapped";
 }
 
+/**
+ * 자사주 취득결정 트랙 배지 (2026-12-17 백테스트 §6.1).
+ * 네 단계 — 눌림 진입 / 관찰 / 추격 금지 / 대상 아님 — 과 판정 근거 두 숫자
+ * (20일선 이격도 · 20일 중위 거래대금)만 보여 준다. 값이 없으면 만들지 않는다.
+ */
+function buybackTone(stage) {
+  if (stage === "BUY_READY") return "ready";
+  if (stage === "CHASE_BAN") return "chase";
+  if (stage === "NA") return "na";
+  return "watch";
+}
+
+function buybackBadgeHtml(ev) {
+  const bb = ev && ev.buyback;
+  if (!bb || !bb.stage) return "";
+  const gap = bb.ma20_gap_pct;
+  const turnover = bb.turnover_20d_median;
+  const bits = [];
+  if (gap !== null && gap !== undefined) bits.push(`20일선 ${gap > 0 ? "+" : ""}${Number(gap).toFixed(1)}%`);
+  if (turnover !== null && turnover !== undefined) bits.push(`20일 중위 ${(Number(turnover) / 1e8).toFixed(1)}억`);
+  if (bb.entry_late) bits.push("진입 유효구간 경과");
+  return `<div class="bb-row"><span class="bb-badge bb-${buybackTone(bb.stage)}">자사주 ${escapeHtml(bb.label || bb.stage)}</span>`
+    + (bits.length ? `<span class="bb-nums">${bits.map(escapeHtml).join(" · ")}</span>` : "")
+    + `</div>`;
+}
+
 function renderTable(events) {
   const tbody = document.getElementById("eventsTableBody");
   if (!tbody) return;
@@ -160,7 +186,7 @@ function renderTable(events) {
         <td><span class="badge badge-country">${ev.country}</span></td>
         <td><strong>${escapeHtml(ev.company)}</strong></td>
         <td>${tickersHtml}</td>
-        <td><a href="event.html?id=${encodeURIComponent(ev.event_id)}" class="row-link">${escapeHtml(ev.event_name)}</a>${why}</td>
+        <td><a href="event.html?id=${encodeURIComponent(ev.event_id)}" class="row-link">${escapeHtml(ev.event_name)}</a>${why}${buybackBadgeHtml(ev)}</td>
         <td>${escapeHtml(formatEventDate(ev))}</td>
         <td><span class="badge ${gradeClass(ev.relation_grade)}">${escapeHtml(ev.relation_grade)} (${ev.relation_score})</span></td>
         <td>

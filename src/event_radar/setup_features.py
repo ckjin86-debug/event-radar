@@ -156,6 +156,51 @@ def turnover_stats(
     return turnover_20d, ratio
 
 
+def median_turnover(
+    candles: list[dict],
+    cutoff: Optional[date] = None,
+    sessions: int = 20,
+) -> Optional[float]:
+    """20일 **중위** 거래대금 — 자사주 트랙의 유동성 기준(3억/30억)이 쓰는 값.
+
+    2026-12-17 백테스트 §6.1 은 평균이 아니라 중위값을 쓴다. 하루의 폭발 거래가
+    평균을 끌어올려 저유동 종목을 '실전 가능'으로 보이게 하는 것을 막는다.
+    """
+    rows = _sessions_before(candles, cutoff) if cutoff else list(candles or [])
+    amounts = sorted(
+        (_to_float(row.get("close")) or 0.0) * (_to_float(row.get("volume")) or 0.0)
+        for row in rows[-sessions:]
+    )
+    amounts = [amount for amount in amounts if amount > 0]
+    if len(amounts) < sessions:
+        return None
+    mid = len(amounts) // 2
+    if len(amounts) % 2:
+        return round(amounts[mid], 2)
+    return round((amounts[mid - 1] + amounts[mid]) / 2, 2)
+
+
+def ma20_gap(candles: list[dict], cutoff: Optional[date] = None) -> Optional[float]:
+    """(종가 / 20일선 − 1) — 음수면 20일선 아래(눌림).
+
+    ``cutoff`` 는 당일을 포함한다(자사주 트랙은 공시일 종가와 20일선을 비교).
+    """
+    rows = [
+        row for row in (candles or [])
+        if _as_date(row.get("date")) is not None
+        and (cutoff is None or _as_date(row.get("date")) <= cutoff)
+    ]
+    rows.sort(key=lambda row: _as_date(row.get("date")))
+    closes = [_to_float(row.get("close")) for row in rows[-20:]]
+    closes = [value for value in closes if value and value > 0]
+    if len(closes) < 20:
+        return None
+    ma20 = sum(closes) / len(closes)
+    if ma20 <= 0:
+        return None
+    return round(closes[-1] / ma20 - 1, 6)
+
+
 @dataclass(frozen=True)
 class SetupFeatures:
     """한 이벤트의 셋업 축 입력 + 화면 배지 근거."""
@@ -164,6 +209,9 @@ class SetupFeatures:
     runup_basis: Optional[str] = None  # "EXCESS" | "RAW"
     volume_trend: Optional[float] = None
     turnover_20d: Optional[float] = None
+    # 자사주 트랙 지표 — 20일선 이격도(소수)와 20일 중위 거래대금(원).
+    ma20_gap: Optional[float] = None
+    turnover_20d_median: Optional[float] = None
     # filing         = 5% 공시 (공시 전 5거래일)
     # event_window   = 실현된 이벤트 창 (이벤트 전 5거래일)
     # candles / market_snapshot = 오늘 기준 (최근 5거래일)
@@ -206,6 +254,8 @@ class SetupFeatures:
             "runup_basis": self.runup_basis,
             "volume_trend": self.volume_trend,
             "turnover_20d": self.turnover_20d,
+            "ma20_gap": self.ma20_gap,
+            "turnover_20d_median": self.turnover_20d_median,
             "low_liquidity": self.low_liquidity,
             "pulled_back": self.pulled_back,
             "source": self.source,
@@ -234,6 +284,8 @@ def from_candles(
         runup_basis=runup[1] if runup else None,
         volume_trend=ratio,
         turnover_20d=turnover_20d,
+        ma20_gap=ma20_gap(candles, cutoff),
+        turnover_20d_median=median_turnover(candles, cutoff),
         source=source,
     )
 
@@ -285,6 +337,8 @@ def from_market_snapshot(snapshot: Optional[dict]) -> SetupFeatures:
         runup_basis="RAW",
         volume_trend=ratio,
         turnover_20d=turnover_20d,
+        ma20_gap=_to_float(snapshot.get("ma20_gap")),
+        turnover_20d_median=_to_float(snapshot.get("median_turnover_20d")),
         source="market_snapshot",
     )
 

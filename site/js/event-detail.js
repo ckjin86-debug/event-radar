@@ -227,6 +227,7 @@ function renderDetail(d) {
   document.title = `${d.event_name} | Event Radar`;
   document.getElementById("eventTitle").textContent = d.event_name;
   if (typeof renderDetailInsight === 'function') renderDetailInsight(d);
+  renderBuybackTrack(d);
 
   const basicInfoElem = document.getElementById("basicInfo");
   if (basicInfoElem) {
@@ -348,6 +349,74 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+/**
+ * 자사주 취득 트랙 판정 카드 — 2026-12-17 백테스트 §6.1의 4단계와
+ * 세 숫자(20일선 이격도 · 20일 중위 거래대금 · 손절/목표)를 그대로 보여 준다.
+ * 없는 값은 "—"로 두고 추정하지 않는다(입력이 없으면 배지도 비운다).
+ */
+function buybackBadgeClass(stage) {
+  if (stage === "BUY_READY") return "bb-ready";
+  if (stage === "CHASE_BAN") return "bb-chase";
+  if (stage === "NA") return "bb-na";
+  return "bb-watch";
+}
+
+function wonOrDash(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return "—";
+  return n.toLocaleString("ko-KR", { maximumFractionDigits: 0 }) + "원";
+}
+
+function pctOrDash(value, digits = 1) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return "—";
+  return (n > 0 ? "+" : "") + n.toFixed(digits) + "%";
+}
+
+function amountOrDash(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return "—";
+  return (n / 1e8).toFixed(1) + "억";
+}
+
+function renderBuybackTrack(d) {
+  const card = document.getElementById("buybackCard");
+  const panel = document.getElementById("buybackPanel");
+  if (!card || !panel) return;
+  const bb = d.buyback;
+  if (!bb || !bb.stage) { card.hidden = true; return; }
+  card.hidden = false;
+  const esc = escapeHtml;
+  const reasons = (bb.reasons || []).map((r) => `<li>${esc(r)}</li>`).join("");
+  const warnings = (bb.warnings || []).map((w) => `<li>${esc(w)}</li>`).join("");
+  const supply = bb.supply
+    ? `<span class="bb-supply bb-supply-${esc(String(bb.supply.role || "").toLowerCase())}">${esc(bb.supply.label || "")}</span>`
+    : "";
+  const num = (label, value, note) =>
+    `<div class="bb-metric"><span class="bb-k">${esc(label)}</span>`
+    + `<strong>${esc(value)}</strong>`
+    + (note ? `<small>${esc(note)}</small>` : "") + `</div>`;
+  panel.innerHTML = `
+    <div class="bb-head">
+      <span class="bb-badge ${buybackBadgeClass(bb.stage)}">${esc(bb.label || bb.stage)}</span>
+      ${supply}
+      <span class="bb-price">공시일 종가 ${wonOrDash(bb.price)} <small>${esc(bb.price_asof || "")}</small></span>
+    </div>
+    <div class="bb-metrics">
+      ${num("20일선 이격도", pctOrDash(bb.ma20_gap_pct), `20일선 ${wonOrDash(bb.ma20)}`)}
+      ${num("20일 중위 거래대금", amountOrDash(bb.turnover_20d_median), bb.liquidity_label || "")}
+      ${num("손절", wonOrDash(bb.stop), bb.stop_basis || "")}
+      ${num("목표 1차", wonOrDash(bb.target_1), bb.target_1_basis || "")}
+      ${num("목표 2차(분할)", wonOrDash(bb.target_2), "+" + (bb.entry ? Math.round((bb.target_2 / bb.entry - 1) * 100) : 10) + "% 고정")}
+      ${num("손익비", bb.rr != null ? "1:" + Number(bb.rr).toFixed(2) : "—", "보유 " + (bb.holding || 20) + "일(최대 " + (bb.holding_max || 40) + "일)")}
+    </div>
+    <div class="bb-body">
+      ${reasons ? `<ul class="bb-reasons">${reasons}</ul>` : ""}
+      ${warnings ? `<ul class="bb-warnings">${warnings}</ul>` : ""}
+      <p class="bb-note">진입은 공시 다음 거래일 시가 기준입니다. 자사주 취득결정 × 20일선 아래 눌림 × 20일 중위 거래대금 3억↑ 조합만 2026-12-17 백테스트를 통과했고, 수급(외인·기관)은 진입 신호가 아니라 회피 필터·동반 배지로만 씁니다. 투자 추천이 아닙니다.</p>
+    </div>`;
 }
 
 document.addEventListener("DOMContentLoaded", initEventDetail);

@@ -130,6 +130,14 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument(
         "--catalyst-dday", type=int, help="확정 촉매까지 남은 일수(점수 10점 항목에만 사용)"
     )
+    parser.add_argument(
+        "--event-type",
+        help="이벤트 유형(예: SHARE_BUYBACK) — 자사주면 2026-12-17 백테스트 트랙 판정을 함께 낸다",
+    )
+    parser.add_argument(
+        "--buyback-date",
+        help="자사주 공시일 YYYY-MM-DD — 그 종가 기준으로 20일선 이격도를 판정(기본: --as-of)",
+    )
     args = parser.parse_args(argv)
 
     raw = args.ticker_flag or args.ticker
@@ -181,6 +189,12 @@ def main(argv: Optional[list[str]] = None) -> int:
         config=load_config(args.config),
         benchmark=benchmark_frame,
         catalyst_d_day=args.catalyst_dday,
+        event_type=args.event_type,
+        buyback_cutoff=(
+            datetime.strptime(args.buyback_date, "%Y-%m-%d").date()
+            if args.buyback_date
+            else None
+        ),
     )
 
     if args.json:
