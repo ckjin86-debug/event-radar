@@ -44,6 +44,11 @@ DART_NEGATIVE_KEYWORDS = ("자기주식처분", "자사주처분")
 # dart_treasury.csv)은 collectors/dart_insider.py 가 계속 전량 담당한다.
 DART_TREASURY_TITLE_KEYWORDS = ("자기주식", "자사주")
 DART_TREASURY_RESULT_KEYWORDS = ("결과보고", "집행결과", "현황보고", "상황보고")
+# 자기주식취득신탁계약해지결정은 제목에 '자기주식취득'이 들어가 SHARE_BUYBACK 으로
+# 잡히지만, 신탁 계약을 끝내는 공시라 매입은 거기서 멈춘다(주주환원 축소).
+# 2026-12-16 백테스트의 취득 '결정' 그룹(ACQUISITION·TRUST_ACQUISITION)에도 없던
+# 유형이라 매수 신호로 쓸 근거가 없다 — 신탁계약체결·연장결정만 남긴다.
+DART_TREASURY_TERMINATION_KEYWORDS = ("신탁계약해지", "해지결정")
 
 
 def is_treasury_result_report(title: str) -> bool:
@@ -57,6 +62,20 @@ def is_treasury_result_report(title: str) -> bool:
     if not any(keyword in compact for keyword in DART_TREASURY_TITLE_KEYWORDS):
         return False
     return any(keyword in compact for keyword in DART_TREASURY_RESULT_KEYWORDS)
+
+
+def is_treasury_trust_termination(title: str) -> bool:
+    """자사주 취득 신탁계약 '해지결정'인지 — 제목만 본다.
+
+    ``주요사항보고서(자기주식취득신탁계약해지결정)`` 은 제목에 '자기주식취득'이
+    있어 취득 신호로 걸리지만, 신탁 계약을 해지해 매입을 멈추는 공시다.
+    신탁계약체결결정·연장결정은 취득이 이어지므로 계속 SHARE_BUYBACK 으로 둔다.
+    정정 접두("[기재정정]")가 붙어도 제목에 해지가 있으면 True.
+    """
+    compact = str(title or "").replace(" ", "")
+    if not any(keyword in compact for keyword in DART_TREASURY_TITLE_KEYWORDS):
+        return False
+    return any(keyword in compact for keyword in DART_TREASURY_TERMINATION_KEYWORDS)
 
 
 DART_RIGHTS_ISSUE_DETAIL_URL = "https://opendart.fss.or.kr/api/piicDecsn.json"
@@ -100,6 +119,9 @@ class DartCollector:
             return None
         # 자사주 취득결과보고서(사후 보고)는 선행 재료가 아니다 — 신호에서 분리.
         if is_treasury_result_report(title):
+            return None
+        # 자사주 취득 신탁계약 해지결정은 매입 중단이라 취득 결정과 부호가 반대다.
+        if is_treasury_trust_termination(title):
             return None
         for kw, ev_type in DART_EVENT_MAP:
             if kw in title:

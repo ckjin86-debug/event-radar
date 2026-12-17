@@ -267,3 +267,65 @@ def test_dart_collector_classifies_treasury_titles():
     assert is_treasury_result_report("자기주식취득결과보고서") is True
     assert is_treasury_result_report("주요사항보고서(자기주식취득결정)") is False
     assert is_treasury_result_report("단일판매ㆍ공급계약체결") is False
+
+
+def test_dart_collector_excludes_treasury_trust_terminations(tmp_path):
+    """자사주 취득 신탁계약 '해지결정'은 매입 중단 — SHARE_BUYBACK 에서 제외한다.
+
+    신탁계약체결결정·연장결정은 취득이 이어지므로 계속 SHARE_BUYBACK 이다.
+    """
+
+    fixture = tmp_path / "treasury_termination.json"
+    fixture.write_text(
+        '''{
+          "status": "000",
+          "list": [
+            {"corp_code":"00000001","corp_name":"취득사","stock_code":"111111","report_nm":"주요사항보고서(자기주식취득결정)","rcept_no":"201","rcept_dt":"20261217","details":""},
+            {"corp_code":"00000002","corp_name":"체결사","stock_code":"222222","report_nm":"주요사항보고서(자기주식취득신탁계약체결결정)","rcept_no":"202","rcept_dt":"20261217","details":""},
+            {"corp_code":"00000003","corp_name":"해지사","stock_code":"333333","report_nm":"주요사항보고서(자기주식취득신탁계약해지결정)","rcept_no":"203","rcept_dt":"20261217","details":""},
+            {"corp_code":"00000004","corp_name":"정정해지사","stock_code":"444444","report_nm":"[기재정정]주요사항보고서(자기주식취득신탁계약해지결정)","rcept_no":"204","rcept_dt":"20261217","details":""},
+            {"corp_code":"00000005","corp_name":"연장사","stock_code":"555555","report_nm":"주요사항보고서(자기주식취득신탁계약연장결정)","rcept_no":"205","rcept_dt":"20261217","details":""},
+            {"corp_code":"00000006","corp_name":"소각사","stock_code":"666666","report_nm":"주요사항보고서(자기주식소각결정)","rcept_no":"206","rcept_dt":"20261217","details":""}
+          ]
+        }''',
+        encoding="utf-8",
+    )
+
+    events = DartCollector(fixture_path=fixture).collect(since=datetime(2026, 12, 1))
+    kinds = {event.primary_ticker: event.event_type for event in events}
+
+    # 취득결정·신탁계약체결결정·연장결정·소각결정은 그대로 남는다.
+    assert kinds["111111"] == "SHARE_BUYBACK"
+    assert kinds["222222"] == "SHARE_BUYBACK"
+    assert kinds["555555"] == "SHARE_BUYBACK"
+    assert kinds["666666"] == "SHARE_CANCELLATION"
+    # 신탁계약 해지결정(정정 포함)은 매수 신호가 아니다.
+    assert "333333" not in kinds
+    assert "444444" not in kinds
+
+
+def test_dart_collector_classifies_treasury_termination_titles():
+    """제목만으로 신탁계약 해지(비신호)와 체결·연장(신호)을 가른다."""
+
+    from event_radar.collectors.dart import (
+        is_treasury_result_report,
+        is_treasury_trust_termination,
+    )
+
+    collector = DartCollector()
+
+    assert collector._classify_event_type("주요사항보고서(자기주식취득신탁계약해지결정)") is None
+    assert collector._classify_event_type("[기재정정] 주요사항보고서(자기주식취득신탁계약해지결정)") is None
+    assert collector._classify_event_type("자기주식취득신탁계약해지결정") is None
+    assert collector._classify_event_type("주요사항보고서(자기주식취득신탁계약체결결정)") == "SHARE_BUYBACK"
+    assert collector._classify_event_type("주요사항보고서(자기주식취득신탁계약연장결정)") == "SHARE_BUYBACK"
+    assert collector._classify_event_type("주요사항보고서(자기주식취득결정)") == "SHARE_BUYBACK"
+
+    assert is_treasury_trust_termination("주요사항보고서(자기주식취득신탁계약해지결정)") is True
+    assert is_treasury_trust_termination("[기재정정]주요사항보고서(자기주식취득신탁계약해지결정)") is True
+    assert is_treasury_trust_termination("주요사항보고서(자기주식취득신탁계약체결결정)") is False
+    assert is_treasury_trust_termination("주요사항보고서(자기주식취득결정)") is False
+    # 자사주 제목이 아니면 해지 단어가 있어도 자사주 신호 판정과 무관하다.
+    assert is_treasury_trust_termination("임대차계약해지결정") is False
+    # 결과보고 판정과는 별개 규칙이다.
+    assert is_treasury_result_report("주요사항보고서(자기주식취득신탁계약해지결정)") is False
