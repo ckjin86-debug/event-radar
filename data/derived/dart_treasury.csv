@@ -1,4 +1,10 @@
 rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_url
+20261218000347,2026-12-18,00120924,매일홀딩스,005990,DISPOSAL,주요사항보고서(자기주식처분결정),매일홀딩스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000347
+20261218000317,2026-12-18,00181712,SK,034730,DISPOSAL,자기주식처분결과보고서,SK,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000317
+20261218000313,2026-12-18,01234507,매일유업,267980,DISPOSAL,주요사항보고서(자기주식처분결정),매일유업,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000313
+20261218000167,2026-12-18,00120872,MH머트리얼즈,001080,ACQUISITION,자기주식취득결과보고서,MH머트리얼즈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000167
+20261218000139,2026-12-18,01074862,메가스터디교육,215200,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),메가스터디교육,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000139
+20261218000058,2026-12-18,00164788,현대모비스,012330,DISPOSAL,주요사항보고서(자기주식처분결정),현대모비스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000058
 20261217000482,2026-12-17,00161693,한샘,009240,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),한샘,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000482
 20261217000411,2026-12-17,00181712,SK,034730,DISPOSAL,자기주식처분결과보고서,SK,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000411
 20261217000343,2026-12-17,00296290,키움증권,039490,ACQUISITION,주요사항보고서(자기주식취득결정),키움증권,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000343
