@@ -30,31 +30,12 @@ sys.path.insert(0, str(ROOT / "src"))
 from event_radar.five_pct_pricing import enrich_five_pct_prices, write_price_cache  # noqa: E402
 from event_radar.models import EventSecurity  # noqa: E402
 from event_radar.pipeline import load_canonical_events, promote_primary_from_relations  # noqa: E402
-from event_radar.prices.base import PriceProvider  # noqa: E402
-from event_radar.prices.repair import RepairingPriceProvider  # noqa: E402
-from event_radar.prices.yahoo import YahooPriceProvider  # noqa: E402
+from event_radar.prices.routing import (  # noqa: E402
+    CacheOnlyPriceProvider,
+    build_market_price_provider,
+)
 from event_radar.radar_export import export_radar_data  # noqa: E402
 from event_radar.relations import load_relations_csv, resolve_related_securities  # noqa: E402
-
-
-class CacheOnlyPriceProvider(PriceProvider):
-    """Reads data/cache/prices/*.csv only — never touches the network."""
-
-    def __init__(self, cache_dir: Path):
-        self.cache_dir = Path(cache_dir)
-
-    def _path(self, ticker: str) -> Path:
-        clean = ticker.replace("^", "_").replace(".", "_").upper()
-        return self.cache_dir / f"{clean}.csv"
-
-    def history(self, ticker: str, start: date, end: date) -> pd.DataFrame:
-        path = self._path(ticker)
-        if not path.exists():
-            return pd.DataFrame(columns=["date", "open", "high", "low", "close", "adj_close", "volume"])
-        frame = pd.read_csv(path)
-        frame["date"] = pd.to_datetime(frame["date"]).dt.date
-        frame = frame[(frame["date"] >= start) & (frame["date"] <= end)]
-        return frame.sort_values("date").reset_index(drop=True)
 
 
 def _load_securities() -> dict[str, list[EventSecurity]]:
@@ -139,10 +120,12 @@ def main() -> int:
 
     cache_dir = ROOT / "data" / "cache" / "prices"
     if args.no_refresh:
+        # 오프라인 — KR 은 data/cache/prices_naver, 그 외는 data/cache/prices 만 읽는다.
         provider = CacheOnlyPriceProvider(cache_dir)
     else:
-        provider = RepairingPriceProvider(
-            YahooPriceProvider(), cache_dir=cache_dir, max_fetches=args.max_fetches
+        # KR 은 네이버 수정주가 일봉(prices_naver), 미국·지수는 Yahoo 캐시.
+        provider = build_market_price_provider(
+            cache_dir, refresh=True, max_fetches=args.max_fetches
         )
     events = enrich_five_pct_prices(events, price_provider=provider, as_of=today)
     priced = sum(1 for ev in events if (ev.five_pct_analysis or {}).get("est_avg_price"))

@@ -152,29 +152,15 @@ def main(argv: Optional[list[str]] = None) -> int:
         else datetime.now(ZoneInfo("Asia/Seoul")).date()
     )
 
+    from event_radar.prices.routing import CacheOnlyPriceProvider, build_market_price_provider
+
     if args.no_refresh:
-        class _LocalOnly:
-            def __init__(self, cache_dir: Path):
-                self.cache_dir = Path(cache_dir)
-
-            def history(self, ticker: str, start: date, end: date):
-                import pandas as pd
-
-                path = self.cache_dir / f"{ticker.replace('^', '_').replace('.', '_').upper()}.csv"
-                if not path.exists():
-                    return pd.DataFrame(columns=["date", "open", "high", "low", "close", "adj_close", "volume"])
-                frame = pd.read_csv(path)
-                frame["date"] = pd.to_datetime(frame["date"]).dt.date
-                frame = frame[(frame["date"] >= start) & (frame["date"] <= end)]
-                return frame.sort_values("date").reset_index(drop=True)
-
-        provider = _LocalOnly(args.cache_dir)
+        # 오프라인 — KR 은 prices_naver, 미국·지수는 prices 캐시만 읽는다.
+        provider = CacheOnlyPriceProvider(args.cache_dir)
     else:
-        from event_radar.prices.repair import RepairingPriceProvider
-        from event_radar.prices.yahoo import YahooPriceProvider
-
-        provider = RepairingPriceProvider(
-            YahooPriceProvider(), cache_dir=args.cache_dir, write_back=True
+        # 한국 종목(6자리)은 네이버 수정주가 일봉, 미국·지수는 Yahoo.
+        provider = build_market_price_provider(
+            args.cache_dir, refresh=True, write_back=True
         )
 
     from event_radar.price_plan import build_price_plan, load_config

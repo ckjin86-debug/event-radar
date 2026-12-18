@@ -51,7 +51,7 @@ Event Radar는 한국과 미국의 공식 일정·공시와 미래 시점을 명
 2. 표준 Event 모델로 정규화
 3. 동일 이벤트 중복 제거 및 revision 추적
 4. A/B 관련 종목 연결
-5. Yahoo 가격 데이터 기반 이벤트 윈도우 수익률·초과수익률 계산
+5. 일봉 가격 데이터 기반 이벤트 윈도우 수익률·초과수익률 계산 — 한국 종목(6자리 코드)은 네이버 수정주가 일봉(`data/cache/prices_naver`), 미국 종목·지수는 Yahoo(`data/cache/prices`) — 네이버 응답이 없을 때만 Yahoo 로 폴백하고 `stats()` 에 남긴다
 6. 사전 정의 전략 및 Event Score 계산
 7. `site/data/*.json`으로 내보내 GitHub Pages 갱신
 

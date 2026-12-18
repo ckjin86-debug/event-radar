@@ -43,6 +43,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from event_radar.price_plan import build_price_plan, load_config  # noqa: E402
+from event_radar.prices.naver import is_kr_ticker  # noqa: E402
 from event_radar.prices.sanity import sanitize_history  # noqa: E402
 
 
@@ -51,6 +52,11 @@ from event_radar.prices.sanity import sanitize_history  # noqa: E402
 # ──────────────────────────────────────────────────────────────
 def _cache_path(ticker: str) -> Path:
     clean = ticker.replace("^", "_").replace(".", "_").upper()
+    # 한국 종목은 네이버 수정주가 캐시(prices_naver)가 있으면 그것을 우선한다.
+    if is_kr_ticker(ticker):
+        naver = ROOT / "data" / "cache" / "prices_naver" / f"{clean}.csv"
+        if naver.exists():
+            return naver
     return ROOT / "data" / "cache" / "prices" / f"{clean}.csv"
 
 

@@ -47,12 +47,17 @@ class RepairingPriceProvider:
         window_days: int = 90,
         write_back: bool = True,
         max_fetches: Optional[int] = None,
+        fill_head: bool = False,
     ):
         self.delegate = delegate
         self.cache_dir = Path(cache_dir)
         self.window_days = int(window_days)
         self.write_back = write_back
         self.max_fetches = max_fetches
+        # 새 캐시 저장소(네이버 일봉)용: 빈 캐시면 요청 구간 전체를 받고,
+        # 요청 시작일이 캐시 시작보다 앞서면 앞 구간을 채운다. 기존 Yahoo
+        # 캐시는 과거 이력이 이미 차 있어 기본값(False) 동작이 바뀌지 않는다.
+        self.fill_head = bool(fill_head)
         self.fetches = 0
         self.repaired: list[str] = []
         self._no_new: set[tuple[str, date]] = set()
@@ -108,10 +113,11 @@ class RepairingPriceProvider:
                 return True
         return False
 
-    def _fetch_tail(self, ticker: str, start: date, end: date) -> Optional[pd.DataFrame]:
-        if self.max_fetches is not None and self.fetches >= self.max_fetches:
-            return None
-        if (ticker, end) in self._no_new:
+    def _limit_reached(self) -> bool:
+        return self.max_fetches is not None and self.fetches >= self.max_fetches
+
+    def _fetch_range(self, ticker: str, start: date, end: date) -> Optional[pd.DataFrame]:
+        if self._limit_reached():
             return None
         self.fetches += 1
         try:
@@ -122,12 +128,27 @@ class RepairingPriceProvider:
             return None
         return fresh
 
+    def _fetch_tail(self, ticker: str, start: date, end: date) -> Optional[pd.DataFrame]:
+        if self._limit_reached():
+            return None
+        if (ticker, end) in self._no_new:
+            return None
+        return self._fetch_range(ticker, start, end)
+
     # ── protocol ──────────────────────────────────────────────────
     def history(self, ticker: str, start: date, end: date) -> pd.DataFrame:
         path = self._cache_path(ticker)
         cached = self._read(path)
         window_start = max(start, end - timedelta(days=self.window_days))
         attempt_key = (ticker, end)
+
+        if self.fill_head:
+            cached, attempted_full = self._fill_missing_history(
+                ticker, path, cached, start, end
+            )
+            if attempted_full:
+                # 전체 구간을 이미 받았으면 같은 실행에서 꼬리 복구를 또 묻지 않는다.
+                self._attempted.add(attempt_key)
 
         if attempt_key not in self._attempted and self._needs_repair(cached, end):
             self._attempted.add(attempt_key)
@@ -155,6 +176,54 @@ class RepairingPriceProvider:
         if clean.empty:
             return pd.DataFrame(columns=EMPTY_COLUMNS)
         return self._slice(clean, start, end)
+
+    def _fill_missing_history(
+        self,
+        ticker: str,
+        path: Path,
+        cached: Optional[pd.DataFrame],
+        start: date,
+        end: date,
+    ) -> tuple[Optional[pd.DataFrame], bool]:
+        """``fill_head`` 모드 — 빈 캐시는 요청 구간 전체, 앞 구간은 head fetch.
+
+        반환: (사용할 캐시 프레임, 전체 구간 fetch 를 시도했는지).
+        """
+
+        clean_cached: Optional[pd.DataFrame] = None
+        if cached is not None and not cached.empty:
+            clean, _ = sanitize_history(cached)
+            if not clean.empty:
+                clean_cached = clean
+        if clean_cached is None:
+            full_key = ("full", ticker, start, end)
+            if full_key not in self._attempted and not self._limit_reached():
+                self._attempted.add(full_key)
+                fresh = self._fetch_range(ticker, start, end)
+                if fresh is not None:
+                    merged, _ = sanitize_history(fresh)
+                    if not merged.empty:
+                        self._write(path, merged)
+                        self.repaired.append(ticker)
+                        return merged, True
+                return (cached if cached is not None and not cached.empty else clean_cached), True
+            return clean_cached, False
+
+        cached_first = min(clean_cached["date"])
+        if start < cached_first:
+            head_key = ("head", ticker, start, cached_first)
+            if head_key not in self._attempted and not self._limit_reached():
+                self._attempted.add(head_key)
+                fresh = self._fetch_range(ticker, start, cached_first - timedelta(days=1))
+                if fresh is not None:
+                    merged, _ = sanitize_history(
+                        pd.concat([fresh, clean_cached], ignore_index=True)
+                    )
+                    if not merged.empty:
+                        self._write(path, merged)
+                        self.repaired.append(ticker)
+                        return merged, False
+        return clean_cached, False
 
     @staticmethod
     def _slice(frame: pd.DataFrame, start: date, end: date) -> pd.DataFrame:

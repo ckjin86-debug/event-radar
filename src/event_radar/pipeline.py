@@ -22,9 +22,8 @@ from event_radar.theme import load_theme_mappings, merge_event_securities, resol
 from event_radar.entity_resolver import ListedCompanyRegistry, is_market_proxy
 from event_radar.ipo_enrichment import IpoRelationEnricher
 from event_radar.manual.google_sheet import load_manual_rows, apply_manual_overrides, apply_manual_relations
-from event_radar.prices.base import PriceProvider, CachedPriceProvider
-from event_radar.prices.repair import RepairingPriceProvider
-from event_radar.prices.yahoo import YahooPriceProvider
+from event_radar.prices.base import PriceProvider
+from event_radar.prices.routing import build_market_price_provider
 from event_radar.prices.calendar import get_trading_calendar
 from event_radar.backtest.align import resolve_event_session
 from event_radar.backtest.returns import calculate_event_window_returns
@@ -254,22 +253,29 @@ def _resolve_plan_provider(config: PipelineConfig) -> PriceProvider:
     지표(ATR·이동평균)는 캐시에 남은 0원 행·장중 캡처 값에 민감하다
     (001450 ATR 3,711 vs 실제 1,514). 그래서 계획 계산에만 복구형
     프로바이더를 쓴다. 테스트가 주입한 프로바이더는 그대로 쓴다.
+
+    2026-12-18: 한국 종목 일봉은 네이버 수정주가가 1차 기준이다(Yahoo 캐시의
+    장중 부분 봉이 한샘 009240 자사주 트랙을 BUY_READY 로 오판정). KR 6자리
+    코드는 네이버 캐시(prices_naver)로, 미국·지수는 기존 Yahoo 캐시로 보낸다.
     """
     if config.price_provider is not None:
         return config.price_provider
-    return RepairingPriceProvider(
-        YahooPriceProvider(),
-        cache_dir=config.data_dir / "cache" / "prices",
+    return build_market_price_provider(
+        config.data_dir / "cache" / "prices",
+        refresh=True,
     )
 
 
 def _resolve_price_provider(config: PipelineConfig) -> PriceProvider:
-    """Return the explicitly configured provider or the cached Yahoo adapter."""
+    """Return the explicitly configured provider or the market-routed cache adapter.
+
+    한국 종목은 네이버 수정주가 일봉, 미국 종목·지수는 Yahoo(기존 캐시)를 쓴다.
+    """
     if config.price_provider is not None:
         return config.price_provider
-    return CachedPriceProvider(
-        YahooPriceProvider(),
-        cache_dir=config.data_dir / "cache" / "prices",
+    return build_market_price_provider(
+        config.data_dir / "cache" / "prices",
+        refresh=False,
     )
 
 
@@ -828,6 +834,8 @@ def run_pipeline(
         price_provider=plan_provider,
         setup_features=setup_map,
     )
+    if plan_provider is not None and hasattr(plan_provider, "stats"):
+        print(f"[price] provider stats: {plan_provider.stats()}")
 
     duration = time.time() - start_time
     return PipelineReport(
