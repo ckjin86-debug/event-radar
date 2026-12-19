@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-19T09:50:55.802633+09:00",
-  "total_events": 2099,
+  "generated_at": "2026-12-20T00:15:07.840372+09:00",
+  "total_events": 2101,
   "kr_events": 1820,
-  "us_events": 279,
+  "us_events": 281,
   "historical_seed_events": 11,
   "official_historical_events": 48,
-  "events_with_d5": 1635,
+  "events_with_d5": 1637,
   "events_with_market_data": 1751,
-  "news_candidates": 11610,
+  "news_candidates": 11638,
   "news_visible": 1706,
   "version": "1.0.0",
   "collector_status": {},
   "setup": {
-    "events": 6531,
-    "with_runup": 6531,
-    "pulled_back": 2270,
-    "low_liquidity": 91,
+    "events": 6689,
+    "with_runup": 6689,
+    "pulled_back": 2230,
+    "low_liquidity": 88,
     "by_source": {
-      "event_window": 3034,
-      "market_snapshot": 3497
+      "event_window": 3284,
+      "market_snapshot": 3405
     }
   },
   "buyback": {
@@ -40,14 +40,14 @@
         "with_avg_price": 1440
       },
       "schedule": {
-        "total": 378,
-        "actionable": 178,
+        "total": 379,
+        "actionable": 179,
         "by_catalyst": {
-          "M_AND_A": 192,
-          "CLINICAL_RESULT": 65,
-          "COURT_RULING": 43,
-          "APPROVAL": 19,
-          "TENDER": 15,
+          "M_AND_A": 190,
+          "CLINICAL_RESULT": 66,
+          "COURT_RULING": 45,
+          "APPROVAL": 20,
+          "TENDER": 14,
           "CAPEX": 10,
           "CONTROL_DISPUTE": 10,
           "IPO_LISTING": 6,
@@ -112,16 +112,15 @@
         "computed": 9,
         "with_entries": 9,
         "actions": {
-          "WAIT": 5,
-          "BUY_NOW": 1,
-          "BUY_ON_PULLBACK": 3
+          "WAIT": 2,
+          "BUY_ON_PULLBACK": 5,
+          "BUY_NOW": 2
         },
         "skipped": {
-          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 7,
-          "진 지지 레벨 없음(현재가 아래 근거 부족)": 1,
+          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 8,
           "가격 데이터 없음": 1
         },
-        "avg_entry_score": 75.0
+        "avg_entry_score": 71.7
       },
       "buyback": {
         "events": 0,
