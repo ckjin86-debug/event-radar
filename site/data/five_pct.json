@@ -2188,13 +2188,13 @@
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000461",
-    "est_avg_price": 2888,
+    "est_avg_price": 7760,
     "current_price": 8120.0,
-    "price_gap_pct": 181.2,
-    "price_source": "DISCLOSED: 원문 제3부 세부변동내역 가중평균(683,708주)",
+    "price_gap_pct": 4.6,
+    "price_source": "VWAP_ESTIMATE: 2026-12-02~2026-12-18 매집기간 일봉 VWAP",
     "disclosure_close": 8120.0,
     "disclosure_close_date": "2026-12-18",
-    "price_gap_pit_pct": 181.2,
+    "price_gap_pit_pct": 4.6,
     "hold_stock_rt": 29.37,
     "stk_rt_var": 1.03,
     "stk_cnt_var": "+683,708",
@@ -2268,7 +2268,7 @@
         "name": "SK하이닉스"
       },
       {
-        "ticker": "028260",
+        "ticker": "000830",
         "company_name": "삼성물산",
         "relation_grade": "THEME",
         "relation_score": 35,
@@ -2331,13 +2331,13 @@
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000460",
-    "est_avg_price": 176658,
+    "est_avg_price": 182222,
     "current_price": 177800.0,
-    "price_gap_pct": 0.6,
-    "price_source": "VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(116,801주, 2026-08-25~2026-12-16, 보고서 6건)",
+    "price_gap_pct": -2.4,
+    "price_source": "VWAP_ESTIMATE: 2026-12-04~2026-12-18 매집기간 일봉 VWAP",
     "disclosure_close": 177800.0,
     "disclosure_close_date": "2026-12-18",
-    "price_gap_pit_pct": 0.6,
+    "price_gap_pit_pct": -2.4,
     "hold_stock_rt": 19.69,
     "stk_rt_var": 0.0,
     "stk_cnt_var": "+69,457",
@@ -2422,8 +2422,8 @@
     "relation_score": 100,
     "relation_type": "DIRECT",
     "relation_ingest_mode": "AUTO",
-    "event_score": 9,
-    "alpha_score": 9,
+    "event_score": 10,
+    "alpha_score": 10,
     "score_breakdown": [
       {
         "strategy": "전략 3 (목적 변경)",
@@ -2439,6 +2439,11 @@
         "strategy": "전략 2 (연속 매집)",
         "reason": "공식 이력 기준 2회 연속 실제 보유주식수 증가 확인",
         "points": 3
+      },
+      {
+        "strategy": "전략 6 (세력 평단 하회)",
+        "reason": "세력 매집단가 대비 현재가 -6.0% 할인 구간 [VWAP_ESTIMATE: 2026-12-11~2026-12-18 매집기간 일봉 VWAP]",
+        "points": 1
       }
     ],
     "investor_class": "일반법인/기타",
@@ -2449,19 +2454,19 @@
     "insight": {
       "tier": "HIGH",
       "label": "지분공시",
-      "summary": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 실제 보유주식수 증가(+1,590,798) 및 지분율 +7.26%p 확대 · 공식 이력 기준 2회 연속 실제 보유주식수 증가 확인",
-      "score": 9
+      "summary": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 실제 보유주식수 증가(+1,590,798) 및 지분율 +7.26%p 확대 · 공식 이력 기준 2회 연속 실제 보유주식수 증가 확인 · 세력 매집단가 대비 현재가 -6.0% 할인 구간 [VWAP_ESTIMATE: 2026-12-11~2026-12-18 매집기간 일봉 VWAP]",
+      "score": 10
     },
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000457",
-    "est_avg_price": 4086,
+    "est_avg_price": 5297,
     "current_price": 4980.0,
-    "price_gap_pct": 21.9,
-    "price_source": "DISCLOSED: 원문 제3부 세부변동내역 가중평균(1,590,798주)",
+    "price_gap_pct": -6.0,
+    "price_source": "VWAP_ESTIMATE: 2026-12-11~2026-12-18 매집기간 일봉 VWAP",
     "disclosure_close": 4980.0,
     "disclosure_close_date": "2026-12-18",
-    "price_gap_pit_pct": 21.9,
+    "price_gap_pit_pct": -6.0,
     "hold_stock_rt": 34.33,
     "stk_rt_var": 7.26,
     "stk_cnt_var": "+1,590,798",
@@ -2747,30 +2752,25 @@
     "relation_score": 100,
     "relation_type": "DIRECT",
     "relation_ingest_mode": "AUTO",
-    "event_score": 5,
-    "alpha_score": 5,
+    "event_score": 2,
+    "alpha_score": 2,
     "score_breakdown": [
       {
         "strategy": "전략 1 (주체 가중치)",
         "reason": "슈퍼개미/개인 핵심 주체 (김찬혁)",
         "points": 2
-      },
-      {
-        "strategy": "전략 3 (목적 변경)",
-        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
-        "points": 3
       }
     ],
     "investor_class": "슈퍼개미/개인",
     "purpose_prev": "단순투자",
-    "purpose_current": "일반투자",
+    "purpose_current": "단순투자",
     "accumulation_count": 0,
     "freshness": "CURRENT",
     "insight": {
-      "tier": "HIGH",
+      "tier": "POSITIVE",
       "label": "지분공시",
-      "summary": "슈퍼개미/개인 핵심 주체 (김찬혁) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
-      "score": 5
+      "summary": "슈퍼개미/개인 핵심 주체 (김찬혁)",
+      "score": 2
     },
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
@@ -2867,7 +2867,7 @@
       },
       {
         "strategy": "전략 6 (세력 평단 안전마진)",
-        "reason": "세력 매집단가(10,482) 대비 현재가(3,900)가 -62.8% 할인 구간 [VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(176,473주, 2026-03-25~2026-12-15, 보고서 5건)]",
+        "reason": "세력 매집단가(4,425) 대비 현재가(3,900)가 -11.9% 할인 구간 [VWAP_ESTIMATE: 2026-11-24~2026-12-18 매집기간 일봉 VWAP]",
         "points": 2
       }
     ],
@@ -2879,19 +2879,19 @@
     "insight": {
       "tier": "HIGH",
       "label": "지분공시",
-      "summary": "슈퍼개미/개인 핵심 주체 (박종갑) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 세력 매집단가(10,482) 대비 현재가(3,900)가 -62.8% 할인 구간 [VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(176,473주, 2026-03-25~2026-12-15, 보고서 5건)]",
+      "summary": "슈퍼개미/개인 핵심 주체 (박종갑) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 세력 매집단가(4,425) 대비 현재가(3,900)가 -11.9% 할인 구간 [VWAP_ESTIMATE: 2026-11-24~2026-12-18 매집기간 일봉 VWAP]",
       "score": 7
     },
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000420",
-    "est_avg_price": 10482,
+    "est_avg_price": 4425,
     "current_price": 3900.0,
-    "price_gap_pct": -62.8,
-    "price_source": "VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(176,473주, 2026-03-25~2026-12-15, 보고서 5건)",
+    "price_gap_pct": -11.9,
+    "price_source": "VWAP_ESTIMATE: 2026-11-24~2026-12-18 매집기간 일봉 VWAP",
     "disclosure_close": 3900.0,
     "disclosure_close_date": "2026-12-18",
-    "price_gap_pit_pct": -62.8,
+    "price_gap_pit_pct": -11.9,
     "hold_stock_rt": 25.11,
     "stk_rt_var": 0.02,
     "stk_cnt_var": "+2,559",
@@ -48474,11 +48474,25 @@
     "related_securities": [
       {
         "ticker": "225430",
-        "company_name": "케이엠제약",
+        "company_name": "",
         "relation_grade": "A",
         "relation_score": 100,
         "relation_type": "DIRECT",
         "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000347",
+        "relation_known_date": "2026-12-10",
+        "ingest_mode": "AUTO",
+        "from_entity": "케이엠제약",
+        "name": ""
+      },
+      {
+        "ticker": "237720",
+        "company_name": "케이엠제약",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 케이엠제약",
         "evidence_source": "DART_5PCT",
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000347",
         "relation_known_date": "2026-12-10",
@@ -62476,11 +62490,25 @@
     "related_securities": [
       {
         "ticker": "034730",
-        "company_name": "SK",
+        "company_name": "",
         "relation_grade": "A",
         "relation_score": 100,
         "relation_type": "DIRECT",
         "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000249",
+        "relation_known_date": "2026-12-08",
+        "ingest_mode": "AUTO",
+        "from_entity": "SK",
+        "name": ""
+      },
+      {
+        "ticker": "003600",
+        "company_name": "SK",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: SK",
         "evidence_source": "DART_5PCT",
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000249",
         "relation_known_date": "2026-12-08",
@@ -74783,7 +74811,7 @@
         "name": "SK하이닉스"
       },
       {
-        "ticker": "028260",
+        "ticker": "000830",
         "company_name": "삼성물산",
         "relation_grade": "THEME",
         "relation_score": 35,
@@ -74912,7 +74940,7 @@
         "name": "미래에셋벤처투자"
       },
       {
-        "ticker": "006800",
+        "ticker": "037620",
         "company_name": "미래에셋증권",
         "relation_grade": "THEME",
         "relation_score": 35,
@@ -75023,11 +75051,25 @@
     "related_securities": [
       {
         "ticker": "028260",
-        "company_name": "삼성물산",
+        "company_name": "",
         "relation_grade": "A",
         "relation_score": 100,
         "relation_type": "DIRECT",
         "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000627",
+        "relation_known_date": "2026-12-04",
+        "ingest_mode": "AUTO",
+        "from_entity": "삼성물산",
+        "name": ""
+      },
+      {
+        "ticker": "000830",
+        "company_name": "삼성물산",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 삼성물산",
         "evidence_source": "DART_5PCT",
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000627",
         "relation_known_date": "2026-12-04",
@@ -92380,7 +92422,7 @@
         "name": "미래에셋벤처투자"
       },
       {
-        "ticker": "006800",
+        "ticker": "037620",
         "company_name": "미래에셋증권",
         "relation_grade": "THEME",
         "relation_score": 35,
@@ -94295,11 +94337,25 @@
     "related_securities": [
       {
         "ticker": "277410",
-        "company_name": "인산가",
+        "company_name": "",
         "relation_grade": "A",
         "relation_score": 100,
         "relation_type": "DIRECT",
         "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000162",
+        "relation_known_date": "2026-12-02",
+        "ingest_mode": "AUTO",
+        "from_entity": "인산가",
+        "name": ""
+      },
+      {
+        "ticker": "062580",
+        "company_name": "인산가",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 인산가",
         "evidence_source": "DART_5PCT",
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000162",
         "relation_known_date": "2026-12-02",
@@ -111136,11 +111192,25 @@
     "related_securities": [
       {
         "ticker": "446840",
-        "company_name": "지슨",
+        "company_name": "",
         "relation_grade": "A",
         "relation_score": 100,
         "relation_type": "DIRECT",
         "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001830",
+        "relation_known_date": "2026-11-27",
+        "ingest_mode": "AUTO",
+        "from_entity": "지슨",
+        "name": ""
+      },
+      {
+        "ticker": "289860",
+        "company_name": "지슨",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 지슨",
         "evidence_source": "DART_5PCT",
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001830",
         "relation_known_date": "2026-11-27",
@@ -111359,7 +111429,7 @@
         "name": "에스와이스틸텍"
       },
       {
-        "ticker": "109610",
+        "ticker": "004530",
         "company_name": "에스와이",
         "relation_grade": "THEME",
         "relation_score": 35,
@@ -113892,11 +113962,25 @@
     "related_securities": [
       {
         "ticker": "011930",
-        "company_name": "신성이엔지",
+        "company_name": "",
         "relation_grade": "A",
         "relation_score": 100,
         "relation_type": "DIRECT",
         "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001545",
+        "relation_known_date": "2026-11-27",
+        "ingest_mode": "AUTO",
+        "from_entity": "신성이엔지",
+        "name": ""
+      },
+      {
+        "ticker": "104110",
+        "company_name": "신성이엔지",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 신성이엔지",
         "evidence_source": "DART_5PCT",
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001545",
         "relation_known_date": "2026-11-27",
@@ -115135,11 +115219,25 @@
     "related_securities": [
       {
         "ticker": "252500",
-        "company_name": "세화피앤씨",
+        "company_name": "",
         "relation_grade": "A",
         "relation_score": 100,
         "relation_type": "DIRECT",
         "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001213",
+        "relation_known_date": "2026-11-27",
+        "ingest_mode": "AUTO",
+        "from_entity": "세화피앤씨",
+        "name": ""
+      },
+      {
+        "ticker": "085980",
+        "company_name": "세화피앤씨",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 세화피앤씨",
         "evidence_source": "DART_5PCT",
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001213",
         "relation_known_date": "2026-11-27",
@@ -116406,11 +116504,25 @@
     "related_securities": [
       {
         "ticker": "032800",
-        "company_name": "판타지오",
+        "company_name": "",
         "relation_grade": "A",
         "relation_score": 100,
         "relation_type": "DIRECT",
         "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000591",
+        "relation_known_date": "2026-11-27",
+        "ingest_mode": "AUTO",
+        "from_entity": "판타지오",
+        "name": ""
+      },
+      {
+        "ticker": "187770",
+        "company_name": "판타지오",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 판타지오",
         "evidence_source": "DART_5PCT",
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000591",
         "relation_known_date": "2026-11-27",
@@ -126787,11 +126899,25 @@
     "related_securities": [
       {
         "ticker": "353190",
-        "company_name": "휴럼",
+        "company_name": "",
         "relation_grade": "A",
         "relation_score": 100,
         "relation_type": "DIRECT",
         "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125000514",
+        "relation_known_date": "2026-11-25",
+        "ingest_mode": "AUTO",
+        "from_entity": "휴럼",
+        "name": ""
+      },
+      {
+        "ticker": "284420",
+        "company_name": "휴럼",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 휴럼",
         "evidence_source": "DART_5PCT",
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125000514",
         "relation_known_date": "2026-11-25",
@@ -147204,11 +147330,25 @@
     "related_securities": [
       {
         "ticker": "011930",
-        "company_name": "신성이엔지",
+        "company_name": "",
         "relation_grade": "A",
         "relation_score": 100,
         "relation_type": "DIRECT",
         "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120000461",
+        "relation_known_date": "2026-11-20",
+        "ingest_mode": "AUTO",
+        "from_entity": "신성이엔지",
+        "name": ""
+      },
+      {
+        "ticker": "104110",
+        "company_name": "신성이엔지",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 신성이엔지",
         "evidence_source": "DART_5PCT",
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120000461",
         "relation_known_date": "2026-11-20",
@@ -165432,11 +165572,25 @@
     "related_securities": [
       {
         "ticker": "027970",
-        "company_name": "한국제지",
+        "company_name": "",
         "relation_grade": "A",
         "relation_score": 100,
         "relation_type": "DIRECT",
         "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000206",
+        "relation_known_date": "2026-11-17",
+        "ingest_mode": "AUTO",
+        "from_entity": "한국제지",
+        "name": ""
+      },
+      {
+        "ticker": "002300",
+        "company_name": "한국제지",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 한국제지",
         "evidence_source": "DART_5PCT",
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000206",
         "relation_known_date": "2026-11-17",
@@ -175655,11 +175809,25 @@
     "related_securities": [
       {
         "ticker": "277410",
-        "company_name": "인산가",
+        "company_name": "",
         "relation_grade": "A",
         "relation_score": 100,
         "relation_type": "DIRECT",
         "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000315",
+        "relation_known_date": "2026-11-16",
+        "ingest_mode": "AUTO",
+        "from_entity": "인산가",
+        "name": ""
+      },
+      {
+        "ticker": "062580",
+        "company_name": "인산가",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 인산가",
         "evidence_source": "DART_5PCT",
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000315",
         "relation_known_date": "2026-11-16",
@@ -196022,11 +196190,25 @@
     "related_securities": [
       {
         "ticker": "011930",
-        "company_name": "신성이엔지",
+        "company_name": "",
         "relation_grade": "A",
         "relation_score": 100,
         "relation_type": "DIRECT",
         "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111000268",
+        "relation_known_date": "2026-11-11",
+        "ingest_mode": "AUTO",
+        "from_entity": "신성이엔지",
+        "name": ""
+      },
+      {
+        "ticker": "104110",
+        "company_name": "신성이엔지",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 신성이엔지",
         "evidence_source": "DART_5PCT",
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111000268",
         "relation_known_date": "2026-11-11",
@@ -209342,11 +209524,25 @@
     "related_securities": [
       {
         "ticker": "277410",
-        "company_name": "인산가",
+        "company_name": "",
         "relation_grade": "A",
         "relation_score": 100,
         "relation_type": "DIRECT",
         "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000377",
+        "relation_known_date": "2026-11-09",
+        "ingest_mode": "AUTO",
+        "from_entity": "인산가",
+        "name": ""
+      },
+      {
+        "ticker": "062580",
+        "company_name": "인산가",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 인산가",
         "evidence_source": "DART_5PCT",
         "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000377",
         "relation_known_date": "2026-11-09",
