@@ -1,4 +1,13 @@
 rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_url
+20261221000336,2026-12-21,00164779,SK하이닉스,000660,ACQUISITION,자기주식취득결과보고서,SK하이닉스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000336
+20261221000327,2026-12-21,00128555,삼천리,004690,DISPOSAL,[기재정정]주요사항보고서(자기주식처분결정),삼천리,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000327
+20261221000274,2026-12-21,00128555,삼천리,004690,DISPOSAL,주요사항보고서(자기주식처분결정),삼천리,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000274
+20261221000230,2026-12-21,00101752,케이씨피드,025880,DISPOSAL,자기주식처분결과보고서,케이씨피드,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000230
+20261221000219,2026-12-21,00111704,한화오션,042660,DISPOSAL,주요사항보고서(자기주식처분결정),한화오션,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000219
+20261221000149,2026-12-21,00152260,카스,016920,ACQUISITION,주요사항보고서(자기주식취득결정),카스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000149
+20261221000135,2026-12-21,00317681,메타바이오메드,059210,ACQUISITION,주요사항보고서(자기주식취득결정),메타바이오메드,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000135
+20261221000071,2026-12-21,01074862,메가스터디교육,215200,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),메가스터디교육,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000071
+20261221000061,2026-12-21,00164788,현대모비스,012330,DISPOSAL,자기주식처분결과보고서,현대모비스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000061
 20261218000347,2026-12-18,00120924,매일홀딩스,005990,DISPOSAL,주요사항보고서(자기주식처분결정),매일홀딩스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000347
 20261218000317,2026-12-18,00181712,SK,034730,DISPOSAL,자기주식처분결과보고서,SK,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000317
 20261218000313,2026-12-18,01234507,매일유업,267980,DISPOSAL,주요사항보고서(자기주식처분결정),매일유업,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000313
