@@ -1,5 +1,89 @@
 [
   {
+    "event_id": "KR_DART_5PCT_20261221000007",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "486990",
+    "primary_ticker": "486990",
+    "related_securities": [
+      {
+        "ticker": "486990",
+        "company_name": "노타",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000007",
+        "relation_known_date": "2026-12-21",
+        "ingest_mode": "AUTO",
+        "from_entity": "노타",
+        "name": "노타"
+      }
+    ],
+    "company": "노타",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "노타 주식등의대량보유상황보고서(약식) (대표보고자: 알파에이아이그로스사모투자)",
+    "event_date": "2026-12-21",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-21",
+    "window_end": "2026-12-21",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 2,
+    "alpha_score": 2,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "PEF/투자조합 핵심 주체 (알파에이아이그로스사모투자)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (적극적 주주활동)",
+        "reason": "단순투자가 아닌 일반투자/적극주주 목적 공시",
+        "points": 2
+      },
+      {
+        "strategy": "전략 4 (신규 5% 예외)",
+        "reason": "전환사채(CB)/메자닌 인수에 따른 잠재주권 신규 보고로 매집 가점 제외 (7.98%)",
+        "points": 0
+      },
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: 전환사채 인수에 따른 신규 보고",
+        "points": -2
+      }
+    ],
+    "investor_class": "PEF/투자조합",
+    "purpose_prev": null,
+    "purpose_current": "일반투자",
+    "accumulation_count": 0,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "POSITIVE",
+      "label": "지분공시",
+      "summary": "PEF/투자조합 핵심 주체 (알파에이아이그로스사모투자) · 단순투자가 아닌 일반투자/적극주주 목적 공시 · 보고사유: 전환사채 인수에 따른 신규 보고",
+      "score": 2
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000007",
+    "est_avg_price": 18009,
+    "current_price": 18210.0,
+    "price_gap_pct": 1.1,
+    "price_source": "VWAP_ESTIMATE: 2026-12-09~2026-12-18 매집기간 일봉 VWAP",
+    "disclosure_close": 18210.0,
+    "disclosure_close_date": "2026-12-18",
+    "price_gap_pit_pct": 1.1,
+    "hold_stock_rt": 7.98,
+    "stk_rt_var": 7.98,
+    "stk_cnt_var": "+1,860,260",
+    "first_entry_dt": "2026-12-21",
+    "reporter": "알파에이아이그로스사모투자"
+  },
+  {
     "event_id": "US_SEC_13DG_0002163771-26-000004",
     "d_day": -3,
     "country": "US",
@@ -2867,7 +2951,7 @@
       },
       {
         "strategy": "전략 6 (세력 평단 안전마진)",
-        "reason": "세력 매집단가(10,482) 대비 현재가(3,900)가 -62.8% 할인 구간 [VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(176,473주, 2026-03-25~2026-12-15, 보고서 5건)]",
+        "reason": "세력 매집단가(7,900) 대비 현재가(3,900)가 -50.6% 할인 구간 [VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(43,899주, 2026-07-10~2026-12-15, 보고서 4건)]",
         "points": 2
       }
     ],
@@ -2879,19 +2963,19 @@
     "insight": {
       "tier": "HIGH",
       "label": "지분공시",
-      "summary": "슈퍼개미/개인 핵심 주체 (박종갑) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 세력 매집단가(10,482) 대비 현재가(3,900)가 -62.8% 할인 구간 [VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(176,473주, 2026-03-25~2026-12-15, 보고서 5건)]",
+      "summary": "슈퍼개미/개인 핵심 주체 (박종갑) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 세력 매집단가(7,900) 대비 현재가(3,900)가 -50.6% 할인 구간 [VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(43,899주, 2026-07-10~2026-12-15, 보고서 4건)]",
       "score": 7
     },
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000420",
-    "est_avg_price": 10482,
+    "est_avg_price": 7900,
     "current_price": 3900.0,
-    "price_gap_pct": -62.8,
-    "price_source": "VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(176,473주, 2026-03-25~2026-12-15, 보고서 5건)",
+    "price_gap_pct": -50.6,
+    "price_source": "VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(43,899주, 2026-07-10~2026-12-15, 보고서 4건)",
     "disclosure_close": 3900.0,
     "disclosure_close_date": "2026-12-18",
-    "price_gap_pit_pct": -62.8,
+    "price_gap_pit_pct": -50.6,
     "hold_stock_rt": 25.11,
     "stk_rt_var": 0.02,
     "stk_cnt_var": "+2,559",

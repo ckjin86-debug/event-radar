@@ -1928,7 +1928,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20251212000533,2025-12-12,01702017,유니드비티플러스,446070,DISPOSAL,주요사항보고서(자기주식처분결정),유니드비티플러스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251212000533
 20251212000529,2025-12-12,00187725,코콤,015710,DISPOSAL,자기주식처분결과보고서,코콤,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251212000529
 20251212000506,2025-12-12,00245472,티씨케이,064760,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),티씨케이,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251212000506
-20251212000489,2025-12-12,00114808,동국제약,086450,DISPOSAL,자기주식처분결과보고서,동국제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251212000489
+20251212000489,2025-12-12,00114808,DK센텔리안,086450,DISPOSAL,자기주식처분결과보고서,DK센텔리안,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251212000489
 20251212000458,2025-12-12,00556907,에이스테크,088800,DISPOSAL,자기주식처분결과보고서,에이스테크,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251212000458
 20251212000450,2025-12-12,00131692,서흥,008490,DISPOSAL,주요사항보고서(자기주식처분결정),서흥,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251212000450
 20251212000405,2025-12-12,00220057,GC메디아이,032620,DISPOSAL,주요사항보고서(자기주식처분결정),GC메디아이,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251212000405
@@ -1943,7 +1943,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20251212000073,2025-12-12,00580199,메디톡스,086900,ACQUISITION,자기주식취득결과보고서,메디톡스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251212000073
 20251211000450,2025-12-11,00855163,미원화학,134380,DISPOSAL,주요사항보고서(자기주식처분결정),미원화학,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251211000450
 20251211000449,2025-12-11,00855163,미원화학,134380,DISPOSAL,주요사항보고서(자기주식처분결정),미원화학,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251211000449
-20251211000441,2025-12-11,00114808,동국제약,086450,DISPOSAL,주요사항보고서(자기주식처분결정),동국제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251211000441
+20251211000441,2025-12-11,00114808,DK센텔리안,086450,DISPOSAL,주요사항보고서(자기주식처분결정),DK센텔리안,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251211000441
 20251211000435,2025-12-11,00166573,환인제약,016580,DISPOSAL,주요사항보고서(자기주식처분결정),환인제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251211000435
 20251211000420,2025-12-11,00897752,천보,278280,DISPOSAL,주요사항보고서(자기주식처분결정),천보,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251211000420
 20251211000397,2025-12-11,00150536,진양제약,007370,DISPOSAL,주요사항보고서(자기주식처분결정),진양제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251211000397
@@ -4952,7 +4952,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20240408002271,2024-04-08,00365758,아이앤씨,052860,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),아이앤씨,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240408002271
 20240405003417,2024-04-05,00141556,오로라,039830,ACQUISITION,주요사항보고서(자기주식취득결정),오로라,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240405003417
 20240405003201,2024-04-05,01258710,이노메트리,302430,DISPOSAL,자기주식처분결과보고서,이노메트리,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240405003201
-20240405002972,2024-04-05,00114808,동국제약,086450,DISPOSAL,자기주식처분결과보고서,동국제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240405002972
+20240405002972,2024-04-05,00114808,DK센텔리안,086450,DISPOSAL,자기주식처분결과보고서,DK센텔리안,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240405002972
 20240405002706,2024-04-05,00491415,인포바인,115310,TRUST_ACQUISITION,[연장결정]주요사항보고서(자기주식취득신탁계약체결결정),인포바인,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240405002706
 20240405002004,2024-04-05,00109268,대동스틸,048470,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),대동스틸,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240405002004
 20240405001083,2024-04-05,00606886,엔지켐생명과학,183490,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),엔지켐생명과학,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240405001083
@@ -4964,7 +4964,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20240404000738,2024-04-04,00667425,에이팩트,200470,DISPOSAL,자기주식처분결과보고서,에이팩트,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240404000738
 20240404000717,2024-04-04,00455875,와토스코리아,079000,DISPOSAL,자기주식처분결과보고서,와토스코리아,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240404000717
 20240403003398,2024-04-03,00809429,뉴온,123840,DISPOSAL,주요사항보고서(자기주식처분결정),뉴온,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240403003398
-20240403003238,2024-04-03,00114808,동국제약,086450,DISPOSAL,주요사항보고서(자기주식처분결정),동국제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240403003238
+20240403003238,2024-04-03,00114808,DK센텔리안,086450,DISPOSAL,주요사항보고서(자기주식처분결정),DK센텔리안,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240403003238
 20240403003076,2024-04-03,00983271,NHN,181710,ACQUISITION,자기주식취득결과보고서,NHN,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240403003076
 20240403002437,2024-04-03,00266961,NAVER,035420,DISPOSAL,자기주식처분결과보고서,NAVER,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240403002437
 20240403001422,2024-04-03,01258710,이노메트리,302430,DISPOSAL,주요사항보고서(자기주식처분결정),이노메트리,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240403001422
@@ -17400,7 +17400,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20150916000262,2015-09-16,00815767,위메이드플레이,123420,DISPOSAL,주요사항보고서(자기주식처분결정),위메이드플레이,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150916000262
 20150916000219,2015-09-16,00201788,제낙스,065620,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),제낙스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150916000219
 20150915000154,2015-09-15,00490151,파트론,091700,ACQUISITION,자기주식취득결과보고서,파트론,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150915000154
-20150915000102,2015-09-15,00114808,동국제약,086450,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),동국제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150915000102
+20150915000102,2015-09-15,00114808,DK센텔리안,086450,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),DK센텔리안,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150915000102
 20150915000099,2015-09-15,00361381,제이브이엠,054950,ACQUISITION,주요사항보고서(자기주식취득결정),제이브이엠,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150915000099
 20150915000083,2015-09-15,00201450,에스케이렌터카,068400,ACQUISITION,자기주식취득결과보고서,에스케이렌터카,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150915000083
 20150915000056,2015-09-15,00130684,서울도시가스,017390,TRUST_ACQUISITION,[연장결정]주요사항보고서(자기주식취득신탁계약체결결정),서울도시가스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150915000056
@@ -18172,9 +18172,9 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20150316000479,2015-03-16,00238001,블루콤,033560,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),블루콤,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150316000479
 20150316000385,2015-03-16,00158963,유나이티드,033270,ACQUISITION,자기주식취득결과보고서,유나이티드,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150316000385
 20150316000189,2015-03-16,00296005,우리로,046970,ACQUISITION,자기주식취득결과보고서,우리로,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150316000189
-20150313000700,2015-03-13,00114808,동국제약,086450,TRUST_ACQUISITION,[기재정정]주요사항보고서(자기주식취득신탁계약체결결정),동국제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150313000700
+20150313000700,2015-03-13,00114808,DK센텔리안,086450,TRUST_ACQUISITION,[기재정정]주요사항보고서(자기주식취득신탁계약체결결정),DK센텔리안,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150313000700
 20150313000537,2015-03-13,00175173,오스템,031510,TRUST_ACQUISITION,[연장결정]주요사항보고서(자기주식취득신탁계약체결결정),오스템,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150313000537
-20150313000465,2015-03-13,00114808,동국제약,086450,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),동국제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150313000465
+20150313000465,2015-03-13,00114808,DK센텔리안,086450,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),DK센텔리안,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150313000465
 20150313000285,2015-03-13,00422895,세이브존I&C,067830,TRUST_ACQUISITION,[연장결정]주요사항보고서(자기주식취득신탁계약체결결정),세이브존I&C,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150313000285
 20150313000192,2015-03-13,00277736,한일네트웍스,046110,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),한일네트웍스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150313000192
 20150313000188,2015-03-13,00101336,경남에너지,008020,ACQUISITION,자기주식취득결과보고서,경남에너지,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150313000188
