@@ -1,82 +1,82 @@
 {
-  "generated_at": "2026-12-22T12:16:15.491947+09:00",
-  "total_events": 2209,
-  "kr_events": 1927,
-  "us_events": 282,
+  "generated_at": "2026-12-23T02:08:16.278989+09:00",
+  "total_events": 2225,
+  "kr_events": 1941,
+  "us_events": 284,
   "historical_seed_events": 11,
   "official_historical_events": 48,
-  "events_with_d5": 1767,
-  "events_with_market_data": 1849,
-  "news_candidates": 12252,
-  "news_visible": 1806,
+  "events_with_d5": 1783,
+  "events_with_market_data": 1854,
+  "news_candidates": 12432,
+  "news_visible": 1817,
   "version": "1.0.0",
   "collector_status": {},
   "setup": {
-    "events": 7051,
-    "with_runup": 7051,
-    "pulled_back": 2255,
-    "low_liquidity": 92,
+    "events": 7204,
+    "with_runup": 7204,
+    "pulled_back": 2166,
+    "low_liquidity": 85,
     "by_source": {
-      "event_window": 3446,
-      "market_snapshot": 3605
+      "event_window": 3591,
+      "market_snapshot": 3613
     }
   },
   "buyback": {
-    "events": 15,
+    "events": 18,
     "by_stage": {
-      "WATCH": 5,
-      "CHASE_BAN": 5,
-      "NA": 5
+      "CHASE_BAN": 6,
+      "NA": 6,
+      "WATCH": 6
     }
   },
   "radar": {
     "KR": {
       "five_pct": {
-        "total": 1491,
-        "high_impact": 105,
-        "watch": 611,
-        "exit": 152,
-        "noise": 623,
-        "with_avg_price": 1491
+        "total": 1545,
+        "high_impact": 0,
+        "watch": 736,
+        "exit": 167,
+        "noise": 642,
+        "with_avg_price": 0
       },
       "schedule": {
-        "total": 392,
-        "actionable": 192,
+        "total": 387,
+        "actionable": 187,
         "by_catalyst": {
-          "M_AND_A": 205,
-          "CLINICAL_RESULT": 63,
-          "COURT_RULING": 48,
-          "APPROVAL": 20,
+          "M_AND_A": 204,
+          "CLINICAL_RESULT": 64,
+          "COURT_RULING": 46,
+          "APPROVAL": 19,
           "TENDER": 15,
           "CAPEX": 9,
           "CONTROL_DISPUTE": 8,
           "PRODUCT_LAUNCH": 7,
-          "IPO_LISTING": 5,
           "CLINICAL_MILESTONE": 5,
-          "ENTERTAINMENT": 2,
+          "IPO_LISTING": 4,
           "ELECTION": 2,
-          "POLICY": 2,
-          "CONTRACT": 1
+          "CONTRACT": 2,
+          "POLICY": 1,
+          "ENTERTAINMENT": 1
         }
       },
       "overlap": 53,
       "plan": {
-        "gated_rows": 716,
-        "tickers": 480,
-        "computed": 432,
-        "with_entries": 432,
+        "gated_rows": 736,
+        "tickers": 491,
+        "computed": 428,
+        "with_entries": 428,
         "actions": {
-          "WAIT": 183,
-          "BUY_ON_PULLBACK": 223,
-          "BUY_NOW": 26
+          "BUY_ON_PULLBACK": 250,
+          "BUY_NOW": 31,
+          "WAIT": 147
         },
         "skipped": {
-          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 204,
-          "가격 이력 부족(30봉 미만)": 33,
-          "기준 목표가 평단 대비 여력 없음 — 행동가격 산출 불가": 29,
-          "진 지지 레벨 없음(현재가 아래 근거 부족)": 18
+          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 213,
+          "기준 목표가 평단 대비 여력 없음 — 행동가격 산출 불가": 40,
+          "가격 이력 부족(30봉 미만)": 28,
+          "진 지지 레벨 없음(현재가 아래 근거 부족)": 27
         },
-        "avg_entry_score": 60.2
+        "avg_entry_score": 61.2
       },
       "buyback": {
         "events": 0,
@@ -85,42 +85,41 @@
     },
     "US": {
       "five_pct": {
-        "total": 671,
+        "total": 676,
         "high_impact": 0,
         "watch": 19,
         "exit": 125,
-        "noise": 527,
-        "with_avg_price": 602
+        "noise": 532,
+        "with_avg_price": 0
       },
       "schedule": {
-        "total": 122,
-        "actionable": 116,
+        "total": 123,
+        "actionable": 117,
         "by_catalyst": {
-          "CLINICAL_MILESTONE": 37,
+          "CLINICAL_MILESTONE": 38,
           "MACRO_INDICATOR": 36,
-          "EARNINGS": 30,
+          "EARNINGS": 29,
           "FOMC_DECISION": 9,
           "MEGA_EVENT": 4,
           "BIOTECH_CONFERENCE": 4,
-          "FDA_ADVISORY_COMMITTEE": 2
+          "FDA_ADVISORY_COMMITTEE": 3
         }
       },
       "overlap": 0,
       "plan": {
         "gated_rows": 19,
         "tickers": 17,
-        "computed": 8,
-        "with_entries": 8,
+        "computed": 6,
+        "with_entries": 6,
         "actions": {
-          "BUY_NOW": 4,
-          "WAIT": 1,
-          "BUY_ON_PULLBACK": 3
+          "BUY_ON_PULLBACK": 3,
+          "BUY_NOW": 3
         },
         "skipped": {
-          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 10,
+          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 12,
           "가격 데이터 없음": 1
         },
-        "avg_entry_score": 72.4
+        "avg_entry_score": 72.2
       },
       "buyback": {
         "events": 0,
