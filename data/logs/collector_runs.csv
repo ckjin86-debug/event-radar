@@ -1770,3 +1770,19 @@ BIOTECH_CONF,SUCCESS,4,0.003,,2026-12-22T16:27:25.262373
 MEGA_EVENT,SUCCESS,4,0.003,,2026-12-22T16:27:25.262373
 ENTER_NEWS,SUCCESS,4,1.719,,2026-12-22T16:27:25.262373
 GAMES_RELEASE,FAILED,0,10.755,"HTTPSConnectionPool(host='www.inven.co.kr', port=443): Max retries exceeded with url: /webzine/calendar (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.inven.co.kr', port=443) at 0x7f5532119e50>, 'Connection to www.inven.co.kr timed out. (connect timeout=10)'))",2026-12-22T16:27:25.262373
+DART,SUCCESS,3,4.413,,2026-12-23T01:08:28.117652
+DART_5PCT,SUCCESS,68,75.984,,2026-12-23T01:08:28.117652
+DART_INSIDER,SUCCESS,85,28.129,"{""insider_discovered"": 1000, ""insider_corps_discovered"": 496, ""insider_corps_seen_before"": 496, ""insider_with_detail"": 57, ""insider_without_detail"": 3, ""insider_corps_fetched"": 60, ""insider_corps_deferred"": 436, ""treasury_E001_rows"": 466, ""treasury_B001_rows"": 916, ""doc_attempted"": 0, ""doc_parsed"": 0, ""doc_no_table"": 0, ""doc_failed"": 0, ""doc_deferred"": 0, ""insider_rows"": 453, ""treasury_rows"": 253, ""insider_buy_rows"": 276, ""insider_market_buy_rows"": 0, ""insider_total_rows"": 25068, ""treasury_total_rows"": 18503}",2026-12-23T01:08:28.117652
+SEC,SUCCESS,0,13.105,,2026-12-23T01:08:28.117652
+SEC_13DG,SUCCESS,20,4.351,,2026-12-23T01:08:28.117652
+NEWS_FUTURE,SUCCESS,385,11.403,,2026-12-23T01:08:28.117652
+FDA_ADVISORY,SUCCESS,3,7.552,,2026-12-23T01:08:28.117652
+KIND_IPO,SUCCESS,8,2.504,,2026-12-23T01:08:28.117652
+FED_FOMC,SUCCESS,56,0.2,,2026-12-23T01:08:28.117652
+CT_GOV,SUCCESS,36,2.328,,2026-12-23T01:08:28.117652
+NASDAQ_EARNINGS,FAILED,0,105.501,all 33 Nasdaq requests failed,2026-12-23T01:08:28.117652
+US_MACRO,SUCCESS,36,0.001,,2026-12-23T01:08:28.117652
+BIOTECH_CONF,SUCCESS,4,0.002,,2026-12-23T01:08:28.117652
+MEGA_EVENT,SUCCESS,4,0.002,,2026-12-23T01:08:28.117652
+ENTER_NEWS,SUCCESS,6,1.524,,2026-12-23T01:08:28.117652
+GAMES_RELEASE,SUCCESS,1,1.646,,2026-12-23T01:08:28.117652

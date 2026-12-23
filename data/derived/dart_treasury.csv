@@ -1,4 +1,7 @@
 rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_url
+20261223000090,2026-12-23,00148276,제일기획,030000,ACQUISITION,자기주식취득결과보고서,제일기획,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000090
+20261223000049,2026-12-23,01042085,엑셈,205100,ACQUISITION,자기주식취득결과보고서,엑셈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000049
+20261223000042,2026-12-23,00165103,푸드웰,005670,DISPOSAL,자기주식처분결과보고서,푸드웰,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000042
 20261222000622,2026-12-22,00339391,한화시스템,272210,DISPOSAL,주요사항보고서(자기주식처분결정),한화시스템,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000622
 20261222000609,2026-12-22,00451763,이지메디컴,,DISPOSAL,주요사항보고서(자기주식처분결정),이지메디컴,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000609
 20261222000605,2026-12-22,00961774,유티아이,179900,DISPOSAL,주요사항보고서(자기주식처분결정),유티아이,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000605
