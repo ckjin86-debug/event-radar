@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-23T02:08:16.278989+09:00",
-  "total_events": 2225,
-  "kr_events": 1941,
+  "generated_at": "2026-12-23T10:33:48.950474+09:00",
+  "total_events": 2241,
+  "kr_events": 1957,
   "us_events": 284,
   "historical_seed_events": 11,
   "official_historical_events": 48,
-  "events_with_d5": 1783,
-  "events_with_market_data": 1854,
-  "news_candidates": 12432,
-  "news_visible": 1817,
+  "events_with_d5": 1797,
+  "events_with_market_data": 1870,
+  "news_candidates": 12553,
+  "news_visible": 1830,
   "version": "1.0.0",
   "collector_status": {},
   "setup": {
-    "events": 7204,
-    "with_runup": 7204,
-    "pulled_back": 2166,
-    "low_liquidity": 85,
+    "events": 7177,
+    "with_runup": 7177,
+    "pulled_back": 2112,
+    "low_liquidity": 97,
     "by_source": {
-      "event_window": 3591,
-      "market_snapshot": 3613
+      "event_window": 3470,
+      "market_snapshot": 3707
     }
   },
   "buyback": {
@@ -32,51 +32,51 @@
   "radar": {
     "KR": {
       "five_pct": {
-        "total": 1545,
-        "high_impact": 0,
-        "watch": 736,
+        "total": 1548,
+        "high_impact": 108,
+        "watch": 631,
         "exit": 167,
         "noise": 642,
-        "with_avg_price": 0
+        "with_avg_price": 1548
       },
       "schedule": {
-        "total": 387,
-        "actionable": 187,
+        "total": 388,
+        "actionable": 188,
         "by_catalyst": {
-          "M_AND_A": 204,
-          "CLINICAL_RESULT": 64,
-          "COURT_RULING": 46,
-          "APPROVAL": 19,
+          "M_AND_A": 206,
+          "CLINICAL_RESULT": 63,
+          "COURT_RULING": 45,
+          "APPROVAL": 18,
           "TENDER": 15,
           "CAPEX": 9,
           "CONTROL_DISPUTE": 8,
           "PRODUCT_LAUNCH": 7,
           "CLINICAL_MILESTONE": 5,
           "IPO_LISTING": 4,
+          "CONTRACT": 3,
           "ELECTION": 2,
-          "CONTRACT": 2,
-          "POLICY": 1,
-          "ENTERTAINMENT": 1
+          "ENTERTAINMENT": 2,
+          "POLICY": 1
         }
       },
-      "overlap": 53,
+      "overlap": 55,
       "plan": {
-        "gated_rows": 736,
-        "tickers": 491,
-        "computed": 428,
-        "with_entries": 428,
+        "gated_rows": 739,
+        "tickers": 492,
+        "computed": 430,
+        "with_entries": 430,
         "actions": {
-          "BUY_ON_PULLBACK": 250,
-          "BUY_NOW": 31,
-          "WAIT": 147
+          "BUY_ON_PULLBACK": 252,
+          "WAIT": 146,
+          "BUY_NOW": 32
         },
         "skipped": {
-          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 213,
-          "기준 목표가 평단 대비 여력 없음 — 행동가격 산출 불가": 40,
+          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 214,
           "가격 이력 부족(30봉 미만)": 28,
+          "기준 목표가 평단 대비 여력 없음 — 행동가격 산출 불가": 40,
           "진 지지 레벨 없음(현재가 아래 근거 부족)": 27
         },
-        "avg_entry_score": 61.2
+        "avg_entry_score": 61.3
       },
       "buyback": {
         "events": 0,
@@ -85,12 +85,12 @@
     },
     "US": {
       "five_pct": {
-        "total": 676,
+        "total": 690,
         "high_impact": 0,
-        "watch": 19,
-        "exit": 125,
-        "noise": 532,
-        "with_avg_price": 0
+        "watch": 20,
+        "exit": 126,
+        "noise": 544,
+        "with_avg_price": 621
       },
       "schedule": {
         "total": 123,
@@ -107,19 +107,21 @@
       },
       "overlap": 0,
       "plan": {
-        "gated_rows": 19,
-        "tickers": 17,
-        "computed": 6,
-        "with_entries": 6,
+        "gated_rows": 20,
+        "tickers": 18,
+        "computed": 8,
+        "with_entries": 8,
         "actions": {
-          "BUY_ON_PULLBACK": 3,
-          "BUY_NOW": 3
+          "BUY_NOW": 4,
+          "WAIT": 1,
+          "BUY_ON_PULLBACK": 3
         },
         "skipped": {
-          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 12,
+          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 10,
+          "진 지지 레벨 없음(현재가 아래 근거 부족)": 1,
           "가격 데이터 없음": 1
         },
-        "avg_entry_score": 72.2
+        "avg_entry_score": 72.4
       },
       "buyback": {
         "events": 0,
