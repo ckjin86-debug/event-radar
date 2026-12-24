@@ -1,4 +1,12 @@
 rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_url
+20261224000538,2026-12-24,01524093,DL이앤씨,375500,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),DL이앤씨,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000538
+20261224000536,2026-12-24,00141413,영화금속,012280,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),영화금속,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000536
+20261224000475,2026-12-24,00108135,녹십자홀딩스,005250,DISPOSAL,자기주식처분결과보고서,녹십자홀딩스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000475
+20261224000416,2026-12-24,00111193,대양전기공업,108380,DISPOSAL,자기주식처분결과보고서,대양전기공업,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000416
+20261224000407,2026-12-24,00763701,헥토파이낸셜,234340,DISPOSAL,자기주식처분결과보고서,헥토파이낸셜,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000407
+20261224000388,2026-12-24,00168331,온타이드,005320,ACQUISITION,[기재정정]주요사항보고서(자기주식취득결정),온타이드,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000388
+20261224000172,2026-12-24,00223434,에프에스티,036810,DISPOSAL,주요사항보고서(자기주식처분결정),에프에스티,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000172
+20261224000164,2026-12-24,01013311,헥토이노베이션,214180,DISPOSAL,자기주식처분결과보고서,헥토이노베이션,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000164
 20261223000709,2026-12-23,00602279,그린플러스,186230,ACQUISITION,주요사항보고서(자기주식취득결정),그린플러스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000709
 20261223000695,2026-12-23,00162461,한화솔루션,009830,DISPOSAL,주요사항보고서(자기주식처분결정),한화솔루션,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000695
 20261223000687,2026-12-23,00138260,SIMPAC,009160,DISPOSAL,[기재정정]주요사항보고서(자기주식처분결정),SIMPAC,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000687
