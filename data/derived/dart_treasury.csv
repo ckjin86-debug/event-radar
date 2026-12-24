@@ -7262,7 +7262,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20220819000428,2022-08-19,00150536,진양제약,007370,ACQUISITION,주요사항보고서(자기주식취득결정),진양제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220819000428
 20220819000374,2022-08-19,01082348,오스테오닉,226400,ACQUISITION,자기주식취득결과보고서,오스테오닉,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220819000374
 20220819000372,2022-08-19,00375931,인선이엔티,060150,ACQUISITION,[기재정정]주요사항보고서(자기주식취득결정),인선이엔티,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220819000372
-20220819000364,2022-08-19,00663669,폴라리스우노,114630,ACQUISITION,자기주식취득결과보고서,폴라리스우노,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220819000364
+20220819000364,2022-08-19,00663669,우노머티리얼즈,114630,ACQUISITION,자기주식취득결과보고서,우노머티리얼즈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220819000364
 20220819000337,2022-08-19,00150536,진양제약,007370,ACQUISITION,자기주식취득결과보고서,진양제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220819000337
 20220819000213,2022-08-19,00133858,세방전지,004490,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),세방전지,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220819000213
 20220819000201,2022-08-19,01405390,핌스,347770,DISPOSAL,주요사항보고서(자기주식처분결정),핌스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220819000201
@@ -9581,7 +9581,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20200918000565,2020-09-18,00578538,티피씨글로벌,130740,TRUST_ACQUISITION,[연장결정]주요사항보고서(자기주식취득신탁계약체결결정),티피씨글로벌,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200918000565
 20200918000524,2020-09-18,00173698,신일전자,002700,DISPOSAL,주요사항보고서(자기주식처분결정),신일전자,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200918000524
 20200918000522,2020-09-18,01259418,대보마그네틱,290670,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),대보마그네틱,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200918000522
-20200918000511,2020-09-18,00663669,폴라리스우노,114630,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),폴라리스우노,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200918000511
+20200918000511,2020-09-18,00663669,우노머티리얼즈,114630,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),우노머티리얼즈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200918000511
 20200918000502,2020-09-18,00244747,파크시스템스,140860,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),파크시스템스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200918000502
 20200918000464,2020-09-18,00158316,NICE,034310,TRUST_ACQUISITION,[연장결정]주요사항보고서(자기주식취득신탁계약체결결정),NICE,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200918000464
 20200918000463,2020-09-18,00825959,하이비젼시스템,126700,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),하이비젼시스템,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200918000463
@@ -10632,7 +10632,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20200319000284,2020-03-19,00291860,조광아이엘아이,044060,ACQUISITION,주요사항보고서(자기주식취득결정),조광아이엘아이,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200319000284
 20200319000234,2020-03-19,00162993,한일홀딩스,003300,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),한일홀딩스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200319000234
 20200319000187,2020-03-19,00138260,SIMPAC,009160,ACQUISITION,자기주식취득결과보고서,SIMPAC,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200319000187
-20200319000172,2020-03-19,00663669,폴라리스우노,114630,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),폴라리스우노,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200319000172
+20200319000172,2020-03-19,00663669,우노머티리얼즈,114630,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),우노머티리얼즈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200319000172
 20200319000140,2020-03-19,00413523,한미글로벌,053690,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),한미글로벌,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200319000140
 20200319000106,2020-03-19,00761952,아나패스,123860,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),아나패스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200319000106
 20200319000103,2020-03-19,00414850,효성 ITX,094280,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),효성 ITX,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200319000103
@@ -12988,7 +12988,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20181004000382,2018-10-04,00580056,스맥,099440,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),스맥,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20181004000382
 20181004000372,2018-10-04,00123143,보령,003850,TRUST_ACQUISITION,[연장결정]주요사항보고서(자기주식취득신탁계약체결결정),보령,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20181004000372
 20181004000345,2018-10-04,00659976,영화테크,265560,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),영화테크,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20181004000345
-20181004000335,2018-10-04,00663669,폴라리스우노,114630,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),폴라리스우노,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20181004000335
+20181004000335,2018-10-04,00663669,우노머티리얼즈,114630,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),우노머티리얼즈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20181004000335
 20181004000060,2018-10-04,00102113,경인양행,012610,DISPOSAL,주요사항보고서(자기주식처분결정),경인양행,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20181004000060
 20181002000579,2018-10-02,00494218,엘엠에스,073110,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),엘엠에스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20181002000579
 20181002000571,2018-10-02,00531078,유비온,084440,DISPOSAL,자기주식처분결과보고서,유비온,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20181002000571
@@ -13692,7 +13692,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20180405000761,2018-04-05,00327396,옵트론텍,082210,ACQUISITION,자기주식취득결과보고서,옵트론텍,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180405000761
 20180405000480,2018-04-05,00102113,경인양행,012610,DISPOSAL,자기주식처분결과보고서,경인양행,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180405000480
 20180404002671,2018-04-04,00638539,앤에스,126870,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),앤에스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180404002671
-20180404001664,2018-04-04,00663669,폴라리스우노,114630,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),폴라리스우노,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180404001664
+20180404001664,2018-04-04,00663669,우노머티리얼즈,114630,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),우노머티리얼즈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180404001664
 20180404000624,2018-04-04,00102113,경인양행,012610,DISPOSAL,주요사항보고서(자기주식처분결정),경인양행,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180404000624
 20180404000125,2018-04-04,00102113,경인양행,012610,DISPOSAL,자기주식처분결과보고서,경인양행,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180404000125
 20180403002376,2018-04-04,00349732,코나아이,052400,DISPOSAL,[기재정정]주요사항보고서(자기주식처분결정),코나아이,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180403002376
@@ -14185,7 +14185,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20171220000211,2017-12-20,00155948,로젠,033290,ACQUISITION,자기주식취득결과보고서,로젠,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20171220000211
 20171220000078,2017-12-20,00155948,로젠,033290,DISPOSAL,주요사항보고서(자기주식처분결정),로젠,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20171220000078
 20171220000046,2017-12-20,00173795,신흥,004080,DISPOSAL,주요사항보고서(자기주식처분결정),신흥,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20171220000046
-20171219000388,2017-12-19,00663669,폴라리스우노,114630,DISPOSAL,주요사항보고서(자기주식처분결정),폴라리스우노,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20171219000388
+20171219000388,2017-12-19,00663669,우노머티리얼즈,114630,DISPOSAL,주요사항보고서(자기주식처분결정),우노머티리얼즈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20171219000388
 20171219000354,2017-12-19,00113410,CJ대한통운,000120,DISPOSAL,[첨부정정]주요사항보고서(자기주식처분결정),CJ대한통운,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20171219000354
 20171219000285,2017-12-19,00604426,인터로조,119610,DISPOSAL,자기주식처분결과보고서,인터로조,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20171219000285
 20171219000282,2017-12-19,00172936,동일산업,004890,TRUST_ACQUISITION,[첨부추가]주요사항보고서(자기주식취득신탁계약체결결정),동일산업,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20171219000282
@@ -15203,7 +15203,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20170328000924,2017-03-29,00728638,한세실업,105630,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),한세실업,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170328000924
 20170328000806,2017-03-28,00476498,컴투스,078340,DISPOSAL,주요사항보고서(자기주식처분결정),컴투스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170328000806
 20170328000804,2017-03-28,00489243,동아엘텍,088130,DISPOSAL,주요사항보고서(자기주식처분결정),동아엘텍,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170328000804
-20170328000729,2017-03-28,00663669,폴라리스우노,114630,DISPOSAL,자기주식처분결과보고서,폴라리스우노,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170328000729
+20170328000729,2017-03-28,00663669,우노머티리얼즈,114630,DISPOSAL,자기주식처분결과보고서,우노머티리얼즈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170328000729
 20170328000478,2017-03-28,00407036,선바이오,067370,DISPOSAL,주요사항보고서(자기주식처분결정),선바이오,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170328000478
 20170327000922,2017-03-27,00164636,HDC,012630,ACQUISITION,자기주식취득결과보고서,HDC,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170327000922
 20170327000764,2017-03-27,00164812,현대코퍼레이션,011760,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),현대코퍼레이션,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170327000764
@@ -15217,7 +15217,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20170324000298,2017-03-24,00361169,한국전자인증,041460,DISPOSAL,주요사항보고서(자기주식처분결정),한국전자인증,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170324000298
 20170323000420,2017-03-23,00137234,모베이스전자,012860,TRUST_ACQUISITION,[연장결정]주요사항보고서(자기주식취득신탁계약체결결정),모베이스전자,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170323000420
 20170323000310,2017-03-23,00526696,웨이브일렉트로,095270,DISPOSAL,자기주식처분결과보고서,웨이브일렉트로,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170323000310
-20170322000453,2017-03-22,00663669,폴라리스우노,114630,DISPOSAL,주요사항보고서(자기주식처분결정),폴라리스우노,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170322000453
+20170322000453,2017-03-22,00663669,우노머티리얼즈,114630,DISPOSAL,주요사항보고서(자기주식처분결정),우노머티리얼즈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170322000453
 20170322000112,2017-03-22,00173698,신일전자,002700,ACQUISITION,[기재정정]주요사항보고서(자기주식취득결정),신일전자,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170322000112
 20170322000091,2017-03-22,00123143,보령,003850,TRUST_ACQUISITION,[연장결정]주요사항보고서(자기주식취득신탁계약체결결정),보령,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170322000091
 20170321000609,2017-03-21,00173698,신일전자,002700,ACQUISITION,주요사항보고서(자기주식취득결정),신일전자,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170321000609
@@ -17676,7 +17676,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20150723000031,2015-07-23,00161383,한미반도체,042700,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),한미반도체,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150723000031
 20150722000257,2015-07-22,00164779,SK하이닉스,000660,ACQUISITION,주요사항보고서(자기주식취득결정),SK하이닉스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150722000257
 20150722000229,2015-07-22,00398792,SNT모티브,064960,DISPOSAL,주요사항보고서(자기주식처분결정),SNT모티브,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150722000229
-20150722000168,2015-07-22,00663669,폴라리스우노,114630,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),폴라리스우노,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150722000168
+20150722000168,2015-07-22,00663669,우노머티리얼즈,114630,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),우노머티리얼즈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150722000168
 20150721000165,2015-07-21,00155319,POSCO홀딩스,005490,DISPOSAL,주요사항보고서(자기주식처분결정),POSCO홀딩스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150721000165
 20150721000110,2015-07-21,00641171,인지소프트,100030,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),인지소프트,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150721000110
 20150720000311,2015-07-20,00656951,현대이지웰,090850,DISPOSAL,주요사항보고서(자기주식처분결정),현대이지웰,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150720000311
@@ -17892,7 +17892,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20150602000043,2015-06-02,00409788,비에이치아이,083650,TRUST_ACQUISITION,[기재정정]주요사항보고서(자기주식취득신탁계약체결결정),비에이치아이,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150602000043
 20150601001174,2015-06-01,00441304,가온그룹,078890,DISPOSAL,주요사항보고서(자기주식처분결정),가온그룹,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150601001174
 20150601000770,2015-06-01,00136271,신성이엔지,011930,DISPOSAL,자기주식처분결과보고서,신성이엔지,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150601000770
-20150601000490,2015-06-01,00663669,폴라리스우노,114630,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),폴라리스우노,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150601000490
+20150601000490,2015-06-01,00663669,우노머티리얼즈,114630,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),우노머티리얼즈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150601000490
 20150601000421,2015-06-01,00136271,신성이엔지,011930,DISPOSAL,[기재정정]주요사항보고서(자기주식처분결정),신성이엔지,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150601000421
 20150601000290,2015-06-01,00173032,동화기업,025900,DISPOSAL,자기주식처분결과보고서,동화기업,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150601000290
 20150601000260,2015-06-01,00389970,다날,064260,DISPOSAL,자기주식처분결과보고서,다날,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150601000260
@@ -18446,7 +18446,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20150123000017,2015-01-23,00153375,태광,023160,TRUST_ACQUISITION,[연장결정]주요사항보고서(자기주식취득신탁계약체결결정),태광,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150123000017
 20150123000005,2015-01-23,00110893,대신증권,003540,ACQUISITION,주요사항보고서(자기주식취득결정),대신증권,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150123000005
 20150122000236,2015-01-22,00118345,디아이동일,001530,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),디아이동일,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150122000236
-20150122000206,2015-01-22,00663669,폴라리스우노,114630,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),폴라리스우노,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150122000206
+20150122000206,2015-01-22,00663669,우노머티리얼즈,114630,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),우노머티리얼즈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150122000206
 20150122000169,2015-01-22,00159795,한국카본,017960,ACQUISITION,주요사항보고서(자기주식취득결정),한국카본,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150122000169
 20150122000138,2015-01-22,00244455,케이티앤지,033780,DISPOSAL,주요사항보고서(자기주식처분결정),케이티앤지,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150122000138
 20150122000083,2015-01-22,00641171,인지소프트,100030,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),인지소프트,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20150122000083
