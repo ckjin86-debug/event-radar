@@ -152,12 +152,12 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261224000001,2026-12-24,00306719,에스텍,069510,에프에프이케이,,,,,,,,UNKNOWN,,,,공개매수신고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000001
 20261223000791,2026-12-23,01706509,다비오,0012G0,박주흠,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000791
 20261223000787,2026-12-23,01116265,카티스,140430,김승수,,,,,,,,UNKNOWN,,,,[기재정정]주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000787
-20261223000784,2026-12-23,00615723,MSDI,123010,위드윈투자조합91호,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000784
+20261223000784,2026-12-23,00615723,MSDI,123010,위드윈투자조합91호,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000784
 20261223000783,2026-12-23,01706509,다비오,0012G0,임해웅,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000783
 20261223000781,2026-12-23,01187494,덴티스,261200,심기봉,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000781
 20261223000778,2026-12-23,00855163,미원화학,134380,미원화학우리사주조합,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000778
 20261223000775,2026-12-23,01706509,다비오,0012G0,박준우,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000775
-20261223000772,2026-12-23,01706509,다비오,0012G0,Park Jae Woo,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000772
+20261223000772,2026-12-23,01706509,다비오,0012G0,Park Jae Woo,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000772
 20261223000771,2026-12-23,01187494,덴티스,261200,심기봉,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000771
 20261223000769,2026-12-23,01116265,카티스,140430,김승수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000769
 20261223000767,2026-12-23,01706509,다비오,0012G0,문석현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000767
@@ -239,7 +239,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261223000197,2026-12-23,00447575,제이앤티씨,204270,장윤정,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000197
 20261223000160,2026-12-23,00486097,KT나스미디어,089600,정기호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000160
 20261223000146,2026-12-23,00115977,아이에스동서,010780,권혁운,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000146
-20261223000145,2026-12-23,00974927,NEW,160550,김우택,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000145
+20261223000145,2026-12-23,00974927,NEW,160550,김우택,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000145
 20261223000144,2026-12-23,00135795,신도리코,029530,신영자산운용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000144
 20261223000110,2026-12-23,01375822,에이프릴바이오,397030,차상훈,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000110
 20261223000107,2026-12-23,00607496,한빛레이저,452190,장주환,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000107
@@ -551,7 +551,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261218000174,2026-12-18,00403632,현대퓨처넷,126560,현대홈쇼핑지주,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000174
 20261218000171,2026-12-18,00609661,티쓰리,204610,홍민균,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000171
 20261218000170,2026-12-18,01437432,디티앤씨알오,383930,디티앤씨,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000170
-20261218000155,2026-12-18,00260745,서울평가정보,036120,진원홀딩스컴퍼니,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000155
+20261218000155,2026-12-18,00260745,서울평가정보,036120,진원홀딩스컴퍼니,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000155
 20261218000154,2026-12-18,01353024,TS트릴리온,317240,알이에스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000154
 20261218000153,2026-12-18,00105271,케이씨씨,002380,정몽진,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000153
 20261218000149,2026-12-18,00332927,제이에스코퍼레이션,194370,홍재성,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000149
@@ -780,7 +780,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261216000175,2026-12-16,01136001,나노실리칸첨단소재,286750,홍동기,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000175
 20261216000172,2026-12-16,00185356,제룡전기,033100,NorgesBank,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000172
 20261216000168,2026-12-16,00974927,NEW,160550,김우택,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000168
-20261216000162,2026-12-16,00974927,NEW,160550,김우택,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000162
+20261216000162,2026-12-16,00974927,NEW,160550,김우택,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000162
 20261216000143,2026-12-16,01415892,제이알글로벌리츠,348950,제이알글로벌리츠 주주연대,,,,,,,,UNKNOWN,,,,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000143
 20261216000142,2026-12-16,00155586,HLB이노베이션,024850,진양곤,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000142
 20261216000127,2026-12-16,00249982,솔본,035610,홍기태,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000127
@@ -1349,7 +1349,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261209000206,2026-12-09,00151368,인터지스,129260,동국홀딩스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000206
 20261209000204,2026-12-09,01160363,에코프로비엠,247540,에코프로,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000204
 20261209000202,2026-12-09,01784677,키움히어로제1호스팩,466690,이제휘,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000202
-20261209000199,2026-12-09,00171265,파라다이스,034230,국민연금공단,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000199
+20261209000199,2026-12-09,00171265,파라다이스,034230,국민연금공단,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000199
 20261209000198,2026-12-09,00503668,LIG디펜스앤에어로스페이스,079550,국민연금공단,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000198
 20261209000196,2026-12-09,00117212,두산,000150,국민연금공단,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000196
 20261209000185,2026-12-09,01540903,크리에이츠,439270,최익현,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000185
@@ -1769,7 +1769,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261204000230,2026-12-04,00296078,APS,054620,정기로,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000230
 20261204000225,2026-12-04,00111722,미래에셋증권,006800,신성철,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000225
 20261204000220,2026-12-04,00111722,미래에셋증권,006800,변상미,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000220
-20261204000212,2026-12-04,00117337,동양,001520,이종면,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000212
+20261204000212,2026-12-04,00117337,동양,001520,이종면,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000212
 20261204000202,2026-12-04,00160843,DB하이텍,000990,정주환,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000202
 20261204000195,2026-12-04,01743661,에이치스틸,0061P0,홍성부,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000195
 20261204000190,2026-12-04,00302582,캐스텍코리아,071850,이학철,,,,,,,,UNKNOWN,,,,[기재정정]주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000190
@@ -1795,7 +1795,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261204000121,2026-12-04,00252269,아이에이,038880,한성용,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000121
 20261204000120,2026-12-04,00132868,우성머티리얼스,011300,임종찬,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등거래계획보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000120
 20261204000115,2026-12-04,00164478,현대건설,000720,김재영,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000115
-20261204000114,2026-12-04,01236532,와이즈버즈,273060,한국정보인증,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000114
+20261204000114,2026-12-04,01236532,와이즈버즈,273060,한국정보인증,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000114
 20261204000112,2026-12-04,00270113,멕아이씨에스,058110,김종철,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000112
 20261204000111,2026-12-04,01236532,와이즈버즈,273060,한국정보인증,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000111
 20261204000110,2026-12-04,00270113,멕아이씨에스,058110,김종철,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000110
@@ -1888,7 +1888,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261203000228,2026-12-03,00165680,호텔신라,008770,김여울,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000228
 20261203000223,2026-12-03,00117337,동양,001520,황부익,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000223
 20261203000221,2026-12-03,00367871,인바이오,352940,조인선,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000221
-20261203000219,2026-12-03,00117337,동양,001520,황병욱,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000219
+20261203000219,2026-12-03,00117337,동양,001520,황병욱,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000219
 20261203000216,2026-12-03,00117337,동양,001520,안준수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000216
 20261203000212,2026-12-03,01169434,오가닉티코스메틱,900300,ZHENG FU,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000212
 20261203000210,2026-12-03,00117337,동양,001520,배현석,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000210
@@ -2062,7 +2062,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261202000086,2026-12-02,02042949,한화머시너리앤서비스홀딩스,0220W0,김동선,,,,,,,,UNKNOWN,,,,공개매수결과보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000086
 20261202000085,2026-12-02,01085026,유진테크놀로지,240600,이미연,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000085
 20261202000068,2026-12-02,00332927,제이에스코퍼레이션,194370,홍송희,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000068
-20261202000059,2026-12-02,00126380,삼성전자,005930,김태섭,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000059
+20261202000059,2026-12-02,00126380,삼성전자,005930,김태섭,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000059
 20261202000050,2026-12-02,00126380,삼성전자,005930,황이태,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000050
 20261202000042,2026-12-02,00870065,쓰리에이로직스,177900,김성완,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000042
 20261202000040,2026-12-02,01047169,지란지교시큐리티,208350,지란지교소프트,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000040
@@ -2260,7 +2260,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261130001572,2026-11-30,00155948,로젠,033290,대명화학,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001572
 20261130001568,2026-11-30,00288343,삼영이엔씨,065570,리딩투자증권,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001568
 20261130001558,2026-11-30,00134176,세우글로벌,013000,에이스나노켐,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001558
-20261130001557,2026-11-30,01046391,싸이토젠,217330,손영웅,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001557
+20261130001557,2026-11-30,01046391,싸이토젠,217330,손영웅,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001557
 20261130001554,2026-11-30,00126380,삼성전자,005930,임미정,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001554
 20261130001549,2026-11-30,01359815,한울반도체,320000,한울소재과학,,,사실상지배주주,"1,709,916",83934,22.99,0.12,INCREASE,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001549
 20261130001547,2026-11-30,00141389,KZ정밀,036560,김성일,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001547
@@ -3353,7 +3353,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261117000135,2026-11-17,00135917,한화손해보험,000370,윤소정,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000135
 20261117000134,2026-11-17,00243067,부방,014470,박재순,부회장,등기임원,,"146,877",1800,0.27,0.00,INCREASE,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000134
 20261117000132,2026-11-17,00175173,오스템,031510,김정우,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000132
-20261117000131,2026-11-17,02031369,인제니아테라퓨틱스,950260,한상열,,,,,,,,UNKNOWN,,,,[기재정정]임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000131
+20261117000131,2026-11-17,02031369,인제니아테라퓨틱스,950260,한상열,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,[기재정정]임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000131
 20261117000123,2026-11-17,00531078,유비온,084440,오병주,부사장,등기임원,,"16,612",-59891,0.43,0.04,DECREASE,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000123
 20261117000122,2026-11-17,00577335,대성하이텍,129920,이준녕,부사장,비등기임원,,"10,000",10000,0.06,0.06,INCREASE,UNKNOWN,,FETCH_FAILED,[기재정정]주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000122
 20261117000117,2026-11-17,00531078,유비온,084440,최영재,상무이사,비등기임원,,749,749,0.02,0.02,INCREASE,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000117
@@ -3866,7 +3866,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261110000356,2026-11-10,01253636,에르코스,435570,김슬기,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000356
 20261110000355,2026-11-10,01169434,오가닉티코스메틱,900300,LONG GAOXIANG,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000355
 20261110000353,2026-11-10,00172185,남성,004270,윤종호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000353
-20261110000350,2026-11-10,01397903,엔젠바이오,354200,상상인저축은행,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000350
+20261110000350,2026-11-10,01397903,엔젠바이오,354200,상상인저축은행,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000350
 20261110000349,2026-11-10,00172185,남성,004270,윤성호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000349
 20261110000347,2026-11-10,00141404,블루산업개발,006740,대양금속,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000347
 20261110000346,2026-11-10,01033591,큐알티,405100,김영부,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000346
@@ -4107,7 +4107,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261106000410,2026-11-06,00126380,삼성전자,005930,노태문,대표사장,등기임원,,"127,280",3000,0.00,0.00,INCREASE,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000410
 20261106000407,2026-11-06,01061497,FSN,214270,제이투비,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000407
 20261106000403,2026-11-06,00660459,나노씨엠에스,247660,에스에이치에너지알이백,,,,,,,,UNKNOWN,,,,[기재정정]주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000403
-20261106000400,2026-11-06,00608839,에이루트,096690,최정임,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000400
+20261106000400,2026-11-06,00608839,에이루트,096690,최정임,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000400
 20261106000398,2026-11-06,01267958,프로티아,303360,정희석,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000398
 20261106000397,2026-11-06,00233653,한국토지신탁,034830,엠케이인베스트먼트,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000397
 20261106000395,2026-11-06,00763701,헥토파이낸셜,234340,헥토이노베이션,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000395
@@ -4279,9 +4279,9 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261105000463,2026-11-05,01363818,롯데리츠,330590,미래에셋자산운용,,,10%이상주주,"45,227,663",-65718,15.65,-0.02,DECREASE,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000463
 20261105000462,2026-11-05,01475609,디앤디플랫폼리츠,377190,미래에셋자산운용,,,10%이상주주,"12,552,027",-20754,14.20,-0.02,DECREASE,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000462
 20261105000461,2026-11-05,01437186,ESR켄달스퀘어리츠,365550,미래에셋자산운용,,,10%이상주주,"47,058,988",-378454,19.12,-0.16,DECREASE,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000461
-20261105000459,2026-11-05,01576102,미래에셋글로벌리츠,396690,미래에셋자산운용,,,10%이상주주,"9,687,003",-83092,24.46,-0.21,DECREASE,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000459
+20261105000459,2026-11-05,01576102,미래에셋글로벌리츠,396690,미래에셋자산운용,,,10%이상주주,"9,687,003",-83092,24.46,-0.21,DECREASE,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000459
 20261105000458,2026-11-05,01394377,이지스밸류플러스리츠,334890,미래에셋자산운용,,,10%이상주주,"10,205,154",-32850,14.69,-0.05,DECREASE,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000458
-20261105000457,2026-11-05,01669226,한화리츠,451800,미래에셋자산운용,,,10%이상주주,"47,428,427",-59774,26.41,-0.03,DECREASE,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000457
+20261105000457,2026-11-05,01669226,한화리츠,451800,미래에셋자산운용,,,10%이상주주,"47,428,427",-59774,26.41,-0.03,DECREASE,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000457
 20261105000456,2026-11-05,01180118,코람코더원위탁관리부동산투자회사,417310,미래에셋자산운용,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000456
 20261105000455,2026-11-05,01436558,신한서부티엔디리츠,404990,미래에셋자산운용,,,10%이상주주,"9,376,494",-33850,15.21,-0.06,DECREASE,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000455
 20261105000454,2026-11-05,01688896,삼성FN리츠,448730,미래에셋자산운용,,,10%이상주주,"16,215,335",-21565,17.18,-0.02,DECREASE,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000454
@@ -4931,7 +4931,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261029000521,2026-10-29,01430475,코람코라이프인프라리츠,357120,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000521
 20261029000520,2026-10-29,01394377,이지스밸류플러스리츠,334890,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000520
 20261029000519,2026-10-29,01276594,신한알파리츠,293940,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000519
-20261029000518,2026-10-29,01363818,롯데리츠,330590,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000518
+20261029000518,2026-10-29,01363818,롯데리츠,330590,미래에셋자산운용,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000518
 20261029000517,2026-10-29,01475609,디앤디플랫폼리츠,377190,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000517
 20261029000516,2026-10-29,01437186,ESR켄달스퀘어리츠,365550,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000516
 20261029000515,2026-10-29,01669226,한화리츠,451800,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000515
@@ -4965,7 +4965,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261029000359,2026-10-29,00400857,에이블씨엔씨,078520,타이거자산운용투자일임,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000359
 20261029000355,2026-10-29,01749559,엠에스바이오,0013Y0,김준호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000355
 20261029000353,2026-10-29,01749559,엠에스바이오,0013Y0,인터케어,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000353
-20261029000349,2026-10-29,01749559,엠에스바이오,0013Y0,김성포,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000349
+20261029000349,2026-10-29,01749559,엠에스바이오,0013Y0,김성포,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000349
 20261029000340,2026-10-29,00138747,아세아텍,050860,아세아텍,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000340
 20261029000325,2026-10-29,01749559,엠에스바이오,0013Y0,이선기,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000325
 20261029000313,2026-10-29,01686755,파인엠텍,441270,홍성천,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000313
@@ -4977,7 +4977,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261029000259,2026-10-29,00134176,세우글로벌,013000,에이스나노켐,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000259
 20261029000251,2026-10-29,00117337,동양,001520,황이석,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000251
 20261029000245,2026-10-29,00599595,BGF에코머티리얼즈,126600,BGF에코머티리얼즈,,,,,,,,UNKNOWN,,,,공개매수결과보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000245
-20261029000237,2026-10-29,02032951,에스케이증권제14호기업인수목적,0205H0,메이슨캐피탈,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000237
+20261029000237,2026-10-29,02032951,에스케이증권제14호기업인수목적,0205H0,메이슨캐피탈,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000237
 20261029000201,2026-10-29,00608316,대한과학,131220,이충형,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000201
 20261029000200,2026-10-29,00608316,대한과학,131220,서현정,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000200
 20261029000194,2026-10-29,00579999,고영,098460,J.P.MORGANSECURITIESPLC,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000194
@@ -5226,7 +5226,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261023000489,2026-10-23,00168331,온타이드,005320,약진통상,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023000489
 20261023000487,2026-10-23,00168331,온타이드,005320,약진통상,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023000487
 20261023000484,2026-10-23,00126380,삼성전자,005930,삼성물산,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023000484
-20261023000483,2026-10-23,01596920,알지노믹스,476830,김상균,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023000483
+20261023000483,2026-10-23,01596920,알지노믹스,476830,김상균,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023000483
 20261023000482,2026-10-23,01596920,알지노믹스,476830,홍성우,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023000482
 20261023000481,2026-10-23,00877059,삼성바이오로직스,207940,삼성물산,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023000481
 20261023000479,2026-10-23,00147152,유니크,011320,안재범,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023000479
@@ -5438,7 +5438,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261021000396,2026-10-21,00155276,포스코퓨처엠,003670,한미향,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000396
 20261021000392,2026-10-21,00155276,포스코퓨처엠,003670,노호섭,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000392
 20261021000385,2026-10-21,00613318,와이지엔터테인먼트,122870,양현석,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000385
-20261021000376,2026-10-21,01722066,빅웨이브로보틱스,0035S0,홍지목,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000376
+20261021000376,2026-10-21,01722066,빅웨이브로보틱스,0035S0,홍지목,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000376
 20261021000371,2026-10-21,01028933,멜콘,179880,이관행,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000371
 20261021000359,2026-10-21,00163716,한창,005110,양기성,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000359
 20261021000349,2026-10-21,00336817,HLB제약,047920,HLB생명과학,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000349
@@ -5559,7 +5559,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261020000310,2026-10-20,01391103,젝시믹스,337930,타임폴리오자산운용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000310
 20261020000308,2026-10-20,00264228,위즈코프,038620,에스에이치에셋,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000308
 20261020000305,2026-10-20,00657987,KX,122450,레저플러스,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등거래계획보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000305
-20261020000299,2026-10-20,00115694,DB증권,016610,허성준,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000299
+20261020000299,2026-10-20,00115694,DB증권,016610,허성준,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000299
 20261020000296,2026-10-20,01275665,리메드,302550,이근용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000296
 20261020000293,2026-10-20,00115694,DB증권,016610,DB손해보험,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000293
 20261020000290,2026-10-20,00264228,위즈코프,038620,에스에이치에셋,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000290
@@ -5637,7 +5637,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261019000311,2026-10-19,01098792,본느,226340,임성기,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000311
 20261019000310,2026-10-19,00983040,한진칼,180640,조원태,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000310
 20261019000308,2026-10-19,00153278,서연탑메탈,019770,서연,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000308
-20261019000302,2026-10-19,00360036,백금T&A,046310,차파트너스자산운용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000302
+20261019000302,2026-10-19,00360036,백금T&A,046310,차파트너스자산운용,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000302
 20261019000300,2026-10-19,00231044,우리기술,032820,우리기술,,,,,,,,UNKNOWN,,,,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000300
 20261019000298,2026-10-19,01571107,오픈엣지테크놀로지,394280,이성현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000298
 20261019000294,2026-10-19,00134510,SJG세종,033530,김용민,,,,,,,,UNKNOWN,,,,[기재정정]임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000294
@@ -5695,7 +5695,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261019000079,2026-10-19,00148939,조광피혁,004700,박영옥,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000079
 20261019000076,2026-10-19,00148939,조광피혁,004700,박영옥,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000076
 20261019000075,2026-10-19,00136271,신성이엔지,011930,이완근,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000075
-20261019000074,2026-10-19,00136271,신성이엔지,011930,이지선,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000074
+20261019000074,2026-10-19,00136271,신성이엔지,011930,이지선,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000074
 20261019000067,2026-10-19,00108746,DKME,015590,울프,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000067
 20261019000065,2026-10-19,00260392,대원전선,006340,SUH ANNY,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000065
 20261019000063,2026-10-19,00260392,대원전선,006340,서정석,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000063
@@ -5769,7 +5769,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261016000367,2026-10-16,01806951,폰드그룹,472850,대명화학,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000367
 20261016000362,2026-10-16,00904672,넷마블,251270,CJ ENM,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000362
 20261016000359,2026-10-16,01440153,넥사다이내믹스,351320,글로벌씨앤디,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000359
-20261016000352,2026-10-16,00136721,신영증권,001720,원종석,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000352
+20261016000352,2026-10-16,00136721,신영증권,001720,원종석,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000352
 20261016000351,2026-10-16,01440153,넥사다이내믹스,351320,글로벌씨앤디,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000351
 20261016000347,2026-10-16,01062177,제놀루션,225220,김기옥,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000347
 20261016000342,2026-10-16,01405585,윙스풋,335870,KIMYUNGHWAN,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등거래계획철회보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000342
@@ -5831,7 +5831,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261015000423,2026-10-15,00367482,빛과전자,069540,케이헤드조합,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015000423
 20261015000422,2026-10-15,00367482,빛과전자,069540,비엔에스조합,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015000422
 20261015000413,2026-10-15,00260408,팜스코,036580,하림지주,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015000413
-20261015000411,2026-10-15,00142883,우신시스템,017370,허우영,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015000411
+20261015000411,2026-10-15,00142883,우신시스템,017370,허우영,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015000411
 20261015000409,2026-10-15,00855093,선진,136490,하림지주,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015000409
 20261015000407,2026-10-15,00606886,엔지켐생명과학,183490,브리짓라이프사이언스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015000407
 20261015000406,2026-10-15,01160512,헝셩그룹,900270,HUI KA SHING,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015000406
@@ -6026,7 +6026,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261013000393,2026-10-13,00606664,케이엔더블유,105330,BGF,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013000393
 20261013000382,2026-10-13,00977377,에이비온,203400,텔콘RF제약,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013000382
 20261013000379,2026-10-13,00126380,삼성전자,005930,이재용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등거래계획보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013000379
-20261013000375,2026-10-13,01381984,SKAI,357880,스카이디렉터스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013000375
+20261013000375,2026-10-13,01381984,SKAI,357880,스카이디렉터스,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013000375
 20261013000373,2026-10-13,00225159,SNT홀딩스,036530,최평규,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013000373
 20261013000371,2026-10-13,01327092,라닉스,317120,라닉스,,,,,,,,UNKNOWN,,,,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013000371
 20261013000369,2026-10-13,00357360,한세엠케이,069640,조영수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013000369
@@ -6216,9 +6216,9 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261012000002,2026-10-12,02042949,한화머시너리앤서비스홀딩스,0220W0,김동선,,,,,,,,UNKNOWN,,,,공개매수설명서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012000002
 20261012000001,2026-10-12,02042949,한화머시너리앤서비스홀딩스,0220W0,김동선,,,,,,,,UNKNOWN,,,,공개매수신고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012000001
 20261008000734,2026-10-12,01288827,HPSP,403870,김근영,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000734
-20261008000733,2026-10-12,01160363,에코프로비엠,247540,윤인호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000733
+20261008000733,2026-10-12,01160363,에코프로비엠,247540,윤인호,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000733
 20261008000731,2026-10-08,01596920,알지노믹스,476830,임종선,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000731
-20261008000728,2026-10-08,00428321,해태제과식품,101530,크라운해태홀딩스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000728
+20261008000728,2026-10-08,00428321,해태제과식품,101530,크라운해태홀딩스,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000728
 20261008000727,2026-10-08,01596920,알지노믹스,476830,한승렬,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000727
 20261008000726,2026-10-08,00123772,부국증권,001270,김중건,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000726
 20261008000724,2026-10-08,00990819,스튜디오쏠쏠,200350,스튜디오쏠쏠,,,,,,,,UNKNOWN,,,,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000724
@@ -6265,7 +6265,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261008000634,2026-10-08,01061497,FSN,214270,제이투비,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000634
 20261008000625,2026-10-08,01018617,메디쎄이,200580,성경수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000625
 20261008000624,2026-10-08,01436558,신한서부티엔디리츠,404990,이지스자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000624
-20261008000620,2026-10-08,01160363,에코프로비엠,247540,에코프로,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000620
+20261008000620,2026-10-08,01160363,에코프로비엠,247540,에코프로,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000620
 20261008000614,2026-10-08,01480780,NH올원리츠,400760,이지스자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000614
 20261008000613,2026-10-08,01592049,엔젤로보틱스,455900,미래에셋자산운용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000613
 20261008000612,2026-10-08,01669226,한화리츠,451800,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000612
@@ -6326,7 +6326,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261008000483,2026-10-08,00351454,더테크놀로지,043090,엘에스케이무역,,,,,,,,UNKNOWN,,,,[기재정정]주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000483
 20261008000482,2026-10-08,01902990,KB제32호스팩,0037T0,이지스자산운용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000482
 20261008000481,2026-10-08,00138260,SIMPAC,009160,최민영,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000481
-20261008000480,2026-10-08,00347716,중앙첨단소재,051980,광무,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000480
+20261008000480,2026-10-08,00347716,중앙첨단소재,051980,광무,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000480
 20261008000477,2026-10-08,00560122,한울소재과학,091440,제이케이(JK)신기술투자조합제1호,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000477
 20261008000476,2026-10-08,01801026,브릴스,468670,김용복,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000476
 20261008000469,2026-10-08,00144395,동서,026960,김상헌,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000469
@@ -6402,7 +6402,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261008000104,2026-10-08,00533924,이브이첨단소재,131400,넥스턴앤롤코리아,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000104
 20261008000103,2026-10-08,00493325,에이엘티,172670,천성민,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000103
 20261008000091,2026-10-08,00533924,이브이첨단소재,131400,넥스턴앤롤코리아,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000091
-20261008000080,2026-10-08,00493325,에이엘티,172670,천병태,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000080
+20261008000080,2026-10-08,00493325,에이엘티,172670,천병태,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000080
 20261008000065,2026-10-08,00858364,BNK금융지주,138930,CapitalResearchandManagementCompany,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000065
 20261008000058,2026-10-08,00547583,하나금융지주,086790,CapitalResearchandManagementCompany,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000058
 20261008000002,2026-10-08,00599595,BGF에코머티리얼즈,126600,BGF에코머티리얼즈,,,,,,,,UNKNOWN,,,,공개매수설명서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008000002
@@ -6426,7 +6426,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261007000446,2026-10-07,01144028,씨티케이,260930,정인용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000446
 20261007000445,2026-10-07,00155276,포스코퓨처엠,003670,김성진,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000445
 20261007000443,2026-10-07,00155276,포스코퓨처엠,003670,선주현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000443
-20261007000434,2026-10-07,00963976,SG,255220,박경원,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000434
+20261007000434,2026-10-07,00963976,SG,255220,박경원,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000434
 20261007000423,2026-10-07,00141389,KZ정밀,036560,유미개발,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000423
 20261007000419,2026-10-07,00963976,SG,255220,강상연,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000419
 20261007000418,2026-10-07,00118008,동원모빌리티,018500,이승재,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000418
@@ -7018,7 +7018,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261001000493,2026-10-01,01688896,삼성FN리츠,448730,미래에셋자산운용,,,10%이상주주,"12,501,905",123966,13.73,0.14,INCREASE,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000493
 20261001000492,2026-10-01,01180118,코람코더원위탁관리부동산투자회사,417310,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000492
 20261001000491,2026-10-01,01436558,신한서부티엔디리츠,404990,미래에셋자산운용,,,10%이상주주,"9,244,416",105764,15.00,0.17,INCREASE,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000491
-20261001000490,2026-10-01,01576102,미래에셋글로벌리츠,396690,미래에셋자산운용,,,10%이상주주,"9,925,783",-63553,25.06,-0.16,DECREASE,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000490
+20261001000490,2026-10-01,01576102,미래에셋글로벌리츠,396690,미래에셋자산운용,,,10%이상주주,"9,925,783",-63553,25.06,-0.16,DECREASE,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000490
 20261001000488,2026-10-01,01535150,SK리츠,395400,미래에셋자산운용,,,10%이상주주,"64,496,230",598616,21.43,0.20,INCREASE,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000488
 20261001000486,2026-10-01,00117337,동양,001520,황이석,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000486
 20261001000480,2026-10-01,00117337,동양,001520,김세훈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000480
@@ -7061,7 +7061,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20261001000190,2026-10-01,00327396,옵트론텍,082210,리인베스트먼트,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000190
 20261001000189,2026-10-01,01440153,넥사다이내믹스,351320,글로벌씨앤디,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000189
 20261001000186,2026-10-01,00101220,KG케미칼,001390,백민재,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000186
-20261001000182,2026-10-01,00159616,두산에너빌리티,034020,두산,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000182
+20261001000182,2026-10-01,00159616,두산에너빌리티,034020,두산,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000182
 20261001000163,2026-10-01,00239596,쎄니트,037760,최재관,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000163
 20261001000129,2026-10-01,00883980,아이디스,143160,아이디스홀딩스,,,사실상지배주주,"5,187,264",8398,48.40,0.07,INCREASE,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000129
 20261001000100,2026-10-01,00225742,LS마린솔루션,060370,LS전선,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001000100
@@ -7113,7 +7113,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260930000694,2026-09-30,01264872,이노뎁,303530,이성진,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000694
 20260930000692,2026-09-30,01876251,네오사피엔스,0161M0,김태수,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000692
 20260930000685,2026-09-30,00124805,푸른저축은행,007330,주신홍,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등거래계획보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000685
-20260930000682,2026-09-30,01032404,콜마비앤에이치,200130,콜마홀딩스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000682
+20260930000682,2026-09-30,01032404,콜마비앤에이치,200130,콜마홀딩스,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000682
 20260930000675,2026-09-30,00203290,콜마홀딩스,024720,윤상현,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000675
 20260930000674,2026-09-30,00127042,SYTS,002170,허준홍,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000674
 20260930000672,2026-09-30,01359815,한울반도체,320000,한울소재과학,,,사실상지배주주,"1,625,982",0,22.87,-0.82,UNCHANGED,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000672
@@ -7443,7 +7443,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260923000475,2026-09-23,01512575,코어라인소프트,384470,김진국,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000475
 20260923000464,2026-09-23,00531078,유비온,084440,임재환,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000464
 20260923000462,2026-09-23,01011526,엔켐,348370,와이어트그룹,,,사실상지배주주,"793,848",-345152,3.62,-1.58,DECREASE,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000462
-20260923000460,2026-09-23,00319272,성우,458650,성우,,,,,,,,UNKNOWN,,,,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000460
+20260923000460,2026-09-23,00319272,성우,458650,성우,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000460
 20260923000459,2026-09-23,01011526,엔켐,348370,와이어트그룹,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000459
 20260923000453,2026-09-23,00532855,한국유니온제약,080720,한국유니온제약,,,,,,,,UNKNOWN,,,,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000453
 20260923000452,2026-09-23,00185222,크린앤사이언스,045520,최재원,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000452
@@ -7457,7 +7457,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260923000411,2026-09-23,00143262,우진아이엔에스,010400,법무법인채비,,,,,,,,UNKNOWN,,,,[기재정정]의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000411
 20260923000408,2026-09-23,00205003,좋은사람들,033340,인베스터유나이티드,,,,,-5600000,,,DECREASE,UNKNOWN,주식병합,PARSED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000408
 20260923000407,2026-09-23,00838005,서진시스템,178320,전동규,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000407
-20260923000403,2026-09-23,00205003,좋은사람들,033340,파인우드프라이빗에쿼티,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000403
+20260923000403,2026-09-23,00205003,좋은사람들,033340,파인우드프라이빗에쿼티,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000403
 20260923000397,2026-09-23,00132318,성광벤드,014620,UBSAG,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000397
 20260923000396,2026-09-23,01512575,코어라인소프트,384470,정우석,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000396
 20260923000388,2026-09-23,00302582,캐스텍코리아,071850,이학철,,,,,,,,UNKNOWN,,,,[기재정정]주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000388
@@ -8082,7 +8082,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260914000427,2026-09-14,01031502,코아시아씨엠,196450,안재우,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914000427
 20260914000426,2026-09-14,00580056,스맥,099440,SNT홀딩스,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914000426
 20260914000425,2026-09-14,01031502,코아시아씨엠,196450,박재규,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914000425
-20260914000424,2026-09-14,01031502,코아시아씨엠,196450,조병찬,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914000424
+20260914000424,2026-09-14,01031502,코아시아씨엠,196450,조병찬,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914000424
 20260914000422,2026-09-14,01031502,코아시아씨엠,196450,김창완,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914000422
 20260914000415,2026-09-14,01363818,롯데리츠,330590,롯데리츠,,,,,,,,UNKNOWN,,,,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914000415
 20260914000410,2026-09-14,00858364,BNK금융지주,138930,박근서,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914000410
@@ -8226,7 +8226,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260911000512,2026-09-11,00120526,롯데쇼핑,023530,신동빈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260911000512
 20260911000510,2026-09-11,01075126,한국첨단솔루션,223310,루센트투자조합,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260911000510
 20260911000505,2026-09-11,01383229,저스템,417840,김용진,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260911000505
-20260911000499,2026-09-11,00101044,에이프로젠바이오로직스,003060,에이프로젠,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260911000499
+20260911000499,2026-09-11,00101044,에이프로젠바이오로직스,003060,에이프로젠,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260911000499
 20260911000494,2026-09-11,01383229,저스템,417840,임영진,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260911000494
 20260911000490,2026-09-11,00104120,광진실업,026910,헥사로틱홀딩스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260911000490
 20260911000485,2026-09-11,01205709,HD현대,267250,정몽준,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260911000485
@@ -8616,7 +8616,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260908000364,2026-09-08,00205687,더라미,032860,바이오스마트,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908000364
 20260908000363,2026-09-08,00309831,알에프텍,061040,알에프텍,,,,,,,,UNKNOWN,,,,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908000363
 20260908000362,2026-09-08,00205687,더라미,032860,바이오스마트,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908000362
-20260908000350,2026-09-08,00872656,금양그린파워,282720,이윤철,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908000350
+20260908000350,2026-09-08,00872656,금양그린파워,282720,이윤철,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908000350
 20260908000342,2026-09-08,01299203,그리드위즈,453450,SBI인베스트먼트,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908000342
 20260908000339,2026-09-08,01078178,RFHIC,218410,MORGANSTANLEY&COINTLPLC,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908000339
 20260908000338,2026-09-08,00205687,더라미,032860,옴니시스템,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908000338
@@ -9545,7 +9545,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260730000343,2026-07-30,00688358,하이즈항공,221840,김대연,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260730000343
 20260730000342,2026-07-30,00126478,삼성중공업,010140,권혁수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260730000342
 20260730000338,2026-07-30,00688358,하이즈항공,221840,문현철,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260730000338
-20260730000331,2026-07-30,00168401,금비,008870,고기영,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260730000331
+20260730000331,2026-07-30,00168401,금비,008870,고기영,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260730000331
 20260730000313,2026-07-30,00131896,선광,003100,심충식,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260730000313
 20260730000310,2026-07-30,00137207,유니켐,011330,제이에이치사람들,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260730000310
 20260730000307,2026-07-30,00105961,LG이노텍,011070,이광태,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260730000307
@@ -9617,7 +9617,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260729000445,2026-07-29,00124090,한국특강,007280,매직홀딩스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000445
 20260729000444,2026-07-29,00105138,파라텍,033540,휴림인프라투자조합,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000444
 20260729000443,2026-07-29,00105138,파라텍,033540,휴림로봇,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000443
-20260729000442,2026-07-29,00124090,한국특강,007280,매직홀딩스,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000442
+20260729000442,2026-07-29,00124090,한국특강,007280,매직홀딩스,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000442
 20260729000440,2026-07-29,01784914,클로봇,466100,김창구,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000440
 20260729000438,2026-07-29,00104537,국영지앤엠,006050,김정숙,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000438
 20260729000437,2026-07-29,00124090,한국특강,007280,하람로지스,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000437
@@ -9689,7 +9689,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260729000206,2026-07-29,01364297,코퍼스코리아,322780,스토리아크스튜디오,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000206
 20260729000204,2026-07-29,00298270,안랩,053800,안철수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000204
 20260729000203,2026-07-29,00577335,대성하이텍,129920,이승재,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000203
-20260729000187,2026-07-29,00147860,에스엠벡셀,010580,에스엠하이플러스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000187
+20260729000187,2026-07-29,00147860,에스엠벡셀,010580,에스엠하이플러스,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000187
 20260729000186,2026-07-29,00147860,에스엠벡셀,010580,에스엠하이플러스,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000186
 20260729000183,2026-07-29,01364297,코퍼스코리아,322780,빅터그로스파트너스조합,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000183
 20260729000173,2026-07-29,00540571,엘디티,096870,정남진,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729000173
@@ -9736,7 +9736,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260728000474,2026-07-28,01063556,질경이,233990,최원석,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등거래계획보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000474
 20260728000473,2026-07-28,00479705,케스피온,079190,이승수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000473
 20260728000471,2026-07-28,00117601,유안타증권,003470,최해호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000471
-20260728000470,2026-07-28,00203290,콜마홀딩스,024720,윤상현,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000470
+20260728000470,2026-07-28,00203290,콜마홀딩스,024720,윤상현,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000470
 20260728000468,2026-07-28,00123772,부국증권,001270,김중건,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000468
 20260728000467,2026-07-28,00479705,케스피온,079190,이승수,,,,,,,,UNKNOWN,,,,[기재정정]임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000467
 20260728000466,2026-07-28,00204226,소프트센,032680,홍콩셩다국제유한공사,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000466
@@ -9760,7 +9760,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260728000426,2026-07-28,00896753,에코글로우,159910,크리스밸류,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000426
 20260728000424,2026-07-28,00977377,에이비온,203400,신영기,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000424
 20260728000421,2026-07-28,00347716,중앙첨단소재,051980,중앙첨단소재,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000421
-20260728000412,2026-07-28,00526951,신화프리텍,095190,신화정공,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000412
+20260728000412,2026-07-28,00526951,신화프리텍,095190,신화정공,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000412
 20260728000410,2026-07-28,00896753,에코글로우,159910,크리스밸류,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000410
 20260728000403,2026-07-28,00163761,한창제지,009460,KIM JOONYOUNG,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000403
 20260728000398,2026-07-28,00896753,에코글로우,159910,더편한,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000398
@@ -9859,7 +9859,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260727000387,2026-07-27,01245062,코오롱티슈진,950160,전승호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260727000387
 20260727000386,2026-07-27,00117601,유안타증권,003470,유태인,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260727000386
 20260727000385,2026-07-27,01142260,에스엠씨지,460870,최승호,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260727000385
-20260727000384,2026-07-27,01245062,코오롱티슈진,950160,김정인,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260727000384
+20260727000384,2026-07-27,01245062,코오롱티슈진,950160,김정인,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260727000384
 20260727000382,2026-07-27,00365624,아이윈,090150,신규진,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260727000382
 20260727000380,2026-07-27,00117601,유안타증권,003470,유안타씨큐리티즈아시아파이낸셜서비시스프라이빗리미티드,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260727000380
 20260727000379,2026-07-27,01142075,핑거,163730,서룡전자,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260727000379
@@ -10092,7 +10092,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260724000016,2026-07-24,00105961,LG이노텍,011070,문혁수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260724000016
 20260724000014,2026-07-24,01228515,앱튼,270520,에스디에스홀딩스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260724000014
 20260724000011,2026-07-24,01228515,앱튼,270520,에스디에스홀딩스,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260724000011
-20260724000005,2026-07-24,01139035,티에스아이,277880,표인식,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260724000005
+20260724000005,2026-07-24,01139035,티에스아이,277880,표인식,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260724000005
 20260724000003,2026-07-24,01188730,SK시그넷,260870,SK,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,공개매수설명서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260724000003
 20260724000001,2026-07-24,01188730,SK시그넷,260870,SK,,,,,,,,UNKNOWN,,,,공개매수신고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260724000001
 20260723000654,2026-07-23,00915508,스퀘어텍,148250,크로스1호조합,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000654
@@ -10101,7 +10101,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260723000646,2026-07-23,01014055,에스트래픽,234300,문찬종,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000646
 20260723000642,2026-07-23,01416642,다보링크,340360,테라사이언스,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000642
 20260723000641,2026-07-23,00412348,LB세미콘,061970,구본천,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000641
-20260723000631,2026-07-23,00298377,아이씨디,040910,이승호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000631
+20260723000631,2026-07-23,00298377,아이씨디,040910,이승호,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000631
 20260723000630,2026-07-23,00264671,세중,039310,박요섭,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000630
 20260723000624,2026-07-23,00264671,세중,039310,정구충,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000624
 20260723000615,2026-07-23,00407814,CG인바이츠,083790,인바이츠투자,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000615
@@ -10238,7 +10238,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260723000114,2026-07-23,00126380,삼성전자,005930,부민혁,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000114
 20260723000112,2026-07-23,00261656,잉크테크,049550,김정돈,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000112
 20260723000107,2026-07-23,00261656,잉크테크,049550,김정돈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000107
-20260723000104,2026-07-23,01226234,와이바이오로직스,338840,박영우,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000104
+20260723000104,2026-07-23,01226234,와이바이오로직스,338840,박영우,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000104
 20260723000101,2026-07-23,01226234,와이바이오로직스,338840,박영우,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000101
 20260723000089,2026-07-23,00438036,팅크웨어,084730,유비벨록스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000089
 20260723000081,2026-07-23,00799070,딥커머스,900110,DING SHAOYING,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260723000081
@@ -10469,7 +10469,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260721001215,2026-07-21,00126380,삼성전자,005930,김희열,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721001215
 20260721001214,2026-07-21,00126380,삼성전자,005930,김진수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721001214
 20260721001213,2026-07-21,01700587,이노스페이스,462350,우경진,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721001213
-20260721001212,2026-07-21,00126380,삼성전자,005930,이명준,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721001212
+20260721001212,2026-07-21,00126380,삼성전자,005930,이명준,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721001212
 20260721001210,2026-07-21,00126380,삼성전자,005930,백종수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721001210
 20260721001208,2026-07-21,01700587,이노스페이스,462350,국태승,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721001208
 20260721001207,2026-07-21,00126380,삼성전자,005930,백상훈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721001207
@@ -10980,7 +10980,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260721000466,2026-07-21,00149646,기업은행,024110,정은지,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000466
 20260721000465,2026-07-21,00126380,삼성전자,005930,이정호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000465
 20260721000463,2026-07-21,00126380,삼성전자,005930,염강수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000463
-20260721000462,2026-07-21,00126380,삼성전자,005930,엄훈섭,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000462
+20260721000462,2026-07-21,00126380,삼성전자,005930,엄훈섭,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000462
 20260721000460,2026-07-21,00126380,삼성전자,005930,정인호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000460
 20260721000459,2026-07-21,00126380,삼성전자,005930,권기덕,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000459
 20260721000458,2026-07-21,00126380,삼성전자,005930,노경래,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000458
@@ -11079,7 +11079,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260721000318,2026-07-21,00126380,삼성전자,005930,문성훈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000318
 20260721000317,2026-07-21,00126380,삼성전자,005930,안재용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000317
 20260721000316,2026-07-21,00126380,삼성전자,005930,성낙희,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000316
-20260721000314,2026-07-21,00126380,삼성전자,005930,심호준,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000314
+20260721000314,2026-07-21,00126380,삼성전자,005930,심호준,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000314
 20260721000313,2026-07-21,00126380,삼성전자,005930,박충신,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000313
 20260721000310,2026-07-21,00126380,삼성전자,005930,조성제,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000310
 20260721000309,2026-07-21,00126380,삼성전자,005930,김재준,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260721000309
@@ -11474,7 +11474,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260716000422,2026-07-16,01159233,솔루엠,248070,전성호,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260716000422
 20260716000420,2026-07-16,00799070,딥커머스,900110,DING SHAOYING,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260716000420
 20260716000418,2026-07-16,01159233,솔루엠,248070,전성호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260716000418
-20260716000414,2026-07-16,00799070,딥커머스,900110,DING SHAOYING,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260716000414
+20260716000414,2026-07-16,00799070,딥커머스,900110,DING SHAOYING,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260716000414
 20260716000413,2026-07-16,01491607,오에스피,368970,우진비앤지,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260716000413
 20260716000409,2026-07-16,00301246,SFA반도체,036540,나덕주,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260716000409
 20260716000405,2026-07-16,00145914,인터엠,017250,조남용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260716000405
@@ -12178,7 +12178,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260709000477,2026-07-09,00664181,인텔리안테크,189300,최동현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000477
 20260709000476,2026-07-09,01336461,뉴로메카,348340,박종훈,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000476
 20260709000472,2026-07-09,00664181,인텔리안테크,189300,조인희,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000472
-20260709000469,2026-07-09,01042085,엑셈,205100,엑셈,,,,,,,,UNKNOWN,,,,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000469
+20260709000469,2026-07-09,01042085,엑셈,205100,엑셈,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000469
 20260709000468,2026-07-09,00158963,유나이티드,033270,조상민,상무이사,비등기임원,,"11,300",11300,0.07,0.07,INCREASE,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000468
 20260709000467,2026-07-09,00106641,기아,000270,현대자동차,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000467
 20260709000466,2026-07-09,00664181,인텔리안테크,189300,정장수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000466
@@ -12191,7 +12191,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260709000455,2026-07-09,00664181,인텔리안테크,189300,오인재,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000455
 20260709000454,2026-07-09,00116426,이렘,009730,에스앤티제1호투자조합,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000454
 20260709000453,2026-07-09,01336461,뉴로메카,348340,박종훈,대표이사,등기임원,10%이상주주,"2,214,112",-563612,17.72,-3.68,DECREASE,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000453
-20260709000448,2026-07-09,01491607,오에스피,368970,우진비앤지,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000448
+20260709000448,2026-07-09,01491607,오에스피,368970,우진비앤지,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000448
 20260709000447,2026-07-09,00664181,인텔리안테크,189300,양진우,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000447
 20260709000446,2026-07-09,00178790,동양이엔피,079960,신동양홀딩스,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000446
 20260709000444,2026-07-09,00158024,KBI메탈,024840,한국증권금융,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000444
@@ -12265,7 +12265,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260709000046,2026-07-09,00242934,케이엠,083550,신승훈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000046
 20260709000044,2026-07-09,00123107,보락,002760,이종무,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000044
 20260709000032,2026-07-09,01179866,에스지헬스케어,398120,임재현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000032
-20260709000028,2026-07-09,01989041,메리츠제2호스팩,0165X0,J.P.MORGANSECURITIESPLC,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000028
+20260709000028,2026-07-09,01989041,메리츠제2호스팩,0165X0,J.P.MORGANSECURITIESPLC,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000028
 20260709000025,2026-07-09,00455875,와토스코리아,079000,송태양,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000025
 20260709000021,2026-07-09,01159233,솔루엠,248070,전성호,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000021
 20260709000019,2026-07-09,00104537,국영지앤엠,006050,최재원,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709000019
@@ -12833,7 +12833,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260703000530,2026-07-03,01622720,KB스타리츠,432320,KB자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260703000530
 20260703000526,2026-07-03,00353762,키이스트,054780,하랑기술투자,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260703000526
 20260703000521,2026-07-03,00672603,케이엔알시스템,199430,이관범,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260703000521
-20260703000512,2026-07-03,00307028,경남제약,053950,엑스,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260703000512
+20260703000512,2026-07-03,00307028,경남제약,053950,엑스,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260703000512
 20260703000511,2026-07-03,01118281,타임X AI,304840,타임X AI,,,,,,,,UNKNOWN,,,,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260703000511
 20260703000508,2026-07-03,00138367,플레이위드,023770,플레이위드게임즈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등거래계획보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260703000508
 20260703000504,2026-07-03,00307028,경남제약,053950,엑스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260703000504
@@ -13875,7 +13875,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260202000721,2026-02-02,00126380,삼성전자,005930,우준명,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000721
 20260202000720,2026-02-02,00126380,삼성전자,005930,최광보,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000720
 20260202000718,2026-02-02,00126380,삼성전자,005930,김진철,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000718
-20260202000717,2026-02-02,00352499,링네트,042500,강동수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000717
+20260202000717,2026-02-02,00352499,링네트,042500,강동수,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000717
 20260202000716,2026-02-02,00126380,삼성전자,005930,이규원,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000716
 20260202000715,2026-02-02,00126380,삼성전자,005930,안성준,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000715
 20260202000712,2026-02-02,00126380,삼성전자,005930,조시정,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000712
@@ -14075,7 +14075,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260202000476,2026-02-02,00126380,삼성전자,005930,반일승,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000476
 20260202000474,2026-02-02,00126380,삼성전자,005930,김태훈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000474
 20260202000473,2026-02-02,00126380,삼성전자,005930,김석영,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000473
-20260202000472,2026-02-02,00126380,삼성전자,005930,황태환,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000472
+20260202000472,2026-02-02,00126380,삼성전자,005930,황태환,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000472
 20260202000471,2026-02-02,00126380,삼성전자,005930,남인호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000471
 20260202000470,2026-02-02,00126380,삼성전자,005930,김일룡,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000470
 20260202000469,2026-02-02,00126380,삼성전자,005930,이윤수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000469
@@ -14130,7 +14130,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260202000398,2026-02-02,00126380,삼성전자,005930,유미영,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000398
 20260202000396,2026-02-02,00126380,삼성전자,005930,김형수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000396
 20260202000395,2026-02-02,00107224,남선알미늄,008350,삼라,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000395
-20260202000394,2026-02-02,00126380,삼성전자,005930,조욱래,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000394
+20260202000394,2026-02-02,00126380,삼성전자,005930,조욱래,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000394
 20260202000393,2026-02-02,00126380,삼성전자,005930,고종현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000393
 20260202000392,2026-02-02,00126380,삼성전자,005930,박정재,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000392
 20260202000391,2026-02-02,00126380,삼성전자,005930,김현수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000391
@@ -14202,7 +14202,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260202000309,2026-02-02,00126380,삼성전자,005930,위훈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000309
 20260202000308,2026-02-02,00126380,삼성전자,005930,이광열,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000308
 20260202000307,2026-02-02,00126380,삼성전자,005930,최병철,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000307
-20260202000306,2026-02-02,00126380,삼성전자,005930,홍영기,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000306
+20260202000306,2026-02-02,00126380,삼성전자,005930,홍영기,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000306
 20260202000305,2026-02-02,00126380,삼성전자,005930,우형동,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000305
 20260202000304,2026-02-02,00126380,삼성전자,005930,이병헌,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000304
 20260202000303,2026-02-02,00126380,삼성전자,005930,김이태,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000303
@@ -14281,7 +14281,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260202000199,2026-02-02,00126380,삼성전자,005930,박재범,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000199
 20260202000195,2026-02-02,00126380,삼성전자,005930,김범진,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000195
 20260202000194,2026-02-02,00126380,삼성전자,005930,이상주,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000194
-20260202000193,2026-02-02,00126380,삼성전자,005930,박봉일,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000193
+20260202000193,2026-02-02,00126380,삼성전자,005930,박봉일,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000193
 20260202000192,2026-02-02,00126380,삼성전자,005930,김용훈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000192
 20260202000191,2026-02-02,00126380,삼성전자,005930,김영정,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000191
 20260202000190,2026-02-02,00126380,삼성전자,005930,이상현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260202000190
@@ -14732,7 +14732,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260128000166,2026-01-28,00125488,삼륭물산,014970,길민희,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260128000166
 20260128000159,2026-01-28,00453488,다이나믹디자인,145210,베이트리,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260128000159
 20260128000130,2026-01-28,01014055,에스트래픽,234300,이장한,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260128000130
-20260128000121,2026-01-28,00453488,다이나믹디자인,145210,베이트리,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260128000121
+20260128000121,2026-01-28,00453488,다이나믹디자인,145210,베이트리,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260128000121
 20260128000116,2026-01-28,00665676,아시아경제,127710,에스티 41호 신기술투자조합,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260128000116
 20260128000108,2026-01-28,01064069,토박스코리아,215480,윤여준,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260128000108
 20260128000107,2026-01-28,00583026,멤레이비티,072770,네오버스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260128000107
@@ -14839,7 +14839,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260127000196,2026-01-27,00113225,대한제강,084010,신필순,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260127000196
 20260127000195,2026-01-27,01506848,비스토스,419540,씨유메디칼,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260127000195
 20260127000193,2026-01-27,01134216,트루엔,417790,안재천,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260127000193
-20260127000190,2026-01-27,00113225,대한제강,084010,이경백,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260127000190
+20260127000190,2026-01-27,00113225,대한제강,084010,이경백,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260127000190
 20260127000188,2026-01-27,00126380,삼성전자,005930,김동수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260127000188
 20260127000184,2026-01-27,00977641,하이로닉,149980,이진우,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260127000184
 20260127000183,2026-01-27,00141273,웰바이오텍,010600,김한국,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260127000183
@@ -15025,7 +15025,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260123000354,2026-01-23,00195229,미스토홀딩스,081660,MORGANSTANLEY&COINTLPLC,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260123000354
 20260123000346,2026-01-23,01326792,비투엔,307870,엑스트윈스1호조합,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260123000346
 20260123000345,2026-01-23,00231691,판타지오,032800,미래아이앤지,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260123000345
-20260123000342,2026-01-23,00231691,판타지오,032800,아티스트,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260123000342
+20260123000342,2026-01-23,00231691,판타지오,032800,아티스트,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260123000342
 20260123000338,2026-01-23,00307028,경남제약,053950,빌리언스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260123000338
 20260123000336,2026-01-23,00478900,빅솔론,093190,아이디스홀딩스,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260123000336
 20260123000329,2026-01-23,00139719,와이지-원,019210,송호근,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260123000329
@@ -15255,11 +15255,11 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260121000017,2026-01-21,00145109,유한양행,000100,이병만,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260121000017
 20260121000012,2026-01-21,00390365,토비스,051360,윤현권,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260121000012
 20260121000006,2026-01-21,00143226,엠투엔,033310,디케이마린,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260121000006
-20260121000003,2026-01-21,01139266,로스웰,900260,트릴리온럭그룹리미티드,,,,,,,,UNKNOWN,,,,공개매수설명서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260121000003
+20260121000003,2026-01-21,01139266,로스웰,900260,트릴리온럭그룹리미티드,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,공개매수설명서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260121000003
 20260121000002,2026-01-21,01139266,로스웰,900260,트릴리온럭그룹리미티드,,,,,,,,UNKNOWN,,,,공개매수신고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260121000002
 20260120000388,2026-01-21,00258801,카카오,035720,김연지,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260120000388
 20260120000387,2026-01-21,01450938,지에프아이,493330,비엔케이 안전 신기술투자조합 제2호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260120000387
-20260120000385,2026-01-20,01450938,지에프아이,493330,비엔케이 안전 신기술투자조합 제2호,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260120000385
+20260120000385,2026-01-20,01450938,지에프아이,493330,비엔케이 안전 신기술투자조합 제2호,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260120000385
 20260120000383,2026-01-20,00258801,카카오,035720,이채영,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260120000383
 20260120000364,2026-01-20,00445160,APS이노베이션,079810,조원기,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260120000364
 20260120000363,2026-01-20,00870481,에코캡,128540,최영천,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260120000363
@@ -15399,7 +15399,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260119000154,2026-01-19,01022902,애드바이오텍,179530,비케이파트너스투자조합2호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260119000154
 20260119000150,2026-01-19,01022902,애드바이오텍,179530,비케이파트너스투자조합1호,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260119000150
 20260119000148,2026-01-19,01538528,에이에스텍,453860,윤종배,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260119000148
-20260119000143,2026-01-19,00167031,흥국,010240,석재현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260119000143
+20260119000143,2026-01-19,00167031,흥국,010240,석재현,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260119000143
 20260119000139,2026-01-19,00164618,현대사료,016790,비에스제이에스,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260119000139
 20260119000136,2026-01-19,00164618,현대사료,016790,비에스제이에스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260119000136
 20260119000135,2026-01-19,01408999,웨이버스,336060,박창훈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260119000135
@@ -15561,7 +15561,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260115000344,2026-01-15,00623184,오늘이엔엠,192410,오늘이엔엠,,,,,,,,UNKNOWN,,,,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000344
 20260115000322,2026-01-15,00125965,케이에이치미래물산,111870,파일리츠,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000322
 20260115000316,2026-01-15,00128980,삼호개발,010960,송창덕,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000316
-20260115000314,2026-01-15,00128980,삼호개발,010960,이종호,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000314
+20260115000314,2026-01-15,00128980,삼호개발,010960,이종호,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000314
 20260115000310,2026-01-15,00398808,디지털대성,068930,대성출판,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000310
 20260115000309,2026-01-15,01147487,뷰티스킨,406820,글로벌강소기업키움엠앤에이전략창업벤처전문사모투자,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000309
 20260115000308,2026-01-15,00112332,미래에셋생명,085620,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000308
@@ -15618,7 +15618,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260115000035,2026-01-15,00447502,바이오톡스텍,086040,강종구,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000035
 20260115000033,2026-01-15,00659684,장원테크,174880,케이에이치필룩스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000033
 20260115000024,2026-01-15,01632912,온코닉테라퓨틱스,476060,신종길,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000024
-20260115000023,2026-01-15,00442631,태양기계,116100,박창엽,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000023
+20260115000023,2026-01-15,00442631,태양기계,116100,박창엽,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000023
 20260115000020,2026-01-15,00442631,태양기계,116100,박경희,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000020
 20260115000015,2026-01-15,00409788,비에이치아이,083650,J.P.MORGANSECURITIESPLC,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000015
 20260115000014,2026-01-15,00129509,한익스프레스,014130,Lee Drew Sukhwan 이석환,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260115000014
@@ -15644,7 +15644,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260114000338,2026-01-14,00109754,대림바스,005750,신세현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260114000338
 20260114000333,2026-01-14,00199076,동일기연,032960,아침해,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260114000333
 20260114000329,2026-01-14,01288827,HPSP,403870,미래에셋자산운용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260114000329
-20260114000328,2026-01-14,00109754,대림바스,005750,김세홍,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260114000328
+20260114000328,2026-01-14,00109754,대림바스,005750,김세홍,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260114000328
 20260114000314,2026-01-14,00104999,윌비스,008600,윌비스,,,,,,,,UNKNOWN,,,,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260114000314
 20260114000313,2026-01-14,00102618,계양전기,012200,해성산업,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260114000313
 20260114000305,2026-01-14,00769158,케이엔제이,272110,심호섭,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260114000305
@@ -15793,7 +15793,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260113000603,2026-01-13,00547510,툴젠,199800,권순일,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000603
 20260113000582,2026-01-13,01336461,뉴로메카,348340,삼성액티브자산운용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000582
 20260113000557,2026-01-13,00475718,이엠앤아이,083470,시너지아이비투자,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000557
-20260113000523,2026-01-13,01060735,로지스몬,223220,웰리브,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000523
+20260113000523,2026-01-13,01060735,로지스몬,223220,웰리브,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000523
 20260113000488,2026-01-13,00246417,이오테크닉스,039030,삼성자산운용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000488
 20260113000485,2026-01-13,01343665,RF머트리얼즈,327260,김종기,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000485
 20260113000476,2026-01-13,00369657,리노공업,058470,삼성자산운용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000476
@@ -15814,7 +15814,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260113000354,2026-01-13,01029394,에코마케팅,230360,김정파,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000354
 20260113000277,2026-01-13,00231707,비트컴퓨터,032850,조현정,,,,,182291,,,INCREASE,MARKET_BUY,장내매수(+),PARSED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000277
 20260113000268,2026-01-13,00112651,대창,012800,서원,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000268
-20260113000258,2026-01-13,00112651,대창,012800,서원,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000258
+20260113000258,2026-01-13,00112651,대창,012800,서원,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000258
 20260113000249,2026-01-13,01267222,에피소드컴퍼니,317530,도트리,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000249
 20260113000230,2026-01-13,00105156,극동유화,014530,장선우,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000230
 20260113000191,2026-01-13,01284751,시지트로닉스,429270,심규환,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260113000191
@@ -15836,13 +15836,13 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260112000438,2026-01-12,00659684,장원테크,174880,케이에이치필룩스,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000438
 20260112000437,2026-01-12,01336762,스피어,347700,상상인저축은행,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000437
 20260112000434,2026-01-12,00664048,우리넷,115440,넷솔루션즈홀딩스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000434
-20260112000432,2026-01-12,00659684,장원테크,174880,케이에이치필룩스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000432
+20260112000432,2026-01-12,00659684,장원테크,174880,케이에이치필룩스,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000432
 20260112000423,2026-01-12,01380578,도우인시스,484120,송영남,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000423
 20260112000421,2026-01-12,01954832,유진스팩12호,0105P0,비엔비자산운용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000421
 20260112000420,2026-01-12,01381805,아로마티카,0015N0,케이씨삼호투자,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000420
 20260112000417,2026-01-12,00114686,동구바이오제약,006620,조용준,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000417
 20260112000416,2026-01-12,01380578,도우인시스,484120,차경용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000416
-20260112000408,2026-01-12,00164636,HDC,012630,정몽규,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000408
+20260112000408,2026-01-12,00164636,HDC,012630,정몽규,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000408
 20260112000405,2026-01-12,01380578,도우인시스,484120,이형섭,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000405
 20260112000404,2026-01-12,01365825,피에스케이,319660,미래에셋자산운용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000404
 20260112000403,2026-01-12,01108248,지노믹트리,228760,오태정,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260112000403
@@ -15969,7 +15969,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260109000559,2026-01-09,01119651,엘리비젼,276240,이종수,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000559
 20260109000558,2026-01-09,00111847,대원강업,000430,현대지에프홀딩스,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000558
 20260109000556,2026-01-09,00111847,대원강업,000430,현대지에프홀딩스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000556
-20260109000554,2026-01-09,00925967,이엠티,232530,재세능원,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000554
+20260109000554,2026-01-09,00925967,이엠티,232530,재세능원,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000554
 20260109000553,2026-01-09,00296290,키움증권,039490,다우기술,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000553
 20260109000545,2026-01-09,00344287,에이치디현대인프라코어,042670,에이치디현대사이트솔루션,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000545
 20260109000544,2026-01-09,01565054,그래피,318060,이권기,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000544
@@ -15987,7 +15987,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260109000519,2026-01-09,01026616,지구홀딩스,221800,이재웅,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000519
 20260109000518,2026-01-09,01505186,하이딥,365590,고범규,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000518
 20260109000517,2026-01-09,00577016,수산아이앤티,050960,정석현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000517
-20260109000513,2026-01-09,01026616,지구홀딩스,221800,이재웅,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000513
+20260109000513,2026-01-09,01026616,지구홀딩스,221800,이재웅,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000513
 20260109000510,2026-01-09,01381805,아로마티카,0015N0,케이씨삼호투자,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000510
 20260109000509,2026-01-09,01246034,다이나믹솔루션,290660,스칸디 신기술조합 제278호,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000509
 20260109000506,2026-01-09,00579999,고영,098460,김동구,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000506
@@ -16035,7 +16035,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260109000284,2026-01-09,00397289,오텍,067170,강성희,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000284
 20260109000282,2026-01-09,00625942,한솔아이원스,114810,오충영,,,,,,,,UNKNOWN,,,,[기재정정]임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000282
 20260109000281,2026-01-09,01627363,세미파이브,490470,한국산업은행,,,,,,,,UNKNOWN,,,,[기재정정]주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000281
-20260109000280,2026-01-09,00120076,LX인터내셔널,001120,한화자산운용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000280
+20260109000280,2026-01-09,00120076,LX인터내셔널,001120,한화자산운용,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000280
 20260109000274,2026-01-09,00143314,에이엔피,015260,전운관,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등거래계획보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000274
 20260109000262,2026-01-09,00625942,한솔아이원스,114810,오충영,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000262
 20260109000246,2026-01-09,01529982,씨엠티엑스,388210,한국산업은행,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000246
@@ -16049,7 +16049,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260109000170,2026-01-09,01374717,미트박스,475460,박진호,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000170
 20260109000168,2026-01-09,00352499,링네트,042500,링네트우리사주조합,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000168
 20260109000156,2026-01-09,00490090,이지케어텍,099750,서울대학교병원,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000156
-20260109000110,2026-01-09,01286476,RF시스템즈,474610,RFHIC,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000110
+20260109000110,2026-01-09,01286476,RF시스템즈,474610,RFHIC,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000110
 20260109000106,2026-01-09,01803927,에이유브랜즈,481070,무신사파트너스,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000106
 20260109000104,2026-01-09,01949140,교보19호스팩,0098T0,라이언자산운용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000104
 20260109000101,2026-01-09,00657224,아이스크림미디어,461300,시공테크,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260109000101
@@ -16091,10 +16091,10 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260108000579,2026-01-08,00161125,한온시스템,018880,박정수,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000579
 20260108000578,2026-01-08,00326731,바이오니아,064550,박한오,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000578
 20260108000574,2026-01-08,01133217,카카오뱅크,323410,이수영,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000574
-20260108000573,2026-01-08,00664853,제이씨케미칼,137950,김의진,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000573
+20260108000573,2026-01-08,00664853,제이씨케미칼,137950,김의진,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000573
 20260108000572,2026-01-08,01566248,에코프로에이치엔,383310,에코프로,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000572
 20260108000571,2026-01-08,00107613,이수페타시스,007660,강병일,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000571
-20260108000569,2026-01-08,00161125,한온시스템,018880,고보미,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000569
+20260108000569,2026-01-08,00161125,한온시스템,018880,고보미,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000569
 20260108000567,2026-01-08,01205842,HD건설기계,267270,김기형,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000567
 20260108000566,2026-01-08,00995993,DXVX,180400,임종윤,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000566
 20260108000565,2026-01-08,00145914,인터엠,017250,조남용,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000565
@@ -16112,7 +16112,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260108000532,2026-01-08,00126414,삼성제약,001360,젬백스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000532
 20260108000531,2026-01-08,00326731,바이오니아,064550,오종억,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000531
 20260108000530,2026-01-08,00161125,한온시스템,018880,강성욱,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000530
-20260108000526,2026-01-08,00141671,오리콤,010470,두산,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000526
+20260108000526,2026-01-08,00141671,오리콤,010470,두산,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000526
 20260108000524,2026-01-08,00219097,BGF,027410,홍석조,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000524
 20260108000523,2026-01-08,00124090,한국특강,007280,김영근,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000523
 20260108000522,2026-01-08,00326731,바이오니아,064550,이삼용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260108000522
@@ -16430,7 +16430,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20260107000539,2026-01-07,00128980,삼호개발,010960,장인출,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260107000539
 20260107000538,2026-01-07,00199076,동일기연,032960,손동준,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260107000538
 20260107000537,2026-01-07,01059605,디와이파워,210540,디와이,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260107000537
-20260107000536,2026-01-07,00128980,삼호개발,010960,소순만,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260107000536
+20260107000536,2026-01-07,00128980,삼호개발,010960,소순만,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260107000536
 20260107000533,2026-01-07,00210740,대화제약,067080,고준진,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260107000533
 20260107000532,2026-01-07,00137289,이엘씨,041520,김중헌,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등거래계획보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260107000532
 20260107000530,2026-01-07,00124540,대우건설,047040,하태출,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260107000530
@@ -17998,7 +17998,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20251027000361,2025-10-27,01124653,슈프리마,236200,이재원,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251027000361
 20251027000358,2025-10-27,00362292,씨티씨바이오,060590,바이오노트,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251027000358
 20251027000356,2025-10-27,00362292,씨티씨바이오,060590,바이오노트,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251027000356
-20251027000354,2025-10-27,01160363,에코프로비엠,247540,공보현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251027000354
+20251027000354,2025-10-27,01160363,에코프로비엠,247540,공보현,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251027000354
 20251027000353,2025-10-27,00132868,우성머티리얼스,011300,브이씨디네트웍스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251027000353
 20251027000346,2025-10-27,01160363,에코프로비엠,247540,이현진,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251027000346
 20251027000338,2025-10-27,00392691,포니링크,064800,젬백스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251027000338
@@ -18138,7 +18138,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20251024000337,2025-10-24,01226410,씨앤씨인터내셔널,352480,배수아,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251024000337
 20251024000331,2025-10-24,00143226,엠투엔,033310,디케이마린,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251024000331
 20251024000273,2025-10-24,01419135,이노진,344860,ANTONIUS RACHMAT SOELISTYO,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251024000273
-20251024000219,2025-10-24,00808086,HLB펩,196300,심경재,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251024000219
+20251024000219,2025-10-24,00808086,HLB펩,196300,심경재,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251024000219
 20251024000205,2025-10-24,00141389,KZ정밀,036560,최종태,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251024000205
 20251024000203,2025-10-24,01226410,씨앤씨인터내셔널,352480,배은철,,,,,,,,UNKNOWN,,,,[기재정정]주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251024000203
 20251024000202,2025-10-24,01302853,아이씨에이치,368600,김영훈,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251024000202
@@ -18470,7 +18470,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20251017000464,2025-10-17,00115694,DB증권,016610,DB손해보험,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251017000464
 20251017000462,2025-10-17,00576798,디아이티,110990,박종철,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251017000462
 20251017000457,2025-10-17,00667373,현대힘스,460930,허큘리스홀딩스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251017000457
-20251017000456,2025-10-17,01571107,오픈엣지테크놀로지,394280,이성현,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251017000456
+20251017000456,2025-10-17,01571107,오픈엣지테크놀로지,394280,이성현,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251017000456
 20251017000447,2025-10-17,00667373,현대힘스,460930,허큘리스홀딩스,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251017000447
 20251017000444,2025-10-17,01137383,카카오게임즈,293490,카카오,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251017000444
 20251017000443,2025-10-17,01571107,오픈엣지테크놀로지,394280,이우연,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251017000443
@@ -18737,7 +18737,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20251014000268,2025-10-14,00164478,현대건설,000720,국민연금공단,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251014000268
 20251014000267,2025-10-14,00159795,한국카본,017960,국민연금공단,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251014000267
 20251014000266,2025-10-14,00364254,알티캐스트,085810,비전2,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251014000266
-20251014000265,2025-10-14,00364254,알티캐스트,085810,비전2,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251014000265
+20251014000265,2025-10-14,00364254,알티캐스트,085810,비전2,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251014000265
 20251014000263,2025-10-14,00706715,미원홀딩스,107590,김정돈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251014000263
 20251014000262,2025-10-14,00260383,대한유화,006650,국민연금공단,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251014000262
 20251014000261,2025-10-14,00427483,대웅제약,069620,국민연금공단,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251014000261
@@ -18850,7 +18850,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20251013000216,2025-10-13,00106368,금호석유화학,011780,박주형,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251013000216
 20251013000215,2025-10-13,00480783,상신이디피,091580,문승욱,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251013000215
 20251013000212,2025-10-13,01301623,비씨엔씨,146320,김돈한,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251013000212
-20251013000208,2025-10-13,00407294,유라클,088340,김영진,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251013000208
+20251013000208,2025-10-13,00407294,유라클,088340,김영진,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251013000208
 20251013000206,2025-10-13,00113207,대한전선,001440,김현주,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251013000206
 20251013000204,2025-10-13,00311216,에이치엔에스하이텍,044990,이상규,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251013000204
 20251013000196,2025-10-13,00222532,LG헬로비전,037560,이민형,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251013000196
@@ -18943,7 +18943,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20251010000268,2025-10-10,01288827,HPSP,403870,박필재,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000268
 20251010000265,2025-10-10,01394377,이지스밸류플러스리츠,334890,코람코자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000265
 20251010000261,2025-10-10,01394377,이지스밸류플러스리츠,334890,코람코자산운용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000261
-20251010000254,2025-10-10,00264945,나이스정보통신,036800,김성희,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000254
+20251010000254,2025-10-10,00264945,나이스정보통신,036800,김성희,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000254
 20251010000253,2025-10-10,00800084,씨엑스아이,900120,씨엑스아이,,,,,,,,UNKNOWN,,,,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000253
 20251010000247,2025-10-10,00667373,현대힘스,460930,최지용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000247
 20251010000246,2025-10-10,00173078,명신산업,009900,엠에스오토텍,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000246
@@ -18984,7 +18984,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20251010000120,2025-10-10,00317681,메타바이오메드,059210,한국증권금융,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000120
 20251010000119,2025-10-10,00545114,랩지노믹스,084650,한국증권금융,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000119
 20251010000118,2025-10-10,01376715,디앤디파마텍,347850,한국증권금융,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000118
-20251010000117,2025-10-10,00389970,다날,064260,한국증권금융,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000117
+20251010000117,2025-10-10,00389970,다날,064260,한국증권금융,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000117
 20251010000106,2025-10-10,00490090,이지케어텍,099750,바이넥스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000106
 20251010000098,2025-10-10,00399694,SOOP,067160,UBSAG,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000098
 20251010000082,2025-10-10,01293485,제닉스로보틱스,381620,박준호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등거래계획보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251010000082
@@ -19011,7 +19011,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20251002000579,2025-10-02,00965512,라온텍,418420,김민석,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251002000579
 20251002000575,2025-10-02,00965512,라온텍,418420,이광수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251002000575
 20251002000573,2025-10-02,01327092,라닉스,317120,시너지아이비투자,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251002000573
-20251002000570,2025-10-02,00149804,디와이에이,002880,동강홀딩스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251002000570
+20251002000570,2025-10-02,00149804,디와이에이,002880,동강홀딩스,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251002000570
 20251002000564,2025-10-02,00618410,KS인더스트리,101000,김준혁,,,,,,,,UNKNOWN,,,,[기재정정]의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251002000564
 20251002000563,2025-10-02,01204056,하이브,352820,방시혁,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251002000563
 20251002000560,2025-10-02,00453488,다이나믹디자인,145210,미래에스피씨,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251002000560
@@ -19213,7 +19213,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20251001000617,2025-10-01,01238169,오리온,271560,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000617
 20251001000616,2025-10-01,01051065,엔비티,236810,박수근,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000616
 20251001000615,2025-10-01,00118044,동원수산,030720,왕기철,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000615
-20251001000614,2025-10-01,00531014,유진테크,084370,현준진,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000614
+20251001000614,2025-10-01,00531014,유진테크,084370,현준진,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000614
 20251001000611,2025-10-01,01205842,HD건설기계,267270,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000611
 20251001000608,2025-10-01,01159233,솔루엠,248070,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000608
 20251001000607,2025-10-01,00389998,한성크린텍,066980,제이에스아이홀딩스,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000607
@@ -19375,7 +19375,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20251001000333,2025-10-01,00108241,농심,004370,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000333
 20251001000332,2025-10-01,00105952,LS,006260,국민연금공단,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000332
 20251001000330,2025-10-01,00145880,현대제철,004020,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000330
-20251001000328,2025-10-01,00110893,대신증권,003540,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000328
+20251001000328,2025-10-01,00110893,대신증권,003540,국민연금공단,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000328
 20251001000327,2025-10-01,00562245,태웅로직스,124560,양홍서,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000327
 20251001000326,2025-10-01,00136378,신세계,004170,국민연금공단,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000326
 20251001000325,2025-10-01,00407036,선바이오,067370,노광,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000325
@@ -19571,7 +19571,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250930000127,2025-09-30,00506294,가비아,079940,TheMiriStrategicEmergingMarketsFundLP,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250930000127
 20250930000123,2025-09-30,00117498,스틱인베스트먼트,026890,TheMiriStrategicEmergingMarketsFundLP,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250930000123
 20250930000110,2025-09-30,00165103,푸드웰,005670,성민겸,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250930000110
-20250930000074,2025-09-30,00454399,이상네트웍스,080010,하성일,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250930000074
+20250930000074,2025-09-30,00454399,이상네트웍스,080010,하성일,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250930000074
 20250930000073,2025-09-30,00454399,이상네트웍스,080010,하성일,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250930000073
 20250930000054,2025-09-30,00494546,오비고,352910,황도연,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250930000054
 20250930000049,2025-09-30,00152437,케이프,064820,케이에이치아이,,,,,,,,UNKNOWN,UNKNOWN,,NO_TABLE,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250930000049
@@ -19746,7 +19746,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250926000228,2025-09-26,01488320,필에너지,378340,장재호,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250926000228
 20250926000225,2025-09-26,01488320,필에너지,378340,성학제,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250926000225
 20250926000224,2025-09-26,01488320,필에너지,378340,최용석,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250926000224
-20250926000220,2025-09-26,00938721,필옵틱스,161580,유성주,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250926000220
+20250926000220,2025-09-26,00938721,필옵틱스,161580,유성주,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250926000220
 20250926000218,2025-09-26,01488320,필에너지,378340,황지상,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250926000218
 20250926000214,2025-09-26,01488320,필에너지,378340,유용성,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250926000214
 20250926000203,2025-09-26,01488320,필에너지,378340,이형노,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250926000203
@@ -20594,7 +20594,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250910000465,2025-09-10,01276594,신한알파리츠,293940,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250910000465
 20250910000464,2025-09-10,01437292,미래에셋맵스리츠,357250,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250910000464
 20250910000463,2025-09-10,01475609,디앤디플랫폼리츠,377190,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250910000463
-20250910000462,2025-09-10,01141942,액트로,290740,하동길,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250910000462
+20250910000462,2025-09-10,01141942,액트로,290740,하동길,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250910000462
 20250910000461,2025-09-10,01576102,미래에셋글로벌리츠,396690,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250910000461
 20250910000460,2025-09-10,01535150,SK리츠,395400,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250910000460
 20250910000459,2025-09-10,01437186,ESR켄달스퀘어리츠,365550,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250910000459
@@ -20974,7 +20974,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250903000342,2025-09-03,01430475,코람코라이프인프라리츠,357120,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250903000342
 20250903000341,2025-09-03,01180118,코람코더원위탁관리부동산투자회사,417310,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250903000341
 20250903000340,2025-09-03,01437186,ESR켄달스퀘어리츠,365550,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250903000340
-20250903000339,2025-09-03,00544452,이리츠코크렙,088260,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250903000339
+20250903000339,2025-09-03,00544452,이리츠코크렙,088260,미래에셋자산운용,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250903000339
 20250903000338,2025-09-03,01276594,신한알파리츠,293940,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250903000338
 20250903000337,2025-09-03,01576102,미래에셋글로벌리츠,396690,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250903000337
 20250903000336,2025-09-03,01475609,디앤디플랫폼리츠,377190,미래에셋자산운용,,,,,101933,,,INCREASE,OTHER,기타(+)|기타(-)|장내매도(-),PARSED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250903000336
@@ -21686,7 +21686,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250804000201,2025-08-04,00413046,셀트리온,068270,셀트리온스킨큐어,,,,,,,,UNKNOWN,,,,[기재정정]임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250804000201
 20250804000196,2025-08-04,00413046,셀트리온,068270,셀트리온스킨큐어,,,,,,,,UNKNOWN,,,,[기재정정]임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250804000196
 20250804000191,2025-08-04,01708163,엔알비,475230,우리벤처파트너스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250804000191
-20250804000190,2025-08-04,00484682,엘오티베큠,083310,조창완,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250804000190
+20250804000190,2025-08-04,00484682,엘오티베큠,083310,조창완,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250804000190
 20250804000189,2025-08-04,00195229,미스토홀딩스,081660,피에몬테,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250804000189
 20250804000188,2025-08-04,01013694,인카금융서비스,211050,연진유,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250804000188
 20250804000185,2025-08-04,01013694,인카금융서비스,211050,김종임,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250804000185
@@ -22202,7 +22202,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250801000483,2025-08-01,00126380,삼성전자,005930,최재혁,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000483
 20250801000482,2025-08-01,00126380,삼성전자,005930,임성택,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000482
 20250801000481,2025-08-01,00126380,삼성전자,005930,권형석,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000481
-20250801000480,2025-08-01,00126380,삼성전자,005930,김윤재,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000480
+20250801000480,2025-08-01,00126380,삼성전자,005930,김윤재,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000480
 20250801000479,2025-08-01,01390344,HD현대중공업,329180,HD한국조선해양,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000479
 20250801000478,2025-08-01,00126380,삼성전자,005930,김민구,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000478
 20250801000477,2025-08-01,00126380,삼성전자,005930,김우준,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000477
@@ -22329,7 +22329,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250801000332,2025-08-01,00126380,삼성전자,005930,강민석,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000332
 20250801000329,2025-08-01,00126380,삼성전자,005930,배승준,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000329
 20250801000327,2025-08-01,00126380,삼성전자,005930,조기재,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000327
-20250801000326,2025-08-01,00126380,삼성전자,005930,김태훈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000326
+20250801000326,2025-08-01,00126380,삼성전자,005930,김태훈,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000326
 20250801000325,2025-08-01,00126380,삼성전자,005930,박준영,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000325
 20250801000324,2025-08-01,00126380,삼성전자,005930,김원우,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000324
 20250801000323,2025-08-01,00126380,삼성전자,005930,오태영,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000323
@@ -22467,7 +22467,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250731000084,2025-07-31,00155276,포스코퓨처엠,003670,윤태일,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250731000084
 20250731000080,2025-07-31,00155276,포스코퓨처엠,003670,김인곤,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250731000080
 20250731000076,2025-07-31,00155276,포스코퓨처엠,003670,정대형,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250731000076
-20250731000073,2025-07-31,00155276,포스코퓨처엠,003670,홍영준,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250731000073
+20250731000073,2025-07-31,00155276,포스코퓨처엠,003670,홍영준,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250731000073
 20250731000069,2025-07-31,00155276,포스코퓨처엠,003670,엄기천,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250731000069
 20250731000066,2025-07-31,01806951,폰드그룹,472850,대명화학,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250731000066
 20250731000036,2025-07-31,00531829,엠아이텍,179290,조윤하,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250731000036
@@ -22479,7 +22479,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250730000433,2025-07-30,00608802,텔콘RF제약,200230,뉴온,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등거래계획보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250730000433
 20250730000421,2025-07-30,01147487,뷰티스킨,406820,최범석,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250730000421
 20250730000417,2025-07-30,00126186,삼성에스디에스,018260,이인실,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250730000417
-20250730000415,2025-07-30,00126186,삼성에스디에스,018260,문무일,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250730000415
+20250730000415,2025-07-30,00126186,삼성에스디에스,018260,문무일,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250730000415
 20250730000413,2025-07-30,01233465,동국생명과학,303810,라이프밸류업사모투자,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250730000413
 20250730000412,2025-07-30,01233465,동국생명과학,303810,라이프밸류업사모투자,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250730000412
 20250730000409,2025-07-30,01276901,컴투스엔,291230,최지훈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250730000409
@@ -22572,7 +22572,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250729000302,2025-07-29,01555215,스마트레이더시스템,424960,김용환,,,,,,,,UNKNOWN,,,,[기재정정]주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250729000302
 20250729000300,2025-07-29,00128412,삼진제약,005500,조의환,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250729000300
 20250729000299,2025-07-29,01205851,HD현대일렉트릭,267260,HD현대,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250729000299
-20250729000298,2025-07-29,00525864,피앤씨테크,237750,조광식,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250729000298
+20250729000298,2025-07-29,00525864,피앤씨테크,237750,조광식,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250729000298
 20250729000297,2025-07-29,00177816,대주전자재료,078600,임무현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250729000297
 20250729000291,2025-07-29,01380578,도우인시스,484120,유암코젤코바제1호사모투자,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250729000291
 20250729000283,2025-07-29,00648721,SNT에너지,100840,SNT홀딩스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250729000283
@@ -22682,7 +22682,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250728000276,2025-07-28,01323032,KG모빌리티플랫폼,381970,김경원,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000276
 20250728000274,2025-07-28,01323032,KG모빌리티플랫폼,381970,박지원,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000274
 20250728000272,2025-07-28,01323032,KG모빌리티플랫폼,381970,배무근,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000272
-20250728000269,2025-07-28,01323032,KG모빌리티플랫폼,381970,정인국,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000269
+20250728000269,2025-07-28,01323032,KG모빌리티플랫폼,381970,정인국,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000269
 20250728000268,2025-07-28,00158501,에스원,012750,피델리티매니지먼트앤리서치컴퍼니엘엘씨,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000268
 20250728000259,2025-07-28,00268251,다산네트웍스,039560,다산솔루에타,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000259
 20250728000246,2025-07-28,00578130,아퓨어스,149300,메디제네틱스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000246
@@ -22744,7 +22744,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250728000039,2025-07-28,00164779,SK하이닉스,000660,김천성,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000039
 20250728000034,2025-07-28,00164779,SK하이닉스,000660,김창현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000034
 20250728000032,2025-07-28,00164779,SK하이닉스,000660,김준한,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000032
-20250728000031,2025-07-28,00164779,SK하이닉스,000660,김정태,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000031
+20250728000031,2025-07-28,00164779,SK하이닉스,000660,김정태,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000031
 20250728000028,2025-07-28,00164779,SK하이닉스,000660,김선순,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000028
 20250728000026,2025-07-28,00164779,SK하이닉스,000660,김상훈,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000026
 20250728000019,2025-07-28,00164779,SK하이닉스,000660,권기창,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250728000019
@@ -22800,7 +22800,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250725000638,2025-07-25,00148984,시알홀딩스,000480,이인옥,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250725000638
 20250725000624,2025-07-25,01181807,형지글로벌,308100,형지엘리트,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250725000624
 20250725000620,2025-07-25,00962922,팬젠,222110,오한규,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250725000620
-20250725000608,2025-07-25,00550082,빅텐츠,210120,LSK아이로봇,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등거래계획보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250725000608
+20250725000608,2025-07-25,00550082,빅텐츠,210120,LSK아이로봇,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등거래계획보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250725000608
 20250725000602,2025-07-25,01397620,루닛,328130,옥찬영,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250725000602
 20250725000586,2025-07-25,00165103,푸드웰,005670,성민겸,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250725000586
 20250725000584,2025-07-25,00276083,피노,033790,"LUKHIPCO.,LIMITED",,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250725000584
@@ -23196,7 +23196,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250718000573,2025-07-18,01244601,카카오페이,377300,AlipaySingaporeHoldingPte.Ltd.,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000573
 20250718000571,2025-07-18,01244601,카카오페이,377300,카카오,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000571
 20250718000570,2025-07-18,00106881,인디에프,014990,글로벌세아,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000570
-20250718000569,2025-07-18,00126380,삼성전자,005930,삼성물산,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000569
+20250718000569,2025-07-18,00126380,삼성전자,005930,삼성물산,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000569
 20250718000567,2025-07-18,01571107,오픈엣지테크놀로지,394280,이성현,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000567
 20250718000566,2025-07-18,00149655,삼성물산,028260,이재용,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000566
 20250718000563,2025-07-18,00428729,대호에이엘,069460,비즈알파,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000563
@@ -23265,7 +23265,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250718000387,2025-07-18,00313649,현대바이오,048410,씨앤팜,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000387
 20250718000382,2025-07-18,00820352,파인텍,131760,강원일,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000382
 20250718000381,2025-07-18,00104519,국보,001140,상상인저축은행,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000381
-20250718000379,2025-07-18,00313649,현대바이오,048410,씨앤팜,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000379
+20250718000379,2025-07-18,00313649,현대바이오,048410,씨앤팜,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000379
 20250718000376,2025-07-18,00535676,테크윙,089030,나윤성,,,,,,,,UNKNOWN,,,,[기재정정]주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000376
 20250718000371,2025-07-18,00578130,아퓨어스,149300,최선덕,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,[기재정정]임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000371
 20250718000370,2025-07-18,00535676,테크윙,089030,나윤성,,,,,,,,UNKNOWN,,,,[기재정정]주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250718000370
@@ -23952,7 +23952,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250708000335,2025-07-08,01011526,엔켐,348370,김학용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250708000335
 20250708000329,2025-07-08,00814786,티엔엔터테인먼트,131100,노진영,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250708000329
 20250708000325,2025-07-08,00814786,티엔엔터테인먼트,131100,노진영,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250708000325
-20250708000319,2025-07-08,00146083,일동홀딩스,000230,윤원영,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250708000319
+20250708000319,2025-07-08,00146083,일동홀딩스,000230,윤원영,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250708000319
 20250708000312,2025-07-08,01179617,한국비엔씨,256840,최완규,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250708000312
 20250708000311,2025-07-08,00814786,티엔엔터테인먼트,131100,배성민,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250708000311
 20250708000306,2025-07-08,00664181,인텔리안테크,189300,최동현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250708000306
@@ -24022,7 +24022,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250707000366,2025-07-07,00172945,동일스틸럭스,023790,인포인,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등거래계획보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250707000366
 20250707000362,2025-07-07,01194689,HD현대마린솔루션,443060,GICPrivateLimited,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250707000362
 20250707000361,2025-07-07,00474588,한중엔시에스,107640,정갑수,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250707000361
-20250707000360,2025-07-07,00145437,아센디오,012170,아센디오,,,,,,,,UNKNOWN,,,,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250707000360
+20250707000360,2025-07-07,00145437,아센디오,012170,아센디오,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,의결권대리행사권유참고서류,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250707000360
 20250707000356,2025-07-07,00148531,제이스코홀딩스,023440,캐디언스시스템,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250707000356
 20250707000344,2025-07-07,00349732,코나아이,052400,신승은,,,,,3744,,,INCREASE,OTHER_BUY,주식매수선택권(+),PARSED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250707000344
 20250707000333,2025-07-07,01175499,큐에이드,377460,이행재,,,,,,,,UNKNOWN,,,,[기재정정]임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250707000333
@@ -24400,7 +24400,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250702000408,2025-07-02,01180118,코람코더원위탁관리부동산투자회사,417310,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000408
 20250702000406,2025-07-02,01288827,HPSP,403870,이동형,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000406
 20250702000405,2025-07-02,00544452,이리츠코크렙,088260,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000405
-20250702000403,2025-07-02,01276594,신한알파리츠,293940,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000403
+20250702000403,2025-07-02,01276594,신한알파리츠,293940,미래에셋자산운용,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000403
 20250702000402,2025-07-02,01475609,디앤디플랫폼리츠,377190,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000402
 20250702000401,2025-07-02,01576102,미래에셋글로벌리츠,396690,미래에셋자산운용,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000401
 20250702000400,2025-07-02,01535150,SK리츠,395400,미래에셋자산운용,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000400
@@ -24431,7 +24431,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250702000340,2025-07-02,00982023,실리콘투,257720,김성운,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000340
 20250702000339,2025-07-02,00113410,CJ대한통운,000120,국민연금공단,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000339
 20250702000334,2025-07-02,00143226,엠투엔,033310,디케이마린,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000334
-20250702000331,2025-07-02,00117708,리드코프,012700,디케이마린,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000331
+20250702000331,2025-07-02,00117708,리드코프,012700,디케이마린,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000331
 20250702000330,2025-07-02,00121969,에쓰씨엔지니어링,023960,김기웅,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000330
 20250702000301,2025-07-02,00578130,아퓨어스,149300,최선덕,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000301
 20250702000288,2025-07-02,00258801,카카오,035720,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000288
@@ -24537,7 +24537,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250702000087,2025-07-02,01325979,세아제강,306200,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000087
 20250702000086,2025-07-02,00245472,티씨케이,064760,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000086
 20250702000085,2025-07-02,00362441,현대오토에버,307950,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000085
-20250702000082,2025-07-02,00139834,LG씨엔에스,064400,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000082
+20250702000082,2025-07-02,00139834,LG씨엔에스,064400,국민연금공단,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000082
 20250702000080,2025-07-02,01390344,HD현대중공업,329180,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000080
 20250702000070,2025-07-02,00474588,한중엔시에스,107640,임한택,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000070
 20250702000067,2025-07-02,00366942,미코,059090,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000067
@@ -24548,8 +24548,8 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250702000052,2025-07-02,00153375,태광,023160,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000052
 20250702000049,2025-07-02,01524093,DL이앤씨,375500,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000049
 20250702000048,2025-07-02,01596425,SK스퀘어,402340,국민연금공단,,,,,1181547,,,INCREASE,UNKNOWN,,PARSED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000048
-20250702000047,2025-07-02,00137368,신풍,002870,정학헌,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000047
-20250702000046,2025-07-02,01194689,HD현대마린솔루션,443060,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000046
+20250702000047,2025-07-02,00137368,신풍,002870,정학헌,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000047
+20250702000046,2025-07-02,01194689,HD현대마린솔루션,443060,국민연금공단,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000046
 20250702000043,2025-07-02,01311408,에코프로머티,450080,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000043
 20250702000041,2025-07-02,01760738,OCI,456040,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000041
 20250702000039,2025-07-02,00150165,브이티,018290,국민연금공단,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000039
@@ -24742,7 +24742,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250630000448,2025-06-30,00252135,주성엔지니어링,036930,황철주,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000448
 20250630000442,2025-06-30,00149345,조흥,002600,오뚜기,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000442
 20250630000426,2025-06-30,01311408,에코프로머티,450080,김관후,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000426
-20250630000417,2025-06-30,00761183,신성에스티,416180,안병두,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000417
+20250630000417,2025-06-30,00761183,신성에스티,416180,안병두,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000417
 20250630000409,2025-06-30,00252135,주성엔지니어링,036930,황철주,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000409
 20250630000399,2025-06-30,00105101,INVENI,015360,구자은,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000399
 20250630000374,2025-06-30,00761183,신성에스티,416180,신성델타테크,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000374
@@ -24753,7 +24753,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250630000223,2025-06-30,00348292,한빛소프트,047080,이승현,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000223
 20250630000188,2025-06-30,00480048,모다이노칩,080420,대명화학,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000188
 20250630000185,2025-06-30,00494546,오비고,352910,황도연,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000185
-20250630000180,2025-06-30,00494546,오비고,352910,장영준,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000180
+20250630000180,2025-06-30,00494546,오비고,352910,장영준,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000180
 20250630000171,2025-06-30,01110182,SCL사이언스,246960,김상철,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000171
 20250630000164,2025-06-30,00977650,엔케이젠바이오텍코리아,182400,박근호,,,,,-5539985,,,DECREASE,UNKNOWN,주식병합,PARSED,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000164
 20250630000127,2025-06-30,00173874,넥센타이어,002350,넥센,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250630000127
@@ -25237,7 +25237,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,reporter,position,registered,ma
 20250620000377,2025-06-20,00313649,현대바이오,048410,씨앤팜,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250620000377
 20250620000375,2025-06-20,00593032,LF,093050,구본걸,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250620000375
 20250620000374,2025-06-20,01563667,더즌,462860,진기원,,,,,,,,UNKNOWN,,,,임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250620000374
-20250620000373,2025-06-20,01097906,케이에이치건설,226360,케이에이치필룩스,,,,,,,,UNKNOWN,,,,[기재정정]주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250620000373
+20250620000373,2025-06-20,01097906,케이에이치건설,226360,케이에이치필룩스,,,,,,,,UNKNOWN,UNKNOWN,,FETCH_FAILED,[기재정정]주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250620000373
 20250620000366,2025-06-20,00578130,아퓨어스,149300,메디제네틱스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(일반),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250620000366
 20250620000362,2025-06-20,01563667,더즌,462860,진기원,,,,,,,,UNKNOWN,,,,[기재정정]임원ㆍ주요주주특정증권등소유상황보고서,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250620000362
 20250620000354,2025-06-20,01270749,웨이비스,289930,에스지에이스,,,,,,,,UNKNOWN,,,,주식등의대량보유상황보고서(약식),https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250620000354
