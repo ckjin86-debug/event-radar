@@ -1850,3 +1850,19 @@ BIOTECH_CONF,SUCCESS,4,0.003,,2026-12-25T01:09:19.490190
 MEGA_EVENT,SUCCESS,4,0.002,,2026-12-25T01:09:19.490190
 ENTER_NEWS,SUCCESS,6,1.923,,2026-12-25T01:09:19.490190
 GAMES_RELEASE,SUCCESS,1,2.211,,2026-12-25T01:09:19.490190
+DART,FAILED,0,10.012,"HTTPSConnectionPool(host='opendart.fss.or.kr', port=443): Max retries exceeded with url: /api/list.json?crtfc_key=ba91e9b83758fb789ff4ace675dc7dd5b8dfb82e&bgn_de=20261219&end_de=20261225&pblntf_ty=B&page_count=100 (Caused by ConnectTimeoutError(<HTTPSConnection(host='opendart.fss.or.kr', port=443) at 0x7f2e13983aa0>, 'Connection to opendart.fss.or.kr timed out. (connect timeout=10)'))",2026-12-25T16:12:29.832270
+DART_5PCT,FAILED,0,10.012,"HTTPSConnectionPool(host='opendart.fss.or.kr', port=443): Max retries exceeded with url: /api/list.json?crtfc_key=ba91e9b83758fb789ff4ace675dc7dd5b8dfb82e&bgn_de=20261219&end_de=20261225&pblntf_ty=D&pblntf_detail_ty=D001&page_no=1&page_count=100 (Caused by ConnectTimeoutError(<HTTPSConnection(host='opendart.fss.or.kr', port=443) at 0x7f2e139833e0>, 'Connection to opendart.fss.or.kr timed out. (connect timeout=10)'))",2026-12-25T16:12:29.832270
+DART_INSIDER,SUCCESS,0,30.105,"{""insider_discovered"": 0, ""insider_corps_discovered"": 0, ""insider_corps_seen_before"": 0, ""insider_corps_fetched"": 0, ""insider_corps_deferred"": 0, ""treasury_E001_rows"": 0, ""treasury_B001_rows"": 0, ""doc_attempted"": 0, ""doc_parsed"": 0, ""doc_no_table"": 0, ""doc_failed"": 0, ""doc_deferred"": 0, ""insider_rows"": 0, ""treasury_rows"": 0, ""insider_buy_rows"": 0, ""insider_market_buy_rows"": 0, ""insider_total_rows"": 0, ""treasury_total_rows"": 0}",2026-12-25T16:12:29.832270
+SEC,SUCCESS,0,6.446,,2026-12-25T16:12:29.832270
+SEC_13DG,SUCCESS,20,4.392,,2026-12-25T16:12:29.832270
+NEWS_FUTURE,SUCCESS,405,10.14,,2026-12-25T16:12:29.832270
+FDA_ADVISORY,SUCCESS,4,6.564,,2026-12-25T16:12:29.832270
+KIND_IPO,FAILED,0,0.227,KIND initial page returned HTTP 403,2026-12-25T16:12:29.832270
+FED_FOMC,SUCCESS,56,0.303,,2026-12-25T16:12:29.832270
+CT_GOV,SUCCESS,36,2.413,,2026-12-25T16:12:29.832270
+NASDAQ_EARNINGS,FAILED,0,105.35,all 32 Nasdaq requests failed,2026-12-25T16:12:29.832270
+US_MACRO,SUCCESS,36,0.001,,2026-12-25T16:12:29.832270
+BIOTECH_CONF,SUCCESS,4,0.002,,2026-12-25T16:12:29.832270
+MEGA_EVENT,SUCCESS,4,0.002,,2026-12-25T16:12:29.832270
+ENTER_NEWS,FAILED,0,28.708,컴백 확정: ConnectionError; 앨범 발매: ConnectionError; 월드투어 확정: ConnectionError; 신곡 발표: ConnectionError,2026-12-25T16:12:29.832270
+GAMES_RELEASE,FAILED,0,3.516,"('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",2026-12-25T16:12:29.832270
