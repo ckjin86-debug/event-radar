@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-25T01:43:44.989347+09:00",
-  "total_events": 2301,
-  "kr_events": 2015,
-  "us_events": 286,
+  "generated_at": "2026-12-25T10:48:50.926404+09:00",
+  "total_events": 2312,
+  "kr_events": 2025,
+  "us_events": 287,
   "historical_seed_events": 11,
   "official_historical_events": 48,
-  "events_with_d5": 1858,
-  "events_with_market_data": 1920,
-  "news_candidates": 13037,
-  "news_visible": 1881,
+  "events_with_d5": 1866,
+  "events_with_market_data": 1931,
+  "news_candidates": 13080,
+  "news_visible": 1890,
   "version": "1.0.0",
   "collector_status": {},
   "setup": {
-    "events": 7512,
-    "with_runup": 7512,
-    "pulled_back": 2335,
-    "low_liquidity": 98,
+    "events": 7676,
+    "with_runup": 7676,
+    "pulled_back": 2459,
+    "low_liquidity": 95,
     "by_source": {
-      "event_window": 3637,
-      "market_snapshot": 3875
+      "event_window": 3853,
+      "market_snapshot": 3823
     }
   },
   "buyback": {
@@ -33,30 +33,30 @@
     "KR": {
       "five_pct": {
         "total": 1640,
-        "high_impact": 0,
-        "watch": 777,
+        "high_impact": 115,
+        "watch": 662,
         "exit": 178,
         "noise": 685,
-        "with_avg_price": 0
+        "with_avg_price": 1640
       },
       "schedule": {
-        "total": 378,
-        "actionable": 178,
+        "total": 379,
+        "actionable": 179,
         "by_catalyst": {
-          "M_AND_A": 195,
+          "M_AND_A": 197,
           "CLINICAL_RESULT": 60,
-          "COURT_RULING": 39,
+          "COURT_RULING": 38,
           "APPROVAL": 25,
           "TENDER": 14,
           "CAPEX": 11,
           "CONTROL_DISPUTE": 9,
           "PRODUCT_LAUNCH": 8,
           "CLINICAL_MILESTONE": 5,
-          "ELECTION": 3,
           "CONTRACT": 3,
+          "ENTERTAINMENT": 3,
+          "ELECTION": 2,
           "IPO_LISTING": 2,
-          "POLICY": 2,
-          "ENTERTAINMENT": 2
+          "POLICY": 2
         }
       },
       "overlap": 58,
@@ -90,11 +90,11 @@
         "watch": 21,
         "exit": 129,
         "noise": 564,
-        "with_avg_price": 0
+        "with_avg_price": 644
       },
       "schedule": {
-        "total": 122,
-        "actionable": 116,
+        "total": 123,
+        "actionable": 117,
         "by_catalyst": {
           "CLINICAL_MILESTONE": 37,
           "MACRO_INDICATOR": 36,
@@ -102,7 +102,7 @@
           "FOMC_DECISION": 9,
           "MEGA_EVENT": 4,
           "BIOTECH_CONFERENCE": 4,
-          "FDA_ADVISORY_COMMITTEE": 3
+          "FDA_ADVISORY_COMMITTEE": 4
         }
       },
       "overlap": 0,
