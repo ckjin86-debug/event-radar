@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-26T01:46:54.167204+09:00",
-  "total_events": 2314,
-  "kr_events": 2027,
+  "generated_at": "2026-12-26T10:23:03.454495+09:00",
+  "total_events": 2317,
+  "kr_events": 2030,
   "us_events": 287,
   "historical_seed_events": 11,
   "official_historical_events": 48,
-  "events_with_d5": 1868,
-  "events_with_market_data": 1932,
-  "news_candidates": 13118,
-  "news_visible": 1892,
+  "events_with_d5": 1872,
+  "events_with_market_data": 1935,
+  "news_candidates": 13148,
+  "news_visible": 1894,
   "version": "1.0.0",
   "collector_status": {},
   "setup": {
-    "events": 7679,
-    "with_runup": 7679,
-    "pulled_back": 2458,
+    "events": 7688,
+    "with_runup": 7688,
+    "pulled_back": 2459,
     "low_liquidity": 95,
     "by_source": {
-      "event_window": 3853,
-      "market_snapshot": 3826
+      "event_window": 3854,
+      "market_snapshot": 3834
     }
   },
   "buyback": {
@@ -40,15 +40,15 @@
         "with_avg_price": 1640
       },
       "schedule": {
-        "total": 380,
-        "actionable": 180,
+        "total": 381,
+        "actionable": 181,
         "by_catalyst": {
           "M_AND_A": 196,
           "CLINICAL_RESULT": 60,
           "COURT_RULING": 38,
           "APPROVAL": 26,
           "TENDER": 14,
-          "CAPEX": 11,
+          "CAPEX": 12,
           "CONTROL_DISPUTE": 9,
           "PRODUCT_LAUNCH": 8,
           "CLINICAL_MILESTONE": 5,
