@@ -1,4 +1,13 @@
 rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_url
+20261228000559,2026-12-28,01441611,원티드랩,376980,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),원티드랩,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000559
+20261228000442,2026-12-28,00131850,SK증권,001510,DISPOSAL,자기주식처분결과보고서,SK증권,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000442
+20261228000440,2026-12-28,00439965,나노신소재,121600,DISPOSAL,주요사항보고서(자기주식처분결정),나노신소재,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000440
+20261228000417,2026-12-28,00833064,엠플러스,259630,DISPOSAL,주요사항보고서(자기주식처분결정),엠플러스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000417
+20261228000304,2026-12-28,00112651,대창,012800,ACQUISITION,자기주식취득결과보고서,대창,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000304
+20261228000285,2026-12-28,01288827,HPSP,403870,ACQUISITION,자기주식취득결과보고서,HPSP,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000285
+20261228000238,2026-12-28,00125646,삼목에스폼,018310,DISPOSAL,주요사항보고서(자기주식처분결정),삼목에스폼,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000238
+20261228000174,2026-12-28,00155373,풍강,093380,DISPOSAL,자기주식처분결과보고서,풍강,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000174
+20261228000114,2026-12-28,00131197,서원,021050,ACQUISITION,자기주식취득결과보고서,서원,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000114
 20261224000538,2026-12-24,01524093,DL이앤씨,375500,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),DL이앤씨,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000538
 20261224000536,2026-12-24,00141413,영화금속,012280,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),영화금속,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000536
 20261224000475,2026-12-24,00108135,녹십자홀딩스,005250,DISPOSAL,자기주식처분결과보고서,녹십자홀딩스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000475
