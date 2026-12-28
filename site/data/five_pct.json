@@ -1,5 +1,127 @@
 [
   {
+    "event_id": "KR_DART_5PCT_20261224000665",
+    "d_day": 0,
+    "country": "KR",
+    "ticker": "347700",
+    "primary_ticker": "347700",
+    "related_securities": [
+      {
+        "ticker": "347700",
+        "company_name": "스피어",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT",
+        "evidence_text": "직접 당사자",
+        "evidence_source": "DART_5PCT",
+        "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000665",
+        "relation_known_date": "2026-12-28",
+        "ingest_mode": "AUTO",
+        "from_entity": "스피어",
+        "name": "스피어"
+      }
+    ],
+    "company": "스피어",
+    "event_type": "5PCT_OWNERSHIP",
+    "event_name": "스피어 주식등의대량보유상황보고서(일반) (대표보고자: 최광수)",
+    "event_date": "2026-12-28",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2026-12-28",
+    "window_end": "2026-12-28",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 9,
+    "alpha_score": 9,
+    "score_breakdown": [
+      {
+        "strategy": "전략 1 (주체 가중치)",
+        "reason": "슈퍼개미/개인 핵심 주체 (최광수)",
+        "points": 2
+      },
+      {
+        "strategy": "전략 3 (목적 변경)",
+        "reason": "단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향",
+        "points": 3
+      },
+      {
+        "strategy": "전략 2 (실제 주식수 확대)",
+        "reason": "실제 보유주식수 증가(+1,865) 및 지분율 +-0.47%p 확대",
+        "points": 1
+      },
+      {
+        "strategy": "전략 6 (취득원천 검증)",
+        "reason": "보고사유: - 특별관계자(최병철,윤상현)의 장내매수에 따른 보유주식수 변동\n\n- 주식 증여 및 수증에 따른 보유주식수 변동\n- 수증에 따른 특별관계자((주)스피어홀딩스) 추가 \n- 담보계약 체결에 따른 변경보고",
+        "points": 2
+      },
+      {
+        "strategy": "전략 6 (세력 평단 안전마진)",
+        "reason": "세력 매집단가(44,737) 대비 현재가(27,050)가 -39.5% 할인 구간 [VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(44,438주, 2026-01-12~2026-12-18, 보고서 6건)]",
+        "points": 2
+      },
+      {
+        "strategy": "전략 7 (지분 축소)",
+        "reason": "직전 보고 대비 보유주식수(+1,865주) 및 지분율(-0.47%p) 감소",
+        "points": -1
+      }
+    ],
+    "investor_class": "슈퍼개미/개인",
+    "purpose_prev": "단순투자",
+    "purpose_current": "일반투자",
+    "accumulation_count": 1,
+    "freshness": "CURRENT",
+    "insight": {
+      "tier": "HIGH",
+      "label": "지분공시",
+      "summary": "슈퍼개미/개인 핵심 주체 (최광수) · 단순투자 (13G/약식) → 일반투자(적극주주) 공식 상향 · 실제 보유주식수 증가(+1,865) 및 지분율 +-0.47%p 확대 · 보고사유: - 특별관계자(최병철,윤상현)의 장내매수에 따른 보유주식수 변동\n\n- 주식 증여 및 수증에 따른 보유주식수 변동\n- 수증에 따른 특별관계자((주)스피어홀딩스) 추가 \n- 담보계약 체결에 따른 변경보고 · 세력 매집단가(44,737) 대비 현재가(27,050)가 -39.5% 할인 구간 [VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(44,438주, 2026-01-12~2026-12-18, 보고서 6건)] · 직전 보고 대비 보유주식수(+1,865주) 및 지분율(-0.47%p) 감소",
+      "score": 9
+    },
+    "status": "CONFIRMED",
+    "source_name": "DART_5PCT",
+    "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000665",
+    "est_avg_price": 44737,
+    "current_price": 27050.0,
+    "price_gap_pct": -39.5,
+    "price_source": "VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(44,438주, 2026-01-12~2026-12-18, 보고서 6건)",
+    "disclosure_close": 27050.0,
+    "disclosure_close_date": "2026-12-24",
+    "price_gap_pit_pct": -39.5,
+    "hold_stock_rt": 33.03,
+    "stk_rt_var": -0.47,
+    "stk_cnt_var": "+1,865",
+    "first_entry_dt": "2025-03-11",
+    "reporter": "최광수",
+    "backtest": {
+      "latest": {
+        "baseDate": "2026-12-28",
+        "elapsedDays": 0,
+        "availTradingDays": 0,
+        "cumReturn": 0,
+        "d5": null,
+        "d20": null,
+        "d20Date": null,
+        "d60": null,
+        "maxRunup": null
+      },
+      "firstEntry": {
+        "baseDate": "2025-03-11",
+        "marketBaseDate": "2025-03-11",
+        "elapsedDays": 657,
+        "availTradingDays": 439,
+        "basePrice": 7300.0,
+        "cumReturn": 270.5,
+        "d5": 12.3,
+        "d20": -15.6,
+        "d20Date": "2025-04-08",
+        "d60": 30.0,
+        "maxRunup": 55.6,
+        "mdd": -18.2,
+        "isSameAsLatest": false
+      }
+    }
+  },
+  {
     "event_id": "KR_DART_5PCT_20261224000661",
     "d_day": -4,
     "country": "KR",
@@ -887,13 +1009,13 @@
     "status": "CONFIRMED",
     "source_name": "DART_5PCT",
     "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000574",
-    "est_avg_price": 4475,
+    "est_avg_price": 4338,
     "current_price": 4475.0,
-    "price_gap_pct": 0.0,
-    "price_source": "VWAP_ESTIMATE: DISCLOSED_CHAINED: 5% 진입 이후 누적 이동평균(1,497,227주, 2026-06-15~2026-12-24, 보고서 6건)",
+    "price_gap_pct": 3.2,
+    "price_source": "VWAP_ESTIMATE: 2026-12-14~2026-12-24 매집기간 일봉 VWAP",
     "disclosure_close": 4475.0,
     "disclosure_close_date": "2026-12-24",
-    "price_gap_pit_pct": 0.0,
+    "price_gap_pit_pct": 3.2,
     "hold_stock_rt": 44.33,
     "stk_rt_var": 0.28,
     "stk_cnt_var": "+173,500",

@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-28T01:30:12.347415+09:00",
-  "total_events": 2340,
-  "kr_events": 2053,
+  "generated_at": "2026-12-28T10:11:50.947039+09:00",
+  "total_events": 2367,
+  "kr_events": 2080,
   "us_events": 287,
   "historical_seed_events": 11,
   "official_historical_events": 48,
-  "events_with_d5": 1886,
-  "events_with_market_data": 1957,
-  "news_candidates": 13340,
-  "news_visible": 1914,
+  "events_with_d5": 1907,
+  "events_with_market_data": 1984,
+  "news_candidates": 13467,
+  "news_visible": 1941,
   "version": "1.0.0",
   "collector_status": {},
   "setup": {
-    "events": 7738,
-    "with_runup": 7738,
-    "pulled_back": 2468,
-    "low_liquidity": 94,
+    "events": 7782,
+    "with_runup": 7782,
+    "pulled_back": 2482,
+    "low_liquidity": 96,
     "by_source": {
       "event_window": 3856,
-      "market_snapshot": 3882
+      "market_snapshot": 3926
     }
   },
   "buyback": {
@@ -32,27 +32,27 @@
   "radar": {
     "KR": {
       "five_pct": {
-        "total": 1640,
+        "total": 1641,
         "high_impact": 115,
-        "watch": 662,
+        "watch": 663,
         "exit": 178,
         "noise": 685,
-        "with_avg_price": 1640
+        "with_avg_price": 1641
       },
       "schedule": {
-        "total": 381,
-        "actionable": 181,
+        "total": 382,
+        "actionable": 182,
         "by_catalyst": {
-          "M_AND_A": 200,
-          "CLINICAL_RESULT": 60,
+          "M_AND_A": 199,
+          "CLINICAL_RESULT": 62,
           "COURT_RULING": 38,
-          "APPROVAL": 23,
+          "APPROVAL": 22,
           "TENDER": 13,
           "CAPEX": 12,
           "CONTROL_DISPUTE": 9,
           "PRODUCT_LAUNCH": 8,
           "CLINICAL_MILESTONE": 6,
-          "CONTRACT": 3,
+          "CONTRACT": 4,
           "ENTERTAINMENT": 3,
           "ELECTION": 2,
           "IPO_LISTING": 2,
@@ -61,8 +61,8 @@
       },
       "overlap": 57,
       "plan": {
-        "gated_rows": 777,
-        "tickers": 512,
+        "gated_rows": 778,
+        "tickers": 513,
         "computed": 450,
         "with_entries": 450,
         "actions": {
@@ -71,12 +71,12 @@
           "BUY_NOW": 25
         },
         "skipped": {
-          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 231,
+          "기준 목표 2근거 중첩 실패 — 행동가격 산출 불가": 232,
           "기준 목표가 평단 대비 여력 없음 — 행동가격 산출 불가": 45,
           "가격 이력 부족(30봉 미만)": 30,
           "진 지지 레벨 없음(현재가 아래 근거 부족)": 21
         },
-        "avg_entry_score": 62.8
+        "avg_entry_score": 59.8
       },
       "buyback": {
         "events": 0,
