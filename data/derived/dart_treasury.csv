@@ -1,4 +1,21 @@
 rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_url
+20261229000744,2026-12-29,00265324,CJ ENM,035760,DISPOSAL,[기재정정]주요사항보고서(자기주식처분결정),CJ ENM,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000744
+20261229000726,2026-12-29,01327746,보로노이,310210,DISPOSAL,[기재정정]주요사항보고서(자기주식처분결정),보로노이,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000726
+20261229000719,2026-12-29,00606886,엔지켐생명과학,183490,DISPOSAL,[기재정정]주요사항보고서(자기주식처분결정),엔지켐생명과학,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000719
+20261229000684,2026-12-29,00579999,고영,098460,DISPOSAL,자기주식처분결과보고서,고영,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000684
+20261229000677,2026-12-29,00120924,매일홀딩스,005990,DISPOSAL,자기주식처분결과보고서,매일홀딩스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000677
+20261229000664,2026-12-29,00602279,그린플러스,186230,ACQUISITION,자기주식취득결과보고서,그린플러스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000664
+20261229000615,2026-12-29,01234507,매일유업,267980,DISPOSAL,자기주식처분결과보고서,매일유업,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000615
+20261229000587,2026-12-29,00231707,비트컴퓨터,032850,ACQUISITION,자기주식취득결과보고서,비트컴퓨터,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000587
+20261229000583,2026-12-29,00540863,GST,083450,DISPOSAL,주요사항보고서(자기주식처분결정),GST,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000583
+20261229000581,2026-12-29,00160843,DB하이텍,000990,DISPOSAL,[기재정정]자기주식처분결과보고서,DB하이텍,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000581
+20261229000558,2026-12-29,00129509,한익스프레스,014130,DISPOSAL,자기주식처분결과보고서,한익스프레스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000558
+20261229000555,2026-12-29,01234507,매일유업,267980,DISPOSAL,[기재정정]자기주식처분결과보고서,매일유업,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000555
+20261229000494,2026-12-29,00878915,iM금융지주,139130,ACQUISITION,주요사항보고서(자기주식취득결정),iM금융지주,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000494
+20261229000409,2026-12-29,00167192,넥센,005720,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),넥센,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000409
+20261229000305,2026-12-29,01703849,노머스,473980,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),노머스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000305
+20261229000284,2026-12-29,00238199,로지시스,067730,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),로지시스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000284
+20261229000249,2026-12-29,00360674,코위버,056360,DISPOSAL,주요사항보고서(자기주식처분결정),코위버,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000249
 20261229000186,2026-12-29,01283974,삐아,451250,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),삐아,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000186
 20261229000080,2026-12-29,00223434,에프에스티,036810,DISPOSAL,자기주식처분결과보고서,에프에스티,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000080
 20261229000073,2026-12-29,00185222,크린앤사이언스,045520,ACQUISITION,자기주식취득결과보고서,크린앤사이언스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000073
