@@ -3948,7 +3948,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20241106000265,2024-11-06,00127255,삼영,003720,ACQUISITION,주요사항보고서(자기주식취득결정),삼영,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241106000265
 20241106000253,2024-11-06,00162586,한올바이오파마,009420,DISPOSAL,자기주식처분결과보고서,한올바이오파마,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241106000253
 20241106000250,2024-11-06,00876908,모트렉스,118990,DISPOSAL,자기주식처분결과보고서,모트렉스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241106000250
-20241106000220,2024-11-06,00532855,한국유니온제약,080720,ACQUISITION,[기재정정]자기주식취득결과보고서,한국유니온제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241106000220
+20241106000220,2024-11-06,00532855,부광유니파마,080720,ACQUISITION,[기재정정]자기주식취득결과보고서,부광유니파마,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241106000220
 20241106000189,2024-11-06,00888347,휴젤,145020,DISPOSAL,주요사항보고서(자기주식처분결정),휴젤,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241106000189
 20241106000167,2024-11-06,00446901,코칩,126730,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),코칩,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241106000167
 20241106000118,2024-11-06,00366845,탑엔지니어링,065130,ACQUISITION,주요사항보고서(자기주식취득결정),탑엔지니어링,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241106000118
@@ -4352,7 +4352,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20240814003609,2024-08-14,00296290,키움증권,039490,ACQUISITION,주요사항보고서(자기주식취득결정),키움증권,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814003609
 20240814003435,2024-08-14,00193328,수산인더스트리,126720,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),수산인더스트리,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814003435
 20240814003161,2024-08-14,00219848,서희건설,035890,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),서희건설,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814003161
-20240814001869,2024-08-14,00532855,한국유니온제약,080720,ACQUISITION,자기주식취득결과보고서,한국유니온제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814001869
+20240814001869,2024-08-14,00532855,부광유니파마,080720,ACQUISITION,자기주식취득결과보고서,부광유니파마,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814001869
 20240814001265,2024-08-14,00990165,아세아시멘트,183190,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),아세아시멘트,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814001265
 20240814001210,2024-08-14,01046708,바디텍메드,206640,DISPOSAL,자기주식처분결과보고서,바디텍메드,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814001210
 20240814000984,2024-08-14,00360674,코위버,056360,ACQUISITION,주요사항보고서(자기주식취득결정),코위버,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240814000984
@@ -7268,7 +7268,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20220823000130,2022-08-23,01068737,에이치피오,357230,ACQUISITION,자기주식취득결과보고서,에이치피오,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220823000130
 20220823000124,2022-08-23,00295547,디지아이,043360,DISPOSAL,주요사항보고서(자기주식처분결정),디지아이,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220823000124
 20220823000079,2022-08-23,00155276,포스코퓨처엠,003670,DISPOSAL,주요사항보고서(자기주식처분결정),포스코퓨처엠,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220823000079
-20220823000046,2022-08-23,00532855,한국유니온제약,080720,ACQUISITION,자기주식취득결과보고서,한국유니온제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220823000046
+20220823000046,2022-08-23,00532855,부광유니파마,080720,ACQUISITION,자기주식취득결과보고서,부광유니파마,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220823000046
 20220822000501,2022-08-22,00416414,넥스턴앤롤코리아,089140,DISPOSAL,[기재정정]주요사항보고서(자기주식처분결정),넥스턴앤롤코리아,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220822000501
 20220822000482,2022-08-22,00416414,넥스턴앤롤코리아,089140,DISPOSAL,[기재정정]주요사항보고서(자기주식처분결정),넥스턴앤롤코리아,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220822000482
 20220822000396,2022-08-22,00297448,플래스크,041590,DISPOSAL,주요사항보고서(자기주식처분결정),플래스크,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220822000396
@@ -7576,7 +7576,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20220622000142,2022-06-22,00173795,신흥,004080,ACQUISITION,자기주식취득결과보고서,신흥,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220622000142
 20220622000061,2022-06-22,00144012,원풍,008370,ACQUISITION,주요사항보고서(자기주식취득결정),원풍,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220622000061
 20220621000450,2022-06-21,01049167,롤링스톤,214610,DISPOSAL,주요사항보고서(자기주식처분결정),롤링스톤,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220621000450
-20220621000410,2022-06-21,00532855,한국유니온제약,080720,ACQUISITION,주요사항보고서(자기주식취득결정),한국유니온제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220621000410
+20220621000410,2022-06-21,00532855,부광유니파마,080720,ACQUISITION,주요사항보고서(자기주식취득결정),부광유니파마,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220621000410
 20220621000311,2022-06-21,00138701,아세아,002030,TRUST_ACQUISITION,[기재정정]주요사항보고서(자기주식취득신탁계약체결결정),아세아,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220621000311
 20220621000281,2022-06-21,00138260,SIMPAC,009160,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),SIMPAC,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220621000281
 20220621000247,2022-06-21,00138701,아세아,002030,TRUST_ACQUISITION,[연장결정]주요사항보고서(자기주식취득신탁계약체결결정),아세아,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220621000247
@@ -7917,7 +7917,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20220114000456,2022-01-14,01144028,씨티케이,260930,DISPOSAL,[기재정정]주요사항보고서(자기주식처분결정),씨티케이,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220114000456
 20220114000403,2022-01-14,01144028,씨티케이,260930,DISPOSAL,주요사항보고서(자기주식처분결정),씨티케이,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220114000403
 20220114000298,2022-01-14,01182550,EDGC,245620,DISPOSAL,주요사항보고서(자기주식처분결정),EDGC,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220114000298
-20220114000131,2022-01-14,00532855,한국유니온제약,080720,ACQUISITION,자기주식취득결과보고서,한국유니온제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220114000131
+20220114000131,2022-01-14,00532855,부광유니파마,080720,ACQUISITION,자기주식취득결과보고서,부광유니파마,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220114000131
 20220113000266,2022-01-13,01327092,라닉스,317120,ACQUISITION,자기주식취득결과보고서,라닉스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220113000266
 20220112000491,2022-01-13,01046708,바디텍메드,206640,DISPOSAL,자기주식처분결과보고서,바디텍메드,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220112000491
 20220112000340,2022-01-12,00131850,SK증권,001510,ACQUISITION,자기주식취득결과보고서,SK증권,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220112000340
@@ -8356,7 +8356,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20211014000119,2021-10-14,00367385,효성오앤비,097870,ACQUISITION,주요사항보고서(자기주식취득결정),효성오앤비,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211014000119
 20211014000113,2021-10-14,01259056,애닉,299910,DISPOSAL,자기주식처분결과보고서,애닉,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211014000113
 20211014000051,2021-10-14,00114686,동구바이오제약,006620,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),동구바이오제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211014000051
-20211014000045,2021-10-14,00532855,한국유니온제약,080720,ACQUISITION,[기재정정]주요사항보고서(자기주식취득결정),한국유니온제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211014000045
+20211014000045,2021-10-14,00532855,부광유니파마,080720,ACQUISITION,[기재정정]주요사항보고서(자기주식취득결정),부광유니파마,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211014000045
 20211014000012,2021-10-14,00103015,고려제약,014570,ACQUISITION,자기주식취득결과보고서,고려제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211014000012
 20211013000443,2021-10-13,00131850,SK증권,001510,ACQUISITION,주요사항보고서(자기주식취득결정),SK증권,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211013000443
 20211013000398,2021-10-13,00166315,화신,010690,DISPOSAL,주요사항보고서(자기주식처분결정),화신,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211013000398
@@ -8368,7 +8368,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20211013000152,2021-10-13,00323868,웹케시,053580,TRUST_ACQUISITION,[기재정정]주요사항보고서(자기주식취득신탁계약체결결정),웹케시,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211013000152
 20211013000137,2021-10-13,01078178,RFHIC,218410,ACQUISITION,자기주식취득결과보고서,RFHIC,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211013000137
 20211013000067,2021-10-13,01290381,피엔케이피부임상연구센타,347740,DISPOSAL,자기주식처분결과보고서,피엔케이피부임상연구센타,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211013000067
-20211013000064,2021-10-13,00532855,한국유니온제약,080720,ACQUISITION,주요사항보고서(자기주식취득결정),한국유니온제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211013000064
+20211013000064,2021-10-13,00532855,부광유니파마,080720,ACQUISITION,주요사항보고서(자기주식취득결정),부광유니파마,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211013000064
 20211013000038,2021-10-13,00323868,웹케시,053580,TRUST_ACQUISITION,주요사항보고서(자기주식취득신탁계약체결결정),웹케시,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211013000038
 20211012000506,2021-10-12,00159023,SK텔레콤,017670,DISPOSAL,주요사항보고서(자기주식처분결정),SK텔레콤,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211012000506
 20211012000416,2021-10-12,00540340,코리아센터,290510,DISPOSAL,자기주식처분결과보고서,코리아센터,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211012000416
@@ -8838,7 +8838,7 @@ rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_u
 20210611000265,2021-06-11,00208444,피에스케이홀딩스,031980,DISPOSAL,자기주식처분결과보고서,피에스케이홀딩스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20210611000265
 20210611000261,2021-06-11,01365825,피에스케이,319660,DISPOSAL,자기주식처분결과보고서,피에스케이,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20210611000261
 20210611000218,2021-06-11,00133991,세아특수강,019440,TRUST_ACQUISITION,[연장결정]주요사항보고서(자기주식취득신탁계약체결결정),세아특수강,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20210611000218
-20210611000112,2021-06-11,00532855,한국유니온제약,080720,ACQUISITION,자기주식취득결과보고서,한국유니온제약,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20210611000112
+20210611000112,2021-06-11,00532855,부광유니파마,080720,ACQUISITION,자기주식취득결과보고서,부광유니파마,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20210611000112
 20210610000287,2021-06-10,00268118,코맥스,036690,DISPOSAL,주요사항보고서(자기주식처분결정),코맥스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20210610000287
 20210610000192,2021-06-10,00134510,SJG세종,033530,TRUST_ACQUISITION,[연장결정]주요사항보고서(자기주식취득신탁계약체결결정),SJG세종,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20210610000192
 20210610000004,2021-06-10,00159023,SK텔레콤,017670,DISPOSAL,주요사항보고서(자기주식처분결정),SK텔레콤,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20210610000004
