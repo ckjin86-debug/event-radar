@@ -1,4 +1,13 @@
 rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_url
+20261230000914,2026-12-30,00833064,엠플러스,259630,DISPOSAL,자기주식처분결과보고서,엠플러스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000914
+20261230000913,2026-12-30,00110893,대신증권,003540,DISPOSAL,자기주식처분결과보고서,대신증권,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000913
+20261230000772,2026-12-30,00299002,HL홀딩스,060980,TRUST_TERMINATION,주요사항보고서(자기주식취득신탁계약해지결정),HL홀딩스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000772
+20261230000743,2026-12-30,00360674,코위버,056360,DISPOSAL,자기주식처분결과보고서,코위버,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000743
+20261230000740,2026-12-30,00161383,한미반도체,042700,DISPOSAL,주요사항보고서(자기주식처분결정),한미반도체,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000740
+20261230000730,2026-12-30,00155319,POSCO홀딩스,005490,ACQUISITION,자기주식취득결과보고서,POSCO홀딩스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000730
+20261230000724,2026-12-30,00606886,엔지켐생명과학,183490,DISPOSAL,[기재정정]자기주식처분결과보고서,엔지켐생명과학,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000724
+20261230000696,2026-12-30,00113410,CJ대한통운,000120,DISPOSAL,자기주식처분결과보고서,CJ대한통운,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000696
+20261230000598,2026-12-30,00125646,삼목에스폼,018310,DISPOSAL,자기주식처분결과보고서,삼목에스폼,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000598
 20261230000081,2026-12-30,01010110,더블유게임즈,192080,DISPOSAL,주요사항보고서(자기주식처분결정),더블유게임즈,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000081
 20261229000744,2026-12-29,00265324,CJ ENM,035760,DISPOSAL,[기재정정]주요사항보고서(자기주식처분결정),CJ ENM,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000744
 20261229000726,2026-12-29,01327746,보로노이,310210,DISPOSAL,[기재정정]주요사항보고서(자기주식처분결정),보로노이,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000726
