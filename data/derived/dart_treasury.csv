@@ -1,4 +1,8 @@
 rcept_no,rcept_dt,corp_code,corp_name,stock_code,action,report_nm,filer,source_url
+20261231000533,2026-12-31,00567222,우림피티에스,101170,DISPOSAL,주요사항보고서(자기주식처분결정),우림피티에스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000533
+20261231000528,2026-12-31,00567222,우림피티에스,101170,DISPOSAL,주요사항보고서(자기주식처분결정),우림피티에스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000528
+20261231000366,2026-12-31,00302926,현대로템,064350,DISPOSAL,자기주식처분결과보고서,현대로템,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000366
+20261231000364,2026-12-31,00264635,에스넷,038680,DISPOSAL,자기주식처분결과보고서,에스넷,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000364
 20261231000001,2026-12-31,01259232,노바텍,285490,DISPOSAL,주요사항보고서(자기주식처분결정),노바텍,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000001
 20261230000914,2026-12-30,00833064,엠플러스,259630,DISPOSAL,자기주식처분결과보고서,엠플러스,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000914
 20261230000913,2026-12-30,00110893,대신증권,003540,DISPOSAL,자기주식처분결과보고서,대신증권,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000913
