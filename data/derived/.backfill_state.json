@@ -9,18 +9,18 @@
  },
  "docs": {
   "pending_before": 23644,
-  "parsed": 0,
-  "no_table": 0,
-  "failed": 1200,
+  "parsed": 113,
+  "no_table": 19,
+  "failed": 1068,
   "skipped_budget": 22444,
-  "market_buy": 0
+  "market_buy": 40
  },
  "last_run": {
-  "at": "2027-01-01T02:49:53",
+  "at": "2027-01-01T17:35:32",
   "stages": [
    "list",
    "docs"
   ],
-  "elapsed_sec": 2987.1
+  "elapsed_sec": 1605.4
  }
 }

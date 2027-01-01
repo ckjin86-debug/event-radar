@@ -1,24 +1,24 @@
 {
-  "generated_at": "2027-01-01T11:30:19.025457+09:00",
-  "total_events": 1553,
-  "kr_events": 1265,
+  "generated_at": "2027-01-02T02:35:33.986536+09:00",
+  "total_events": 1535,
+  "kr_events": 1247,
   "us_events": 288,
   "historical_seed_events": 11,
   "official_historical_events": 48,
-  "events_with_d5": 1258,
-  "events_with_market_data": 1230,
-  "news_candidates": 14694,
-  "news_visible": 1120,
+  "events_with_d5": 1241,
+  "events_with_market_data": 1215,
+  "news_candidates": 14756,
+  "news_visible": 1102,
   "version": "1.0.0",
   "collector_status": {},
   "setup": {
-    "events": 8500,
-    "with_runup": 8500,
-    "pulled_back": 2117,
-    "low_liquidity": 89,
+    "events": 8503,
+    "with_runup": 8503,
+    "pulled_back": 2113,
+    "low_liquidity": 88,
     "by_source": {
       "event_window": 4357,
-      "market_snapshot": 4143
+      "market_snapshot": 4146
     }
   },
   "buyback": {
@@ -40,26 +40,26 @@
         "with_avg_price": 1837
       },
       "schedule": {
-        "total": 376,
-        "actionable": 176,
+        "total": 366,
+        "actionable": 166,
         "by_catalyst": {
-          "M_AND_A": 186,
-          "CLINICAL_RESULT": 54,
+          "M_AND_A": 178,
+          "CLINICAL_RESULT": 52,
           "COURT_RULING": 43,
-          "APPROVAL": 26,
+          "APPROVAL": 28,
           "TENDER": 20,
-          "CAPEX": 13,
-          "CONTROL_DISPUTE": 10,
-          "PRODUCT_LAUNCH": 8,
+          "CAPEX": 11,
+          "CONTROL_DISPUTE": 11,
+          "PRODUCT_LAUNCH": 7,
           "CLINICAL_MILESTONE": 6,
-          "ENTERTAINMENT": 4,
-          "POLICY": 2,
+          "ENTERTAINMENT": 5,
           "CONTRACT": 2,
           "ELECTION": 1,
+          "POLICY": 1,
           "IPO_LISTING": 1
         }
       },
-      "overlap": 42,
+      "overlap": 38,
       "plan": {
         "gated_rows": 854,
         "tickers": 540,
@@ -85,11 +85,11 @@
     },
     "US": {
       "five_pct": {
-        "total": 796,
+        "total": 797,
         "high_impact": 0,
         "watch": 28,
         "exit": 141,
-        "noise": 627,
+        "noise": 628,
         "with_avg_price": 722
       },
       "schedule": {
