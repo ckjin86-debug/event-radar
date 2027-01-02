@@ -6390,7 +6390,7 @@
     "avg_turnover_20d": 1453143068.04,
     "median_turnover_20d": 1372446894.87,
     "ma20_gap": 0.005754,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "AMGN": {
@@ -6403,7 +6403,7 @@
     "avg_turnover_20d": 1167470744.78,
     "median_turnover_20d": 929912922.45,
     "ma20_gap": -0.008425,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "AZN": {
@@ -6416,7 +6416,7 @@
     "avg_turnover_20d": 326451676.7,
     "median_turnover_20d": 313516706.64,
     "ma20_gap": -0.025524,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "BAC": {
@@ -6429,7 +6429,7 @@
     "avg_turnover_20d": 1925013805.18,
     "median_turnover_20d": 1921323384.52,
     "ma20_gap": 0.004711,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "BIIB": {
@@ -6442,7 +6442,7 @@
     "avg_turnover_20d": 448888808.28,
     "median_turnover_20d": 351962520.17,
     "ma20_gap": 0.006238,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "BLK": {
@@ -6455,7 +6455,7 @@
     "avg_turnover_20d": 781673984.88,
     "median_turnover_20d": 684498591.77,
     "ma20_gap": -0.009468,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "BMY": {
@@ -6468,7 +6468,7 @@
     "avg_turnover_20d": 835264697.63,
     "median_turnover_20d": 739075756.23,
     "ma20_gap": -0.034395,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "BNY": {
@@ -6481,7 +6481,7 @@
     "avg_turnover_20d": 383577970.5,
     "median_turnover_20d": 372305385.32,
     "ma20_gap": -0.015249,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "C": {
@@ -6494,7 +6494,7 @@
     "avg_turnover_20d": 1166823337.9,
     "median_turnover_20d": 1066443783.36,
     "ma20_gap": -0.00978,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "DAL": {
@@ -6507,7 +6507,7 @@
     "avg_turnover_20d": 452904097.64,
     "median_turnover_20d": 432347669.01,
     "ma20_gap": -0.005846,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "FAST": {
@@ -6520,7 +6520,7 @@
     "avg_turnover_20d": 305501427.48,
     "median_turnover_20d": 290064962.93,
     "ma20_gap": -0.026767,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "GILD": {
@@ -6533,7 +6533,7 @@
     "avg_turnover_20d": 1194211905.8,
     "median_turnover_20d": 1056893871.08,
     "ma20_gap": 0.000611,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "GS": {
@@ -6546,7 +6546,7 @@
     "avg_turnover_20d": 1503114301.09,
     "median_turnover_20d": 1537918975.96,
     "ma20_gap": -0.012969,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "HDB": {
@@ -6559,7 +6559,7 @@
     "avg_turnover_20d": 184857678.01,
     "median_turnover_20d": 183035626.04,
     "ma20_gap": -0.020959,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "IBN": {
@@ -6572,7 +6572,7 @@
     "avg_turnover_20d": 213412656.32,
     "median_turnover_20d": 175114171.38,
     "ma20_gap": -0.003264,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "INFY": {
@@ -6585,7 +6585,7 @@
     "avg_turnover_20d": 149675415.87,
     "median_turnover_20d": 160341108.92,
     "ma20_gap": -0.040142,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "JNJ": {
@@ -6598,7 +6598,7 @@
     "avg_turnover_20d": 1750202055.2,
     "median_turnover_20d": 1554035106.84,
     "ma20_gap": -0.007976,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "JPM": {
@@ -6611,7 +6611,7 @@
     "avg_turnover_20d": 2539809887.76,
     "median_turnover_20d": 2475369476.01,
     "ma20_gap": -0.004844,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "KMI": {
@@ -6624,7 +6624,7 @@
     "avg_turnover_20d": 389998110.74,
     "median_turnover_20d": 389596827.7,
     "ma20_gap": 0.018947,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "LLY": {
@@ -6637,7 +6637,7 @@
     "avg_turnover_20d": 3455467399.21,
     "median_turnover_20d": 3601994057.65,
     "ma20_gap": -0.023744,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "MMM": {
@@ -6650,7 +6650,7 @@
     "avg_turnover_20d": 479370149.11,
     "median_turnover_20d": 465170022.8,
     "ma20_gap": -0.004738,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "MRK": {
@@ -6663,7 +6663,7 @@
     "avg_turnover_20d": 1362539918.25,
     "median_turnover_20d": 1317419971.65,
     "ma20_gap": -0.00823,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "MS": {
@@ -6676,7 +6676,7 @@
     "avg_turnover_20d": 983119678.25,
     "median_turnover_20d": 1003365295.92,
     "ma20_gap": -0.016154,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "NFLX": {
@@ -6689,7 +6689,7 @@
     "avg_turnover_20d": 2402530473.95,
     "median_turnover_20d": 2211530122.35,
     "ma20_gap": 0.016576,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "NVDA": {
@@ -6702,7 +6702,7 @@
     "avg_turnover_20d": 33080301262.05,
     "median_turnover_20d": 33838762314.99,
     "ma20_gap": 0.001251,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "NVO": {
@@ -6715,7 +6715,7 @@
     "avg_turnover_20d": 403500813.09,
     "median_turnover_20d": 412375115.11,
     "ma20_gap": -0.008875,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "NVS": {
@@ -6728,7 +6728,7 @@
     "avg_turnover_20d": 209935253.62,
     "median_turnover_20d": 213351749.85,
     "ma20_gap": -0.012821,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "PFE": {
@@ -6741,7 +6741,7 @@
     "avg_turnover_20d": 1012224254.69,
     "median_turnover_20d": 873839304.11,
     "ma20_gap": -0.026915,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "PLD": {
@@ -6754,7 +6754,7 @@
     "avg_turnover_20d": 480073722.35,
     "median_turnover_20d": 401512035.93,
     "ma20_gap": -0.002416,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "PNC": {
@@ -6767,7 +6767,7 @@
     "avg_turnover_20d": 460031262.7,
     "median_turnover_20d": 411646453.45,
     "ma20_gap": -0.010529,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "REGN": {
@@ -6780,7 +6780,7 @@
     "avg_turnover_20d": 769889094.49,
     "median_turnover_20d": 708569403.68,
     "ma20_gap": -0.006725,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "SCHW": {
@@ -6793,7 +6793,7 @@
     "avg_turnover_20d": 879347408.3,
     "median_turnover_20d": 879233722.85,
     "ma20_gap": -0.003747,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "SLB": {
@@ -6806,7 +6806,7 @@
     "avg_turnover_20d": 462450365.09,
     "median_turnover_20d": 430148991.74,
     "ma20_gap": 0.012853,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "SNY": {
@@ -6819,7 +6819,7 @@
     "avg_turnover_20d": 142241402.2,
     "median_turnover_20d": 130596569.45,
     "ma20_gap": 0.001732,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "SPCX": {
@@ -6832,7 +6832,7 @@
     "avg_turnover_20d": 16329646160.28,
     "median_turnover_20d": 13707220925.0,
     "ma20_gap": 0.039739,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "TEL": {
@@ -6845,7 +6845,7 @@
     "avg_turnover_20d": 342889691.84,
     "median_turnover_20d": 310956039.48,
     "ma20_gap": -0.005195,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "TFC": {
@@ -6858,7 +6858,7 @@
     "avg_turnover_20d": 358241461.11,
     "median_turnover_20d": 334548266.74,
     "ma20_gap": -0.026392,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "TRV": {
@@ -6871,7 +6871,7 @@
     "avg_turnover_20d": 567079688.76,
     "median_turnover_20d": 559722148.69,
     "ma20_gap": -0.011437,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "TSM": {
@@ -6884,7 +6884,7 @@
     "avg_turnover_20d": 4067690545.1,
     "median_turnover_20d": 3733001294.63,
     "ma20_gap": -0.012038,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "USB": {
@@ -6897,7 +6897,7 @@
     "avg_turnover_20d": 447951715.45,
     "median_turnover_20d": 431368531.1,
     "ma20_gap": -0.022215,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "VRTX": {
@@ -6910,7 +6910,7 @@
     "avg_turnover_20d": 586015723.15,
     "median_turnover_20d": 530287846.07,
     "ma20_gap": -0.026866,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "WFC": {
@@ -6923,7 +6923,7 @@
     "avg_turnover_20d": 1023241406.95,
     "median_turnover_20d": 941659569.97,
     "ma20_gap": 0.000301,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "XBI": {
@@ -6936,7 +6936,7 @@
     "avg_turnover_20d": 1098677611.4,
     "median_turnover_20d": 1108500477.73,
     "ma20_gap": -0.035016,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   },
   "^GSPC": {
@@ -6944,12 +6944,12 @@
     "price": 7265.6099,
     "return_20d": -0.018328,
     "return_5d": -0.015292,
-    "volume_ratio_20d": 0.413,
-    "turnover_ratio_5_60": 0.59,
-    "avg_turnover_20d": 36309326867050.77,
+    "volume_ratio_20d": 0.834,
+    "turnover_ratio_5_60": 0.66,
+    "avg_turnover_20d": 37101299775697.52,
     "median_turnover_20d": 37612287588066.41,
     "ma20_gap": 0.00361,
-    "sessions": 71,
+    "sessions": 70,
     "source": "Yahoo Finance"
   }
 }

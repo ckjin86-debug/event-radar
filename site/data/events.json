@@ -493,7 +493,7 @@
         "avg_turnover_20d": 326451676.7,
         "median_turnover_20d": 313516706.64,
         "ma20_gap": -0.025524,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "AZN"
       },
@@ -1694,6 +1694,107 @@
     "source_url": "https://sports.hankooki.com/news/articleView.html?idxno=6946153"
   },
   {
+    "event_id": "KR_NEWS_FUTURE_4fd97d29b50edbcf485a73054584522773708801",
+    "d_day": 2,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "097950",
+    "primary_ticker": "097950",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "097950",
+        "company_name": "CJ제일제당",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: CJ제일제당",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.yna.co.kr/view/AKR20261231122700008?input=1195m",
+        "relation_known_date": "2027-01-02",
+        "ingest_mode": "AUTO",
+        "from_entity": "CJ제일제당"
+      }
+    ],
+    "company": "CJ제일제당",
+    "event_type": "TENDER",
+    "event_name": "새해 첫주 크레딧 493억 발행…CJ제일제당 등 수요예측도 줄줄이",
+    "event_date": "2027-01-04",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2027-01-04",
+    "window_end": "2027-01-04",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 80,
+    "insight": {
+      "score": 80,
+      "tier": "FOCUS",
+      "label": "근거 충실",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 19,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 20,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 10,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 날짜 확정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 32건"
+      ],
+      "missing": [],
+      "history_confidence": "SUPPORTED",
+      "market": {
+        "as_of": "2026-12-30",
+        "price": 189800.0,
+        "return_20d": 0.020979,
+        "return_5d": 0.034896,
+        "volume_ratio_20d": 1.123,
+        "turnover_ratio_5_60": 0.64,
+        "avg_turnover_20d": 7515198525.0,
+        "median_turnover_20d": 6996889650.0,
+        "ma20_gap": 0.015082,
+        "sessions": 66,
+        "source": "Yahoo Finance",
+        "ticker": "097950"
+      },
+      "coverage": {
+        "eligible_events": 40,
+        "priced_events": 35,
+        "complete_events": 32,
+        "security_samples": 32,
+        "not_calculated_events": 5,
+        "completion_percent": 80
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.yna.co.kr/view/AKR20261231122700008?input=1195m"
+  },
+  {
     "event_id": "KR_NEWS_FUTURE_bdc6c3b11f6b51cb44c51d6cfd4ce050bb00bba2",
     "d_day": 3,
     "d_day_far_future": false,
@@ -2506,7 +2607,7 @@
         "avg_turnover_20d": 326451676.7,
         "median_turnover_20d": 313516706.64,
         "ma20_gap": -0.025524,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "AZN"
       },
@@ -3461,7 +3562,7 @@
         "avg_turnover_20d": 142241402.2,
         "median_turnover_20d": 130596569.45,
         "ma20_gap": 0.001732,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "SNY"
       },
@@ -3968,12 +4069,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -4076,7 +4177,7 @@
         "avg_turnover_20d": 326451676.7,
         "median_turnover_20d": 313516706.64,
         "ma20_gap": -0.025524,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "AZN"
       },
@@ -5425,7 +5526,7 @@
         "avg_turnover_20d": 1098677611.4,
         "median_turnover_20d": 1108500477.73,
         "ma20_gap": -0.035016,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "XBI"
       },
@@ -5528,7 +5629,7 @@
         "avg_turnover_20d": 326451676.7,
         "median_turnover_20d": 313516706.64,
         "ma20_gap": -0.025524,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "AZN"
       },
@@ -5631,7 +5732,7 @@
         "avg_turnover_20d": 326451676.7,
         "median_turnover_20d": 313516706.64,
         "ma20_gap": -0.025524,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "AZN"
       },
@@ -6705,7 +6806,7 @@
         "avg_turnover_20d": 1362539918.25,
         "median_turnover_20d": 1317419971.65,
         "ma20_gap": -0.00823,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "MRK"
       },
@@ -6806,7 +6907,7 @@
         "avg_turnover_20d": 383577970.5,
         "median_turnover_20d": 372305385.32,
         "ma20_gap": -0.015249,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "BNY"
       },
@@ -6907,7 +7008,7 @@
         "avg_turnover_20d": 452904097.64,
         "median_turnover_20d": 432347669.01,
         "ma20_gap": -0.005846,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "DAL"
       },
@@ -7100,7 +7201,7 @@
         "avg_turnover_20d": 149675415.87,
         "median_turnover_20d": 160341108.92,
         "ma20_gap": -0.040142,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "INFY"
       },
@@ -7199,12 +7300,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -7421,7 +7522,7 @@
         "avg_turnover_20d": 1166823337.9,
         "median_turnover_20d": 1066443783.36,
         "ma20_gap": -0.00978,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "C"
       },
@@ -7522,7 +7623,7 @@
         "avg_turnover_20d": 2539809887.76,
         "median_turnover_20d": 2475369476.01,
         "ma20_gap": -0.004844,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "JPM"
       },
@@ -7623,7 +7724,7 @@
         "avg_turnover_20d": 1023241406.95,
         "median_turnover_20d": 941659569.97,
         "ma20_gap": 0.000301,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "WFC"
       },
@@ -7722,12 +7823,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -8250,7 +8351,7 @@
         "avg_turnover_20d": 1362539918.25,
         "median_turnover_20d": 1317419971.65,
         "ma20_gap": -0.00823,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "MRK"
       },
@@ -8353,7 +8454,7 @@
         "avg_turnover_20d": 769889094.49,
         "median_turnover_20d": 708569403.68,
         "ma20_gap": -0.006725,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "REGN"
       },
@@ -8454,7 +8555,7 @@
         "avg_turnover_20d": 1925013805.18,
         "median_turnover_20d": 1921323384.52,
         "ma20_gap": 0.004711,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "BAC"
       },
@@ -8555,7 +8656,7 @@
         "avg_turnover_20d": 184857678.01,
         "median_turnover_20d": 183035626.04,
         "ma20_gap": -0.020959,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "HDB"
       },
@@ -8656,7 +8757,7 @@
         "avg_turnover_20d": 213412656.32,
         "median_turnover_20d": 175114171.38,
         "ma20_gap": -0.003264,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "IBN"
       },
@@ -8757,7 +8858,7 @@
         "avg_turnover_20d": 460031262.7,
         "median_turnover_20d": 411646453.45,
         "ma20_gap": -0.010529,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "PNC"
       },
@@ -8858,7 +8959,7 @@
         "avg_turnover_20d": 447951715.45,
         "median_turnover_20d": 431368531.1,
         "ma20_gap": -0.022215,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "USB"
       },
@@ -9492,7 +9593,7 @@
         "avg_turnover_20d": 209935253.62,
         "median_turnover_20d": 213351749.85,
         "ma20_gap": -0.012821,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "NVS"
       },
@@ -9812,7 +9913,7 @@
         "avg_turnover_20d": 1012224254.69,
         "median_turnover_20d": 873839304.11,
         "ma20_gap": -0.026915,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "PFE"
       },
@@ -10474,7 +10575,7 @@
         "avg_turnover_20d": 305501427.48,
         "median_turnover_20d": 290064962.93,
         "ma20_gap": -0.026767,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "FAST"
       },
@@ -10575,7 +10676,7 @@
         "avg_turnover_20d": 479370149.11,
         "median_turnover_20d": 465170022.8,
         "ma20_gap": -0.004738,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "MMM"
       },
@@ -10676,7 +10777,7 @@
         "avg_turnover_20d": 2402530473.95,
         "median_turnover_20d": 2211530122.35,
         "ma20_gap": 0.016576,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "NFLX"
       },
@@ -10777,7 +10878,7 @@
         "avg_turnover_20d": 16329646160.28,
         "median_turnover_20d": 13707220925.0,
         "ma20_gap": 0.039739,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "SPCX"
       },
@@ -10981,7 +11082,7 @@
         "avg_turnover_20d": 1750202055.2,
         "median_turnover_20d": 1554035106.84,
         "ma20_gap": -0.007976,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "JNJ"
       },
@@ -11082,7 +11183,7 @@
         "avg_turnover_20d": 389998110.74,
         "median_turnover_20d": 389596827.7,
         "ma20_gap": 0.018947,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "KMI"
       },
@@ -11183,7 +11284,7 @@
         "avg_turnover_20d": 879347408.3,
         "median_turnover_20d": 879233722.85,
         "ma20_gap": -0.003747,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "SCHW"
       },
@@ -11284,7 +11385,7 @@
         "avg_turnover_20d": 342889691.84,
         "median_turnover_20d": 310956039.48,
         "ma20_gap": -0.005195,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "TEL"
       },
@@ -11385,7 +11486,7 @@
         "avg_turnover_20d": 358241461.11,
         "median_turnover_20d": 334548266.74,
         "ma20_gap": -0.026392,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "TFC"
       },
@@ -11486,7 +11587,7 @@
         "avg_turnover_20d": 567079688.76,
         "median_turnover_20d": 559722148.69,
         "ma20_gap": -0.011437,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "TRV"
       },
@@ -11589,7 +11690,7 @@
         "avg_turnover_20d": 142241402.2,
         "median_turnover_20d": 130596569.45,
         "ma20_gap": 0.001732,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "SNY"
       },
@@ -11923,7 +12024,7 @@
         "avg_turnover_20d": 1098677611.4,
         "median_turnover_20d": 1108500477.73,
         "ma20_gap": -0.035016,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "XBI"
       },
@@ -12026,7 +12127,7 @@
         "avg_turnover_20d": 1167470744.78,
         "median_turnover_20d": 929912922.45,
         "ma20_gap": -0.008425,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "AMGN"
       },
@@ -12129,7 +12230,7 @@
         "avg_turnover_20d": 1167470744.78,
         "median_turnover_20d": 929912922.45,
         "ma20_gap": -0.008425,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "AMGN"
       },
@@ -12230,7 +12331,7 @@
         "avg_turnover_20d": 781673984.88,
         "median_turnover_20d": 684498591.77,
         "ma20_gap": -0.009468,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "BLK"
       },
@@ -12331,7 +12432,7 @@
         "avg_turnover_20d": 1503114301.09,
         "median_turnover_20d": 1537918975.96,
         "ma20_gap": -0.012969,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "GS"
       },
@@ -12432,7 +12533,7 @@
         "avg_turnover_20d": 983119678.25,
         "median_turnover_20d": 1003365295.92,
         "ma20_gap": -0.016154,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "MS"
       },
@@ -12533,7 +12634,7 @@
         "avg_turnover_20d": 480073722.35,
         "median_turnover_20d": 401512035.93,
         "ma20_gap": -0.002416,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "PLD"
       },
@@ -12636,7 +12737,7 @@
         "avg_turnover_20d": 4067690545.1,
         "median_turnover_20d": 3733001294.63,
         "ma20_gap": -0.012038,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "TSM"
       },
@@ -12737,7 +12838,7 @@
         "avg_turnover_20d": 2402530473.95,
         "median_turnover_20d": 2211530122.35,
         "ma20_gap": 0.016576,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "NFLX"
       },
@@ -12838,7 +12939,7 @@
         "avg_turnover_20d": 567079688.76,
         "median_turnover_20d": 559722148.69,
         "ma20_gap": -0.011437,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "TRV"
       },
@@ -13132,7 +13233,7 @@
         "avg_turnover_20d": 462450365.09,
         "median_turnover_20d": 430148991.74,
         "ma20_gap": 0.012853,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "SLB"
       },
@@ -13540,7 +13641,7 @@
         "avg_turnover_20d": 403500813.09,
         "median_turnover_20d": 412375115.11,
         "ma20_gap": -0.008875,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "NVO"
       },
@@ -13643,7 +13744,7 @@
         "avg_turnover_20d": 1012224254.69,
         "median_turnover_20d": 873839304.11,
         "ma20_gap": -0.026915,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "PFE"
       },
@@ -13747,7 +13848,7 @@
         "avg_turnover_20d": 1098677611.4,
         "median_turnover_20d": 1108500477.73,
         "ma20_gap": -0.035016,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "XBI"
       },
@@ -15278,12 +15379,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -15807,7 +15908,7 @@
         "avg_turnover_20d": 209935253.62,
         "median_turnover_20d": 213351749.85,
         "ma20_gap": -0.012821,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "NVS"
       },
@@ -16254,7 +16355,7 @@
         "avg_turnover_20d": 1012224254.69,
         "median_turnover_20d": 873839304.11,
         "ma20_gap": -0.026915,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "PFE"
       },
@@ -16357,7 +16458,7 @@
         "avg_turnover_20d": 209935253.62,
         "median_turnover_20d": 213351749.85,
         "ma20_gap": -0.012821,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "NVS"
       },
@@ -16460,7 +16561,7 @@
         "avg_turnover_20d": 403500813.09,
         "median_turnover_20d": 412375115.11,
         "ma20_gap": -0.008875,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "NVO"
       },
@@ -16563,7 +16664,7 @@
         "avg_turnover_20d": 1012224254.69,
         "median_turnover_20d": 873839304.11,
         "ma20_gap": -0.026915,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "PFE"
       },
@@ -17186,7 +17287,7 @@
         "avg_turnover_20d": 1362539918.25,
         "median_turnover_20d": 1317419971.65,
         "ma20_gap": -0.00823,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "MRK"
       },
@@ -18401,6 +18502,107 @@
     "source_url": "https://www.sedaily.com/article/20133168?ref=naver"
   },
   {
+    "event_id": "KR_NEWS_FUTURE_17e35b5a1e089eca72252f870de1c92667230937",
+    "d_day": 29,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "066570",
+    "primary_ticker": "066570",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "066570",
+        "company_name": "LG전자",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: LG전자",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.ebn.co.kr/news/articleView.html?idxno=1735553",
+        "relation_known_date": "2027-01-02",
+        "ingest_mode": "AUTO",
+        "from_entity": "LG전자"
+      }
+    ],
+    "company": "LG전자",
+    "event_type": "M_AND_A",
+    "event_name": "AI 호황 속 갈린 신용 성적표…LG전자 '맑음'·SK실트론 '흐림'",
+    "event_date": "2027-01-31",
+    "date_precision": "EXACT_DATE",
+    "window_start": "2027-01-31",
+    "window_end": "2027-01-31",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 78,
+    "insight": {
+      "score": 78,
+      "tier": "FOCUS",
+      "label": "근거 충실",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 19,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 20,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 8,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 날짜 확정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 60건"
+      ],
+      "missing": [],
+      "history_confidence": "SUPPORTED",
+      "market": {
+        "as_of": "2026-12-30",
+        "price": 169000.0,
+        "return_20d": 0.092437,
+        "return_5d": 0.017459,
+        "volume_ratio_20d": 0.676,
+        "turnover_ratio_5_60": 0.92,
+        "avg_turnover_20d": 121648364935.0,
+        "median_turnover_20d": 91824520450.0,
+        "ma20_gap": 0.060226,
+        "sessions": 66,
+        "source": "Yahoo Finance",
+        "ticker": "066570"
+      },
+      "coverage": {
+        "eligible_events": 98,
+        "priced_events": 85,
+        "complete_events": 60,
+        "security_samples": 62,
+        "not_calculated_events": 13,
+        "completion_percent": 61
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.ebn.co.kr/news/articleView.html?idxno=1735553"
+  },
+  {
     "event_id": "KR_CT_GOV_NCT05219617",
     "d_day": 30,
     "d_day_far_future": false,
@@ -18588,7 +18790,7 @@
         "avg_turnover_20d": 1194211905.8,
         "median_turnover_20d": 1056893871.08,
         "ma20_gap": 0.000611,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "GILD"
       },
@@ -18794,7 +18996,7 @@
         "avg_turnover_20d": 3455467399.21,
         "median_turnover_20d": 3601994057.65,
         "ma20_gap": -0.023744,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "LLY"
       },
@@ -26863,6 +27065,122 @@
     "source_url": "https://www.bloter.net/news/articleView.html?idxno=682950"
   },
   {
+    "event_id": "KR_NEWS_FUTURE_b421a7729de8d5c1c240ad21b1ca5bd1c9dc3e7e",
+    "d_day": 30,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "000720",
+    "primary_ticker": "",
+    "anchor_status": "theme_proxy_only",
+    "related_securities": [
+      {
+        "ticker": "000720",
+        "company_name": "현대건설",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 현대건설",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://news.mtn.co.kr/article/2027010117440757514",
+        "relation_known_date": "2027-01-02",
+        "ingest_mode": "AUTO",
+        "from_entity": "현대건설"
+      },
+      {
+        "ticker": "006360",
+        "company_name": "GS건설",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: GS건설",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://news.mtn.co.kr/article/2027010117440757514",
+        "relation_known_date": "2027-01-02",
+        "ingest_mode": "AUTO",
+        "from_entity": "GS건설"
+      }
+    ],
+    "company": "목동 재건축 시공사 선정 ‘2막",
+    "event_type": "TENDER",
+    "event_name": "목동 재건축 시공사 선정 ‘2막’…7·9단지 5.7조 입찰 마감 [기승집땅...",
+    "event_date": "2027-02-01",
+    "date_precision": "MONTH",
+    "window_start": "2027-02-01",
+    "window_end": "2027-02-28",
+    "relation_grade": "THEME",
+    "relation_score": 35,
+    "relation_type": "CONTEXT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 59,
+    "insight": {
+      "score": 59,
+      "tier": "CHECK",
+      "label": "추가 확인",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 15,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 6,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 20,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 8,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "검증된 개별 관련주 부족",
+        "D+5 완료 사건 42건"
+      ],
+      "missing": [
+        "검증된 개별 관련주"
+      ],
+      "history_confidence": "SUPPORTED",
+      "market": {
+        "as_of": "2026-12-30",
+        "price": 90700.0,
+        "return_20d": 0.173351,
+        "return_5d": 0.081049,
+        "volume_ratio_20d": 0.753,
+        "turnover_ratio_5_60": 0.96,
+        "avg_turnover_20d": 32607732955.0,
+        "median_turnover_20d": 28297951850.0,
+        "ma20_gap": 0.095344,
+        "sessions": 66,
+        "source": "Yahoo Finance",
+        "ticker": "000720"
+      },
+      "coverage": {
+        "eligible_events": 48,
+        "priced_events": 46,
+        "complete_events": 42,
+        "security_samples": 64,
+        "not_calculated_events": 2,
+        "completion_percent": 88
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://news.mtn.co.kr/article/2027010117440757514"
+  },
+  {
     "event_id": "KR_NEWS_FUTURE_12058505abe43f7093874ba2376619eae2b354ba",
     "d_day": 31,
     "d_day_far_future": false,
@@ -29028,12 +29346,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -29944,7 +30262,7 @@
         "avg_turnover_20d": 1098677611.4,
         "median_turnover_20d": 1108500477.73,
         "ma20_gap": -0.035016,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "XBI"
       },
@@ -30492,12 +30810,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -31144,12 +31462,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -31772,7 +32090,7 @@
         "avg_turnover_20d": 1098677611.4,
         "median_turnover_20d": 1108500477.73,
         "ma20_gap": -0.035016,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "XBI"
       },
@@ -32413,7 +32731,7 @@
         "avg_turnover_20d": 769889094.49,
         "median_turnover_20d": 708569403.68,
         "ma20_gap": -0.006725,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "REGN"
       },
@@ -32617,7 +32935,7 @@
         "avg_turnover_20d": 209935253.62,
         "median_turnover_20d": 213351749.85,
         "ma20_gap": -0.012821,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "NVS"
       },
@@ -34197,7 +34515,7 @@
         "avg_turnover_20d": 209935253.62,
         "median_turnover_20d": 213351749.85,
         "ma20_gap": -0.012821,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "NVS"
       },
@@ -35084,7 +35402,7 @@
         "avg_turnover_20d": 1012224254.69,
         "median_turnover_20d": 873839304.11,
         "ma20_gap": -0.026915,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "PFE"
       },
@@ -35858,7 +36176,7 @@
         "avg_turnover_20d": 1453143068.04,
         "median_turnover_20d": 1372446894.87,
         "ma20_gap": 0.005754,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "ABBV"
       },
@@ -35961,7 +36279,7 @@
         "avg_turnover_20d": 403500813.09,
         "median_turnover_20d": 412375115.11,
         "ma20_gap": -0.008875,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "NVO"
       },
@@ -36156,7 +36474,7 @@
         "avg_turnover_20d": 1453143068.04,
         "median_turnover_20d": 1372446894.87,
         "ma20_gap": 0.005754,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "ABBV"
       },
@@ -36259,7 +36577,7 @@
         "avg_turnover_20d": 1453143068.04,
         "median_turnover_20d": 1372446894.87,
         "ma20_gap": 0.005754,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "ABBV"
       },
@@ -44724,12 +45042,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -45045,12 +45363,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -45153,7 +45471,7 @@
         "avg_turnover_20d": 835264697.63,
         "median_turnover_20d": 739075756.23,
         "ma20_gap": -0.034395,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "BMY"
       },
@@ -45379,12 +45697,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -45588,7 +45906,7 @@
         "avg_turnover_20d": 835264697.63,
         "median_turnover_20d": 739075756.23,
         "ma20_gap": -0.034395,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "BMY"
       },
@@ -45691,7 +46009,7 @@
         "avg_turnover_20d": 33080301262.05,
         "median_turnover_20d": 33838762314.99,
         "ma20_gap": 0.001251,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "NVDA"
       },
@@ -46058,12 +46376,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -47528,7 +47846,7 @@
         "avg_turnover_20d": 209935253.62,
         "median_turnover_20d": 213351749.85,
         "ma20_gap": -0.012821,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "NVS"
       },
@@ -57576,12 +57894,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -57685,7 +58003,7 @@
         "avg_turnover_20d": 1098677611.4,
         "median_turnover_20d": 1108500477.73,
         "ma20_gap": -0.035016,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "XBI"
       },
@@ -57891,7 +58209,7 @@
         "avg_turnover_20d": 586015723.15,
         "median_turnover_20d": 530287846.07,
         "ma20_gap": -0.026866,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "VRTX"
       },
@@ -58540,12 +58858,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -58644,12 +58962,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -58848,12 +59166,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -59272,7 +59590,7 @@
         "avg_turnover_20d": 3455467399.21,
         "median_turnover_20d": 3601994057.65,
         "ma20_gap": -0.023744,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "LLY"
       },
@@ -59375,7 +59693,7 @@
         "avg_turnover_20d": 3455467399.21,
         "median_turnover_20d": 3601994057.65,
         "ma20_gap": -0.023744,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "LLY"
       },
@@ -61749,6 +62067,98 @@
     "source_url": "https://www.the-stock.kr/news/articleView.html?idxno=34199"
   },
   {
+    "event_id": "KR_NEWS_FUTURE_88c4989dae7f7739a40f81ee82a64714ef9e4946",
+    "d_day": 119,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "214390",
+    "primary_ticker": "",
+    "anchor_status": "theme_proxy_only",
+    "related_securities": [
+      {
+        "ticker": "214390",
+        "company_name": "경보제약",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 경보제약",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.medipana.com/news/articleView.html?idxno=425668",
+        "relation_known_date": "2027-01-02",
+        "ingest_mode": "AUTO",
+        "from_entity": "경보제약"
+      }
+    ],
+    "company": "제약",
+    "event_type": "CAPEX",
+    "event_name": "제약·바이오, 새해 신공장 가동 채비… 투자 결실 주목",
+    "event_date": "2027-05-01",
+    "date_precision": "MONTH",
+    "window_start": "2027-05-01",
+    "window_end": "2027-05-31",
+    "relation_grade": "THEME",
+    "relation_score": 35,
+    "relation_type": "CONTEXT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 28,
+    "insight": {
+      "score": 28,
+      "tier": "CHECK",
+      "label": "추가 확인",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 15,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 6,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 4,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 0,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 3,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "검증된 개별 관련주 부족",
+        "D+5 완료 사건 2건 · 소표본"
+      ],
+      "missing": [
+        "검증된 개별 관련주",
+        "충분한 과거 사건 표본",
+        "최근 가격·거래량"
+      ],
+      "history_confidence": "LIMITED",
+      "market": null,
+      "coverage": {
+        "eligible_events": 4,
+        "priced_events": 2,
+        "complete_events": 2,
+        "security_samples": 4,
+        "not_calculated_events": 2,
+        "completion_percent": 50
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.medipana.com/news/articleView.html?idxno=425668"
+  },
+  {
     "event_id": "US_US_MACRO_EMP-2027-05-07",
     "d_day": 125,
     "d_day_far_future": false,
@@ -61829,12 +62239,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -62035,12 +62445,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -62139,12 +62549,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -62449,7 +62859,7 @@
         "avg_turnover_20d": 448888808.28,
         "median_turnover_20d": 351962520.17,
         "ma20_gap": 0.006238,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "BIIB"
       },
@@ -62767,7 +63177,7 @@
         "avg_turnover_20d": 448888808.28,
         "median_turnover_20d": 351962520.17,
         "ma20_gap": 0.006238,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "BIIB"
       },
@@ -62870,7 +63280,7 @@
         "avg_turnover_20d": 586015723.15,
         "median_turnover_20d": 530287846.07,
         "ma20_gap": -0.026866,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "VRTX"
       },
@@ -63229,7 +63639,7 @@
         "avg_turnover_20d": 1194211905.8,
         "median_turnover_20d": 1056893871.08,
         "ma20_gap": 0.000611,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "GILD"
       },
@@ -65559,12 +65969,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -65668,7 +66078,7 @@
         "avg_turnover_20d": 1098677611.4,
         "median_turnover_20d": 1108500477.73,
         "ma20_gap": -0.035016,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "XBI"
       },
@@ -65867,12 +66277,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -65971,12 +66381,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -66075,12 +66485,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -79907,12 +80317,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -80226,12 +80636,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -80330,12 +80740,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -80560,12 +80970,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -81214,6 +81624,107 @@
     "source_url": "https://www.sisajournal.com/news/articleView.html?idxno=399279"
   },
   {
+    "event_id": "KR_NEWS_FUTURE_78211781db20ea737a0f20ecc00a772521f5f91e",
+    "d_day": 211,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "068270",
+    "primary_ticker": "068270",
+    "anchor_status": "anchored_from_relation",
+    "related_securities": [
+      {
+        "ticker": "068270",
+        "company_name": "셀트리온",
+        "relation_grade": "A",
+        "relation_score": 100,
+        "relation_type": "DIRECT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 셀트리온",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.medicopharma.co.kr/news/articleView.html?idxno=71158",
+        "relation_known_date": "2027-01-02",
+        "ingest_mode": "AUTO",
+        "from_entity": "셀트리온"
+      }
+    ],
+    "company": "셀트리온",
+    "event_type": "CONTRACT",
+    "event_name": "셀트리온 앱토즈마, 英 NHS 선호약 잇단 확보…기존 환자 처방 전환도",
+    "event_date": "2027-08-01",
+    "date_precision": "MONTH",
+    "window_start": "2027-08-01",
+    "window_end": "2027-08-31",
+    "relation_grade": "A",
+    "relation_score": 100,
+    "relation_type": "DIRECT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 69,
+    "insight": {
+      "score": 69,
+      "tier": "FOCUS",
+      "label": "근거 충실",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 15,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 21,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 20,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 3,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "직접 1개 · 경제관계 0개",
+        "D+5 완료 사건 33건"
+      ],
+      "missing": [],
+      "history_confidence": "SUPPORTED",
+      "market": {
+        "as_of": "2026-12-30",
+        "price": 232000.0,
+        "return_20d": 0.045045,
+        "return_5d": 0.086651,
+        "volume_ratio_20d": 1.53,
+        "turnover_ratio_5_60": 1.04,
+        "avg_turnover_20d": 107266733100.0,
+        "median_turnover_20d": 99187347000.0,
+        "ma20_gap": 0.064709,
+        "sessions": 66,
+        "source": "Yahoo Finance",
+        "ticker": "068270"
+      },
+      "coverage": {
+        "eligible_events": 44,
+        "priced_events": 38,
+        "complete_events": 33,
+        "security_samples": 33,
+        "not_calculated_events": 6,
+        "completion_percent": 75
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.medicopharma.co.kr/news/articleView.html?idxno=71158"
+  },
+  {
     "event_id": "US_US_MACRO_EMP-2027-08-06",
     "d_day": 216,
     "d_day_far_future": false,
@@ -81294,12 +81805,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -81398,12 +81909,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -81502,12 +82013,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -82568,12 +83079,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -82672,12 +83183,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -82776,12 +83287,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -82879,12 +83390,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -83089,7 +83600,7 @@
         "avg_turnover_20d": 1098677611.4,
         "median_turnover_20d": 1108500477.73,
         "ma20_gap": -0.035016,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "XBI"
       },
@@ -85482,6 +85993,110 @@
     "source_url": "https://news.dealsitetv.com/articles/180492"
   },
   {
+    "event_id": "KR_NEWS_FUTURE_1183330a9a4c5f6e4793248804860cf58da224c6",
+    "d_day": 272,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "005930",
+    "primary_ticker": "",
+    "anchor_status": "theme_proxy_only",
+    "related_securities": [
+      {
+        "ticker": "005930",
+        "company_name": "삼성전자",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 삼성전자",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.newsclaim.co.kr/news/articleView.html?idxno=3089684",
+        "relation_known_date": "2027-01-02",
+        "ingest_mode": "AUTO",
+        "from_entity": "삼성전자"
+      }
+    ],
+    "company": "2027 금융시장 전망",
+    "event_type": "POLICY",
+    "event_name": "2027 금융시장 전망… 코스피 전망 4300~9200·환율 전망·금리 전망",
+    "event_date": "2027-10-01",
+    "date_precision": "QUARTER",
+    "window_start": "2027-10-01",
+    "window_end": "2027-12-31",
+    "relation_grade": "THEME",
+    "relation_score": 35,
+    "relation_type": "CONTEXT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 34,
+    "insight": {
+      "score": 34,
+      "tier": "CHECK",
+      "label": "추가 확인",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 13,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 6,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 2,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 3,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "검증된 개별 관련주 부족",
+        "D+5 완료 사건 1건 · 소표본"
+      ],
+      "missing": [
+        "검증된 개별 관련주",
+        "충분한 과거 사건 표본"
+      ],
+      "history_confidence": "LIMITED",
+      "market": {
+        "as_of": "2026-12-30",
+        "price": 176500.0,
+        "return_20d": -0.093943,
+        "return_5d": -0.006194,
+        "volume_ratio_20d": 0.642,
+        "turnover_ratio_5_60": 0.7,
+        "avg_turnover_20d": 3057933327010.0,
+        "median_turnover_20d": 2901812648550.0,
+        "ma20_gap": -0.032983,
+        "sessions": 66,
+        "source": "Yahoo Finance",
+        "ticker": "005930"
+      },
+      "coverage": {
+        "eligible_events": 1,
+        "priced_events": 1,
+        "complete_events": 1,
+        "security_samples": 1,
+        "not_calculated_events": 0,
+        "completion_percent": 100
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.newsclaim.co.kr/news/articleView.html?idxno=3089684"
+  },
+  {
     "event_id": "US_US_MACRO_EMP-2027-10-08",
     "d_day": 279,
     "d_day_far_future": false,
@@ -85562,12 +86177,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -85666,12 +86281,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -85770,12 +86385,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -85974,12 +86589,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -86462,6 +87077,110 @@
     "source_url": "https://www.fetv.co.kr/news/articleView.html?idxno=316284"
   },
   {
+    "event_id": "KR_NEWS_FUTURE_5286ae348ff6a07c3ab107e51f2b7b8b5a1bc5bb",
+    "d_day": 303,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "352820",
+    "primary_ticker": "",
+    "anchor_status": "theme_proxy_only",
+    "related_securities": [
+      {
+        "ticker": "352820",
+        "company_name": "하이브",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 하이브",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://www.mk.co.kr/article/12247943",
+        "relation_known_date": "2027-01-02",
+        "ingest_mode": "AUTO",
+        "from_entity": "하이브"
+      }
+    ],
+    "company": "뉴진스 활동했으면",
+    "event_type": "CONTROL_DISPUTE",
+    "event_name": "“뉴진스 활동했으면”…민희진, 법적 공방 속 여전한 애정",
+    "event_date": "2027-11-01",
+    "date_precision": "MONTH",
+    "window_start": "2027-11-01",
+    "window_end": "2027-11-30",
+    "relation_grade": "THEME",
+    "relation_score": 35,
+    "relation_type": "CONTEXT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 34,
+    "insight": {
+      "score": 34,
+      "tier": "CHECK",
+      "label": "추가 확인",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 15,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 6,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 0,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 3,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "검증된 개별 관련주 부족",
+        "D+5 완료 사건 0건"
+      ],
+      "missing": [
+        "검증된 개별 관련주",
+        "충분한 과거 사건 표본"
+      ],
+      "history_confidence": "NONE",
+      "market": {
+        "as_of": "2026-12-30",
+        "price": 190200.0,
+        "return_20d": 0.02589,
+        "return_5d": 0.080682,
+        "volume_ratio_20d": 1.754,
+        "turnover_ratio_5_60": 0.56,
+        "avg_turnover_20d": 32748761295.0,
+        "median_turnover_20d": 28490793150.0,
+        "ma20_gap": 0.070102,
+        "sessions": 66,
+        "source": "Yahoo Finance",
+        "ticker": "352820"
+      },
+      "coverage": {
+        "eligible_events": 0,
+        "priced_events": 0,
+        "complete_events": 0,
+        "security_samples": 0,
+        "not_calculated_events": 0,
+        "completion_percent": null
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://www.mk.co.kr/article/12247943"
+  },
+  {
     "event_id": "US_US_MACRO_EMP-2027-11-05",
     "d_day": 307,
     "d_day_far_future": false,
@@ -86542,12 +87261,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -86646,12 +87365,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -86750,12 +87469,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -86853,12 +87572,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -87903,12 +88622,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -88006,12 +88725,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -88110,12 +88829,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -88214,12 +88933,12 @@
         "price": 7265.6099,
         "return_20d": -0.018328,
         "return_5d": -0.015292,
-        "volume_ratio_20d": 0.413,
-        "turnover_ratio_5_60": 0.59,
-        "avg_turnover_20d": 36309326867050.77,
+        "volume_ratio_20d": 0.834,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 37101299775697.52,
         "median_turnover_20d": 37612287588066.41,
         "ma20_gap": 0.00361,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "^GSPC"
       },
@@ -103213,7 +103932,7 @@
     ],
     "company": "국산 비만약",
     "event_type": "CLINICAL_RESULT",
-    "event_name": "[신년기획]국산 비만약, 마운자로·위고비 양강 구도에 도전장..현황 및...",
+    "event_name": "[신년특집]국산 비만약, 마운자로·위고비 양강 구도에 도전장..현황 및...",
     "event_date": "2028-01-01",
     "date_precision": "HALF_YEAR",
     "window_start": "2028-01-01",
@@ -103393,6 +104112,109 @@
     "status": "EXPECTED",
     "source_name": "NEWS_FUTURE",
     "source_url": "https://www.viva100.com/article/20270101500022"
+  },
+  {
+    "event_id": "KR_NEWS_FUTURE_71eedecdcbeda7242d394b64e953ab4b107b426a",
+    "d_day": 364,
+    "d_day_far_future": false,
+    "country": "KR",
+    "ticker": "220100",
+    "primary_ticker": "",
+    "anchor_status": "theme_proxy_only",
+    "related_securities": [
+      {
+        "ticker": "220100",
+        "company_name": "퓨쳐켐",
+        "relation_grade": "THEME",
+        "relation_score": 35,
+        "relation_type": "CONTEXT_MENTION",
+        "evidence_text": "이벤트 원문에 상장사명 명시: 퓨쳐켐",
+        "evidence_source": "NEWS_FUTURE",
+        "source_url": "https://biz.chosun.com/science-chosun/bio/2027/01/02/YC7LPMNKI5EITEON47NZ2L4TWE/?utm_source=naver&utm_medium=original&utm_campaign=biz",
+        "relation_known_date": "2027-01-02",
+        "ingest_mode": "AUTO",
+        "from_entity": "퓨쳐켐"
+      }
+    ],
+    "company": "급여 막힌 노바티스 ‘플루빅토",
+    "event_type": "CLINICAL_RESULT",
+    "event_name": "급여 막힌 노바티스 ‘플루빅토’, 1400억 韓 방사성의약품 투자 시험대",
+    "event_date": "2028-01-01",
+    "date_precision": "YEAR",
+    "window_start": "2028-01-01",
+    "window_end": "2028-12-31",
+    "relation_grade": "THEME",
+    "relation_score": 35,
+    "relation_type": "CONTEXT_MENTION",
+    "relation_ingest_mode": "AUTO",
+    "event_score": 46,
+    "insight": {
+      "score": 46,
+      "tier": "CHECK",
+      "label": "추가 확인",
+      "components": {
+        "schedule": {
+          "label": "일정 신뢰도",
+          "points": 11,
+          "max": 30
+        },
+        "relation": {
+          "label": "관련주 근거",
+          "points": 6,
+          "max": 25
+        },
+        "history": {
+          "label": "과거 비교 근거",
+          "points": 16,
+          "max": 25
+        },
+        "market": {
+          "label": "현재 가격 관측",
+          "points": 10,
+          "max": 10
+        },
+        "timing": {
+          "label": "일정 접근·신선도",
+          "points": 3,
+          "max": 10
+        }
+      },
+      "reasons": [
+        "기사 기반 일정 · 기간형 일정",
+        "검증된 개별 관련주 부족",
+        "D+5 완료 사건 5건"
+      ],
+      "missing": [
+        "검증된 개별 관련주"
+      ],
+      "history_confidence": "DEVELOPING",
+      "market": {
+        "as_of": "2026-12-30",
+        "price": 6330.0,
+        "return_20d": -0.02765,
+        "return_5d": 0.087629,
+        "volume_ratio_20d": 3.519,
+        "turnover_ratio_5_60": 0.66,
+        "avg_turnover_20d": 690401220.0,
+        "median_turnover_20d": 393065010.0,
+        "ma20_gap": -0.015858,
+        "sessions": 66,
+        "source": "Yahoo Finance",
+        "ticker": "220100"
+      },
+      "coverage": {
+        "eligible_events": 5,
+        "priced_events": 5,
+        "complete_events": 5,
+        "security_samples": 5,
+        "not_calculated_events": 0,
+        "completion_percent": 100
+      },
+      "methodology": "관찰 우선순위이며 매수 추천이나 수익 확률이 아닙니다. 미확인 항목에는 점수를 부여하지 않습니다."
+    },
+    "status": "EXPECTED",
+    "source_name": "NEWS_FUTURE",
+    "source_url": "https://biz.chosun.com/science-chosun/bio/2027/01/02/YC7LPMNKI5EITEON47NZ2L4TWE/?utm_source=naver&utm_medium=original&utm_campaign=biz"
   },
   {
     "event_id": "KR_NEWS_FUTURE_ef9948d430a1afc499f1b541e45f697557066747",
@@ -134246,7 +135068,7 @@
         "avg_turnover_20d": 1453143068.04,
         "median_turnover_20d": 1372446894.87,
         "ma20_gap": 0.005754,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "ABBV"
       },
@@ -134555,7 +135377,7 @@
         "avg_turnover_20d": 1453143068.04,
         "median_turnover_20d": 1372446894.87,
         "ma20_gap": 0.005754,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "ABBV"
       },
@@ -135435,7 +136257,7 @@
         "avg_turnover_20d": 326451676.7,
         "median_turnover_20d": 313516706.64,
         "ma20_gap": -0.025524,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "AZN"
       },
@@ -140754,7 +141576,7 @@
         "avg_turnover_20d": 1012224254.69,
         "median_turnover_20d": 873839304.11,
         "ma20_gap": -0.026915,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "PFE"
       },
@@ -150275,7 +151097,7 @@
         "avg_turnover_20d": 1098677611.4,
         "median_turnover_20d": 1108500477.73,
         "ma20_gap": -0.035016,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "XBI"
       },
@@ -151659,7 +152481,7 @@
         "avg_turnover_20d": 33080301262.05,
         "median_turnover_20d": 33838762314.99,
         "ma20_gap": 0.001251,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "NVDA"
       },
@@ -161459,7 +162281,7 @@
         "avg_turnover_20d": 1098677611.4,
         "median_turnover_20d": 1108500477.73,
         "ma20_gap": -0.035016,
-        "sessions": 71,
+        "sessions": 70,
         "source": "Yahoo Finance",
         "ticker": "XBI"
       },
