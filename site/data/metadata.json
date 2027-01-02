@@ -1,24 +1,24 @@
 {
-  "generated_at": "2027-01-02T11:34:00.751267+09:00",
-  "total_events": 1543,
-  "kr_events": 1255,
+  "generated_at": "2027-01-03T01:38:16.721109+09:00",
+  "total_events": 1545,
+  "kr_events": 1257,
   "us_events": 288,
   "historical_seed_events": 11,
   "official_historical_events": 48,
-  "events_with_d5": 1248,
-  "events_with_market_data": 1222,
-  "news_candidates": 14788,
-  "news_visible": 1110,
+  "events_with_d5": 1250,
+  "events_with_market_data": 1223,
+  "news_candidates": 14815,
+  "news_visible": 1112,
   "version": "1.0.0",
   "collector_status": {},
   "setup": {
-    "events": 8512,
-    "with_runup": 8512,
+    "events": 8519,
+    "with_runup": 8519,
     "pulled_back": 2113,
     "low_liquidity": 88,
     "by_source": {
       "event_window": 4357,
-      "market_snapshot": 4155
+      "market_snapshot": 4162
     }
   },
   "buyback": {
@@ -40,16 +40,16 @@
         "with_avg_price": 1837
       },
       "schedule": {
-        "total": 366,
-        "actionable": 166,
+        "total": 364,
+        "actionable": 164,
         "by_catalyst": {
           "M_AND_A": 179,
           "CLINICAL_RESULT": 52,
           "COURT_RULING": 42,
           "APPROVAL": 28,
           "TENDER": 20,
-          "CAPEX": 11,
           "CONTROL_DISPUTE": 11,
+          "CAPEX": 9,
           "PRODUCT_LAUNCH": 7,
           "CLINICAL_MILESTONE": 6,
           "ENTERTAINMENT": 5,

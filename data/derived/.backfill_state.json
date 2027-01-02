@@ -8,19 +8,19 @@
   "truncated_queries": 520
  },
  "docs": {
-  "pending_before": 23636,
-  "parsed": 60,
-  "no_table": 13,
-  "failed": 909,
-  "skipped_budget": 22654,
-  "market_buy": 17
+  "pending_before": 23643,
+  "parsed": 0,
+  "no_table": 0,
+  "failed": 1200,
+  "skipped_budget": 22443,
+  "market_buy": 0
  },
  "last_run": {
-  "at": "2027-01-02T03:06:38",
+  "at": "2027-01-02T16:56:51",
   "stages": [
    "list",
    "docs"
   ],
-  "elapsed_sec": 3770.6
+  "elapsed_sec": 2927.7
  }
 }
